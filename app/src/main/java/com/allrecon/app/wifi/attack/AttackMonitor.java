@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wifi.attack;
+package com.allrecon.app.wifi.attack;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -24,9 +24,9 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.SparklineView;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.SparklineView;
 
 import java.util.ArrayDeque;
 import java.util.EnumMap;

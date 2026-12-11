@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.configfs;
+package com.allrecon.app.hid.configfs;
 
 public enum GadgetFunction {
     HID_KEYBOARD("hid_keyboard", "hid.keyboard"),

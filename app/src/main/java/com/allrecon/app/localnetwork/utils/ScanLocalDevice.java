@@ -1,12 +1,12 @@
-package com.zalexdev.stryker.localnetwork.utils;
+package com.allrecon.app.localnetwork.utils;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.AsyncTask;
 
-import com.zalexdev.stryker.custom.Device;
-import com.zalexdev.stryker.custom.Port;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.custom.Device;
+import com.allrecon.app.custom.Port;
+import com.allrecon.app.utils.Core;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -160,7 +160,7 @@ public class ScanLocalDevice extends AsyncTask<Void, String, Device> {
                 if (mac.find()) {
                     device.setMac(Objects.requireNonNull(mac.group(0)).toUpperCase(Locale.ROOT));
                 }
-                String vendor = com.zalexdev.stryker.localnetwork.utils.MacLine.vendorOf(temp);
+                String vendor = com.allrecon.app.localnetwork.utils.MacLine.vendorOf(temp);
                 device.setVendor(vendor);
             }else if (temp.contains("Running:")){
                 device.setOs(temp.replace("Running: ","").replace("Microsoft",""));

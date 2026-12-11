@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.geomac;
+package com.allrecon.app.geomac;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

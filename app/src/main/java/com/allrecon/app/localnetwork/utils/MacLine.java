@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.localnetwork.utils;
+package com.allrecon.app.localnetwork.utils;
 
 import java.util.Locale;
 import java.util.regex.Matcher;

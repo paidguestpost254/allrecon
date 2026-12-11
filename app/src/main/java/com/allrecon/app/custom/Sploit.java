@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.custom;
+package com.allrecon.app.custom;
 
 public class Sploit {
     public String title;

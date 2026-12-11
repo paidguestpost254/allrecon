@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.nuclei;
+package com.allrecon.app.nuclei;
 
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
@@ -11,8 +11,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.NucleiItem;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.NucleiItem;
 
 import java.net.URI;
 import java.util.List;

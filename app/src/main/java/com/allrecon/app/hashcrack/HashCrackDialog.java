@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hashcrack;
+package com.allrecon.app.hashcrack;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -21,12 +21,12 @@ import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.wordlists.Wordlist;
-import com.zalexdev.stryker.wordlists.WordlistCategory;
-import com.zalexdev.stryker.wordlists.WordlistPickerDialog;
-import com.zalexdev.stryker.wordlists.WordlistStore;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.wordlists.Wordlist;
+import com.allrecon.app.wordlists.WordlistCategory;
+import com.allrecon.app.wordlists.WordlistPickerDialog;
+import com.allrecon.app.wordlists.WordlistStore;
 
 import java.util.ArrayList;
 import java.util.List;

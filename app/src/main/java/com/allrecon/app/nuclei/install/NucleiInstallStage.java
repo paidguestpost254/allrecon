@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.nuclei.install;
+package com.allrecon.app.nuclei.install;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public enum NucleiInstallStage {
     PREPARE(R.string.nuclei_install_stage_prepare),

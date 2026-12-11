@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.dashboard;
+package com.allrecon.app.dashboard;
 
 import android.app.Activity;
 import android.content.Context;
@@ -13,9 +13,9 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.ota.NewsRepository;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.ota.NewsRepository;
 
 public class NewsFragment extends Fragment {
 

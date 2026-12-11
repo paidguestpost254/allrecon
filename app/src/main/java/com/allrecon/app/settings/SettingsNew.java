@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.settings;
+package com.allrecon.app.settings;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -10,7 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public class SettingsNew extends Fragment {
 

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.netdetect;
+package com.allrecon.app.netdetect;
 
 import java.io.File;
 import java.util.regex.Pattern;

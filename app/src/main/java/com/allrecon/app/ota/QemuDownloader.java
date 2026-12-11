@@ -1,8 +1,8 @@
-package com.zalexdev.stryker.ota;
+package com.allrecon.app.ota;
 
 import android.content.Context;
 
-import com.zalexdev.stryker.engine.EngineType;
+import com.allrecon.app.engine.EngineType;
 
 public final class QemuDownloader {
 
@@ -27,7 +27,7 @@ public final class QemuDownloader {
 
     public static Bundle resolve(Context context) {
         RemoteManifest manifest = ManifestService.fetch(context);
-        boolean umlOnly = EngineType.isUml(new com.zalexdev.stryker.utils.Core(context));
+        boolean umlOnly = EngineType.isUml(new com.allrecon.app.utils.Core(context));
         boolean usable = manifest != null && manifest.rootless != null
                 && (umlOnly ? manifest.rootless.isCompleteForUml() : manifest.rootless.isComplete());
         if (usable) {

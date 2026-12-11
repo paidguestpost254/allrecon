@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wordlists;
+package com.allrecon.app.wordlists;
 
 import android.app.Activity;
 import android.content.Context;
@@ -32,10 +32,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.hashcrack.HashCrackDialog;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.hashcrack.HashCrackDialog;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.List;

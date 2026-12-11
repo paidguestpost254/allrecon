@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wordlists;
+package com.allrecon.app.wordlists;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;

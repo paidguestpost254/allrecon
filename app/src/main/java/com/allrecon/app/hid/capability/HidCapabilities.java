@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.capability;
+package com.allrecon.app.hid.capability;
 
 import androidx.annotation.NonNull;
 

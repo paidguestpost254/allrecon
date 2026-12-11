@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.utils;
+package com.allrecon.app.utils;
 
 import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
 import static android.content.Context.VIBRATOR_SERVICE;
@@ -49,19 +49,19 @@ import androidx.viewpager.widget.ViewPager;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.switchmaterial.SwitchMaterial;
-import com.zalexdev.stryker.BuildConfig;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Credentials;
-import com.zalexdev.stryker.custom.Device;
-import com.zalexdev.stryker.custom.Exploit;
-import com.zalexdev.stryker.custom.Module;
-import com.zalexdev.stryker.custom.Site;
-import com.zalexdev.stryker.engine.Apt;
-import com.zalexdev.stryker.engine.EngineType;
-import com.zalexdev.stryker.engine.GuestCore;
-import com.zalexdev.stryker.engine.RootlessEngine;
-import com.zalexdev.stryker.logger.LogTool;
-import com.zalexdev.stryker.logger.Logger;
+import com.allrecon.app.BuildConfig;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Credentials;
+import com.allrecon.app.custom.Device;
+import com.allrecon.app.custom.Exploit;
+import com.allrecon.app.custom.Module;
+import com.allrecon.app.custom.Site;
+import com.allrecon.app.engine.Apt;
+import com.allrecon.app.engine.EngineType;
+import com.allrecon.app.engine.GuestCore;
+import com.allrecon.app.engine.RootlessEngine;
+import com.allrecon.app.logger.LogTool;
+import com.allrecon.app.logger.Logger;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -93,8 +93,8 @@ import com.stryker.terminal.bridge.StrykerLog;
 
 public class Core {
 
-    public final static String EXECUTE = "/data/data/com.zalexdev.stryker/files/chroot_exec ";
-    public final static String BUSYBOX = "/data/data/com.zalexdev.stryker/files/busybox ";
+    public final static String EXECUTE = "/data/data/com.allrecon.app/files/chroot_exec ";
+    public final static String BUSYBOX = "/data/data/com.allrecon.app/files/busybox ";
     public final static String SHELL = "bash";
     public final static String CHROOT_ROOT = "/data/local/stryker/release";
 
@@ -114,14 +114,14 @@ public class Core {
     public SQLiteDatabase dbCodename;
     public SQLiteDatabase dbAdapters;
 
-    private com.zalexdev.stryker.engine.EngineType engineOverride;
+    private com.allrecon.app.engine.EngineType engineOverride;
 
-    public Core overrideEngine(com.zalexdev.stryker.engine.EngineType type) {
+    public Core overrideEngine(com.allrecon.app.engine.EngineType type) {
         this.engineOverride = type;
         return this;
     }
 
-    public com.zalexdev.stryker.engine.EngineType engineOverride() {
+    public com.allrecon.app.engine.EngineType engineOverride() {
         return engineOverride;
     }
 
@@ -484,7 +484,7 @@ public class Core {
     public String getDeviceNameByPid(String vidPid) {
         if (vidPid == null || !vidPid.contains(":")) return "Unknown";
         String[] parts = vidPid.split(":");
-        String raw = com.zalexdev.stryker.netdetect.LegacyDeviceDb.lookupRaw(context, parts[0], parts[1]);
+        String raw = com.allrecon.app.netdetect.LegacyDeviceDb.lookupRaw(context, parts[0], parts[1]);
         return raw != null ? raw : "Unknown";
     }
 
@@ -736,7 +736,7 @@ public class Core {
 
     }
     public Boolean mountCore(){
-        customMegaCommand("/data/data/com.zalexdev.stryker/files/bootroot");
+        customMegaCommand("/data/data/com.allrecon.app/files/bootroot");
         boolean mounted = isMounted();
         if (mounted) {
             try { GuestCore.ensure(this); } catch (Throwable ignored) {}
@@ -816,7 +816,7 @@ public class Core {
     }
 
     public Boolean unmountCore(){
-        customMegaCommand("/data/data/com.zalexdev.stryker/files/killroot");
+        customMegaCommand("/data/data/com.allrecon.app/files/killroot");
         return mountTableReadable() && mountsUnder(CHROOT_ROOT).isEmpty();
     }
     public Boolean isMounted(){
@@ -971,10 +971,10 @@ public class Core {
     public boolean checkMagiskNotification(){
         reCreateProcess();
         if (!getBoolean("offed")){
-        String cmd = "/data/data/com.zalexdev.stryker/files/sqlite3 /data/adb/magisk.db \"SELECT notification FROM policies WHERE package_name='com.zalexdev.stryker';\"";
+        String cmd = "/data/data/com.allrecon.app/files/sqlite3 /data/adb/magisk.db \"SELECT notification FROM policies WHERE package_name='com.allrecon.app';\"";
         boolean b = Core.contains(customCommand(cmd),"1");
         if (!b) {
-            cmd = "/data/data/com.zalexdev.stryker/files/sqlite3 /data/adb/magisk.db \"SELECT notification FROM policies WHERE uid='"+android.os.Process.myUid()+"';\"";
+            cmd = "/data/data/com.allrecon.app/files/sqlite3 /data/adb/magisk.db \"SELECT notification FROM policies WHERE uid='"+android.os.Process.myUid()+"';\"";
             b = Core.contains(customCommand(cmd),"1");
         }
         return b;}else{
@@ -1138,8 +1138,8 @@ public class Core {
         return RootlessEngine.get(context);
     }
 
-    public com.zalexdev.stryker.engine.GuestEngine guest() {
-        return com.zalexdev.stryker.engine.Engines.active(this);
+    public com.allrecon.app.engine.GuestEngine guest() {
+        return com.allrecon.app.engine.Engines.active(this);
     }
 
     public ArrayList<String> customChrootCommand(String command)  {
@@ -1307,7 +1307,7 @@ public class Core {
         if (mac == null || mac.length() < 8) return vendor;
         try {
             if (db == null || !db.isOpen()){
-                db = SQLiteDatabase.openDatabase("/data/data/com.zalexdev.stryker/files/vendors.db", null, SQLiteDatabase.OPEN_READONLY);
+                db = SQLiteDatabase.openDatabase("/data/data/com.allrecon.app/files/vendors.db", null, SQLiteDatabase.OPEN_READONLY);
             }
             Cursor cursor = db.rawQuery("select MacPrefix,VendorName from macvendor where MacPrefix LIKE '%"+mac.substring(0,8).toUpperCase(Locale.ROOT)+"%' COLLATE NOCASE", null);
             if (cursor.moveToFirst()) {
@@ -1326,7 +1326,7 @@ public class Core {
         String model = "";
         try {
             if (dbCodename == null || !dbCodename.isOpen()){
-                dbCodename = SQLiteDatabase.openDatabase("/data/data/com.zalexdev.stryker/files/codenames.db", null, SQLiteDatabase.OPEN_READONLY);
+                dbCodename = SQLiteDatabase.openDatabase("/data/data/com.allrecon.app/files/codenames.db", null, SQLiteDatabase.OPEN_READONLY);
             }
             Cursor cursor = dbCodename.rawQuery("SELECT manufacture,model FROM codename WHERE codename = '"+codename+"';", null);
 
@@ -1540,12 +1540,12 @@ public class Core {
 
     public void disableMagiskNotification() {
 
-                if (contains(customCommand("/data/data/com.zalexdev.stryker/files/sqlite3 "
+                if (contains(customCommand("/data/data/com.allrecon.app/files/sqlite3 "
                         + "/data/adb/magisk.db"
                         + " \"UPDATE policies SET logging='0',notification='0' WHERE package_name='"
-                        + "com.zalexdev.stryker"
+                        + "com.allrecon.app"
                         + "';\""), "no such"))
-                {customCommand("/data/data/com.zalexdev.stryker/files/sqlite3 "
+                {customCommand("/data/data/com.allrecon.app/files/sqlite3 "
                                         + "/data/adb/magisk.db"
                                         + " \"UPDATE policies SET logging='0',notification='0' WHERE uid='"
                                         + android.os.Process.myUid()

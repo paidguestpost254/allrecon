@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.slides;
+package com.allrecon.app.appintro.slides;
 
 import android.app.Activity;
 import android.content.Context;
@@ -14,12 +14,12 @@ import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.button.MaterialButton;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.AppIntroActivity;
-import com.zalexdev.stryker.appintro.IntroPage;
-import com.zalexdev.stryker.engine.DeviceCapabilities;
-import com.zalexdev.stryker.engine.EngineType;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.AppIntroActivity;
+import com.allrecon.app.appintro.IntroPage;
+import com.allrecon.app.engine.DeviceCapabilities;
+import com.allrecon.app.engine.EngineType;
+import com.allrecon.app.utils.Core;
 
 
 public class SlideCapabilities extends Fragment implements IntroPage {
@@ -48,7 +48,7 @@ public class SlideCapabilities extends Fragment implements IntroPage {
         mPager = activity.findViewById(R.id.view_pager);
 
         gears = view.findViewById(R.id.caps_gears);
-        com.zalexdev.stryker.appintro.IntroLayout.centerOn(
+        com.allrecon.app.appintro.IntroLayout.centerOn(
                 gears, view.findViewById(R.id.caps_eyebrow));
         headline = view.findViewById(R.id.verdict_title);
         status = view.findViewById(R.id.scan_status);

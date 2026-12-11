@@ -1,11 +1,11 @@
-package com.zalexdev.stryker.wpair;
+package com.allrecon.app.wpair;
 
 import android.content.Context;
 import android.content.Intent;
 import android.text.format.DateFormat;
 
-import com.zalexdev.stryker.logger.LogEntry;
-import com.zalexdev.stryker.logger.LogStore;
+import com.allrecon.app.logger.LogEntry;
+import com.allrecon.app.logger.LogStore;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -16,7 +16,7 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public final class WpairLog {
 
-    public static final String ACTION_UPDATED = "com.zalexdev.stryker.WPAIR_LOG_UPDATED";
+    public static final String ACTION_UPDATED = "com.allrecon.app.WPAIR_LOG_UPDATED";
     private static final String LOG_FILENAME = "wpair.log";
     private static final String DIR_NAME = "wpair-logs";
 

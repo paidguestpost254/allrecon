@@ -1,10 +1,10 @@
-package com.zalexdev.stryker.ota;
+package com.allrecon.app.ota;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.zalexdev.stryker.BuildConfig;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.BuildConfig;
+import com.allrecon.app.R;
 
 import java.util.HashSet;
 import java.util.Set;

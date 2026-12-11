@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.localnetwork.nonroot;
+package com.allrecon.app.localnetwork.nonroot;
 
 
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.handshakes.utils;
+package com.allrecon.app.handshakes.utils;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -10,13 +10,13 @@ import android.os.Build;
 
 import androidx.core.app.NotificationCompat;
 
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.engine.GuestExec;
-import com.zalexdev.stryker.logger.Logger;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.GuestFiles;
-import com.zalexdev.stryker.utils.Utils;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.engine.GuestExec;
+import com.allrecon.app.logger.Logger;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.GuestFiles;
+import com.allrecon.app.utils.Utils;
 
 import java.io.BufferedReader;
 import java.io.IOException;

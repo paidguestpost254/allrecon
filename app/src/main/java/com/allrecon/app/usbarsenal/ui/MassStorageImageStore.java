@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.usbarsenal.ui;
+package com.allrecon.app.usbarsenal.ui;
 
 import android.content.ContentResolver;
 import android.content.Context;

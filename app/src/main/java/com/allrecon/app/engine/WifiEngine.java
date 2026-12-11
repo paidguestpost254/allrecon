@@ -1,8 +1,8 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.content.Context;
 
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.utils.Core;
 
 public final class WifiEngine {
 

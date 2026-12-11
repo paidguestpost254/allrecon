@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.localnetwork;
+package com.allrecon.app.localnetwork;
 
 
 import android.annotation.SuppressLint;
@@ -42,15 +42,15 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Device;
-import com.zalexdev.stryker.custom.Exploit;
-import com.zalexdev.stryker.exploithub.utils.BasicExploitLaunch;
-import com.zalexdev.stryker.localnetwork.utils.NmapReportGenerator;
-import com.zalexdev.stryker.metasploit.InstallMetasploit;
-import com.zalexdev.stryker.utils.AdvancedProcess;
-import com.zalexdev.stryker.utils.AdvancedProcessList;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Device;
+import com.allrecon.app.custom.Exploit;
+import com.allrecon.app.exploithub.utils.BasicExploitLaunch;
+import com.allrecon.app.localnetwork.utils.NmapReportGenerator;
+import com.allrecon.app.metasploit.InstallMetasploit;
+import com.allrecon.app.utils.AdvancedProcess;
+import com.allrecon.app.utils.AdvancedProcessList;
+import com.allrecon.app.utils.Core;
 
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
@@ -101,7 +101,7 @@ public class LocalAdapter extends RecyclerView.Adapter<LocalAdapter.ViewHolder> 
         adapter.local_ip.setText(ip);
         String vendorText = core.getVendorByMacFromDB(device.getMac());
         if (vendorText == null || vendorText.trim().isEmpty()) {
-            vendorText = com.zalexdev.stryker.localnetwork.utils.MacLine.stripMac(device.getVendor());
+            vendorText = com.allrecon.app.localnetwork.utils.MacLine.stripMac(device.getVendor());
         }
         vendorText = vendorText.trim();
         if (vendorText.isEmpty()) vendorText = context.getString(R.string.local_vendor_unknown);
@@ -439,12 +439,12 @@ public class LocalAdapter extends RecyclerView.Adapter<LocalAdapter.ViewHolder> 
             activity.runOnUiThread(() -> {
                 if (installed) {
                     core.putBoolean("hydra", true);
-                    com.zalexdev.stryker.hydra.HydraDialog.show(context, activity, core, device);
+                    com.allrecon.app.hydra.HydraDialog.show(context, activity, core, device);
                     return;
                 }
                 FragmentManager manager = ((AppCompatActivity) context).getSupportFragmentManager();
                 manager.beginTransaction()
-                        .replace(R.id.flContent, new com.zalexdev.stryker.hydra.HydraInstall())
+                        .replace(R.id.flContent, new com.allrecon.app.hydra.HydraInstall())
                         .commit();
             });
         }, "hydra-check").start();
@@ -461,14 +461,14 @@ public class LocalAdapter extends RecyclerView.Adapter<LocalAdapter.ViewHolder> 
                 }
                 FragmentManager manager = ((AppCompatActivity) context).getSupportFragmentManager();
                 manager.beginTransaction()
-                        .replace(R.id.flContent, new com.zalexdev.stryker.cameradar.CameradarInstall())
+                        .replace(R.id.flContent, new com.allrecon.app.cameradar.CameradarInstall())
                         .commit();
             });
         }, "cameradar-check").start();
     }
 
     private void generatePayload() {
-        com.zalexdev.stryker.metasploit.PayloadGenerator.show(context, activity, core);
+        com.allrecon.app.metasploit.PayloadGenerator.show(context, activity, core);
     }
 
     @SuppressWarnings("unused")

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.content.Context;
 import android.util.Log;
@@ -511,7 +511,7 @@ public final class UmlEngine implements GuestEngine {
                 return fail(listener, "not installed: " + android.text.TextUtils.join(", ", gaps));
             }
             File share = shareDir();
-            com.zalexdev.stryker.utils.Core prefs = new com.zalexdev.stryker.utils.Core(app);
+            com.allrecon.app.utils.Core prefs = new com.allrecon.app.utils.Core(app);
             int ramMb = prefs.getInt(VmSpecs.K_RAM, 0);
             int cpus = prefs.getInt(VmSpecs.K_CPUS, 0);
             if (ramMb <= 0) ramMb = 2048;

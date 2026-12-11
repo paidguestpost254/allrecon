@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.report;
+package com.allrecon.app.hid.report;
 
 public final class UsbHid {
 

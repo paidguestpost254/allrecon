@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.metasploit.utils;
+package com.allrecon.app.metasploit.utils;
 
 public interface MsfUtilsHelper {
     void onNewLineConsole(String line);

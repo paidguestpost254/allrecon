@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wordlists;
+package com.allrecon.app.wordlists;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 import java.util.List;
 

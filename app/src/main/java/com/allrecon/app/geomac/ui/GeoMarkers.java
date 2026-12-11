@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.geomac.ui;
+package com.allrecon.app.geomac.ui;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -11,7 +11,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.LruCache;
 
-import com.zalexdev.stryker.geomac.model.GeoPin;
+import com.allrecon.app.geomac.model.GeoPin;
 
 public final class GeoMarkers {
 

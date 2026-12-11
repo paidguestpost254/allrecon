@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wifi;
+package com.allrecon.app.wifi;
 
 
 import android.annotation.SuppressLint;
@@ -36,22 +36,22 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.WiFINetwork;
-import com.zalexdev.stryker.utils.AdvancedProcess;
-import com.zalexdev.stryker.utils.AdvancedThread;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.MonitorManager;
-import com.zalexdev.stryker.utils.SimpleProcess;
-import com.zalexdev.stryker.utils.Utils;
-import com.zalexdev.stryker.wifi.attack.AttackKind;
-import com.zalexdev.stryker.wifi.attack.AttackMetric;
-import com.zalexdev.stryker.wifi.attack.AttackMonitor;
-import com.zalexdev.stryker.wifi.attack.AttackStage;
-import com.zalexdev.stryker.wordlists.Wordlist;
-import com.zalexdev.stryker.wordlists.WordlistCategory;
-import com.zalexdev.stryker.wordlists.WordlistPickerDialog;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.WiFINetwork;
+import com.allrecon.app.utils.AdvancedProcess;
+import com.allrecon.app.utils.AdvancedThread;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.MonitorManager;
+import com.allrecon.app.utils.SimpleProcess;
+import com.allrecon.app.utils.Utils;
+import com.allrecon.app.wifi.attack.AttackKind;
+import com.allrecon.app.wifi.attack.AttackMetric;
+import com.allrecon.app.wifi.attack.AttackMonitor;
+import com.allrecon.app.wifi.attack.AttackStage;
+import com.allrecon.app.wordlists.Wordlist;
+import com.allrecon.app.wordlists.WordlistCategory;
+import com.allrecon.app.wordlists.WordlistPickerDialog;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -106,15 +106,15 @@ public class WiFIAdapter extends RecyclerView.Adapter<WiFIAdapter.ViewHolder> {
         try {
             java.io.File f = new java.io.File(hostPath);
             if (f.isFile() && f.length() > 24) {
-                com.zalexdev.stryker.handshakes.CaptureInfo info =
-                        com.zalexdev.stryker.handshakes.CaptureInfo.of(f);
-                if (info.kind != com.zalexdev.stryker.handshakes.CaptureInfo.Kind.UNREADABLE) {
+                com.allrecon.app.handshakes.CaptureInfo info =
+                        com.allrecon.app.handshakes.CaptureInfo.of(f);
+                if (info.kind != com.allrecon.app.handshakes.CaptureInfo.Kind.UNREADABLE) {
                     v.answered = true;
-                    if (info.kind == com.zalexdev.stryker.handshakes.CaptureInfo.Kind.HANDSHAKE) {
+                    if (info.kind == com.allrecon.app.handshakes.CaptureInfo.Kind.HANDSHAKE) {
                         v.handshake = true;
                     }
                     if (info.pmkid
-                            || info.kind == com.zalexdev.stryker.handshakes.CaptureInfo.Kind.PMKID) {
+                            || info.kind == com.allrecon.app.handshakes.CaptureInfo.Kind.PMKID) {
                         v.pmkid = true;
                     }
                     if (v.usable()) v.source = "the capture itself";
@@ -127,7 +127,7 @@ public class WiFIAdapter extends RecyclerView.Adapter<WiFIAdapter.ViewHolder> {
             boolean haveBssid = bssid != null
                     && bssid.matches("(?i)([0-9a-f]{2}:){5}[0-9a-f]{2}");
             String cmd = "aircrack-ng " + (haveBssid ? "-b " + bssid + " " : "")
-                    + com.zalexdev.stryker.wordlists.WordlistStore.quoteForShell(guestPath)
+                    + com.allrecon.app.wordlists.WordlistStore.quoteForShell(guestPath)
                     + " < /dev/null";
             for (String line : core.customChrootCommand(cmd, true)) {
                 if (line == null) continue;
@@ -216,7 +216,7 @@ public class WiFIAdapter extends RecyclerView.Adapter<WiFIAdapter.ViewHolder> {
         try {wifi.sort(new WiFINetwork.WiFIComporator());}
         catch (Exception ignored){}
         core = new Core(context2);
-        com.zalexdev.stryker.engine.WifiEngine.bindFor(core, core.getString("wlan_wifi"));
+        com.allrecon.app.engine.WifiEngine.bindFor(core, core.getString("wlan_wifi"));
 
     }
 
@@ -569,7 +569,7 @@ public class WiFIAdapter extends RecyclerView.Adapter<WiFIAdapter.ViewHolder> {
                         if (core.isStoreEnabled()) {
                             core.saveNetwork(network.getMac(),result.getPsk(),result.getPin(),network.ssid);
                         }
-                        com.zalexdev.stryker.geomac.GeoHooks.recordPixie(
+                        com.allrecon.app.geomac.GeoHooks.recordPixie(
                                 context, network.getMac(), network.ssid);
                         monitor.stage(AttackStage.PIXIE, AttackStage.State.DONE, "Pin recovered offline");
                         monitor.finish(true, context.getResources().getString(R.string.pass) + " "
@@ -987,7 +987,7 @@ public class WiFIAdapter extends RecyclerView.Adapter<WiFIAdapter.ViewHolder> {
                             } else {
                                 sendEvent((isHandshake ? "Handshake" : "PMKID") + " saved to " + saved);
                                 monitor.stage(AttackStage.SAVE, AttackStage.State.DONE, saved);
-                                com.zalexdev.stryker.geomac.GeoHooks.recordHandshake(
+                                com.allrecon.app.geomac.GeoHooks.recordHandshake(
                                         context, network.getMac(), network.ssid);
                             }
                             activity.runOnUiThread(this::onFinished);

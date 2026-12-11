@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.arsenal;
+package com.allrecon.app.arsenal;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -17,9 +17,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Exploit;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Exploit;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.List;

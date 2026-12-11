@@ -1,9 +1,9 @@
-package com.zalexdev.stryker.geomac;
+package com.allrecon.app.geomac;
 
 import android.content.Context;
 
-import com.zalexdev.stryker.geomac.model.GeoPin;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.geomac.model.GeoPin;
+import com.allrecon.app.utils.Core;
 
 import java.util.HashSet;
 import java.util.concurrent.ExecutorService;

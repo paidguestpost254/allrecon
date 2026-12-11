@@ -1,10 +1,10 @@
-package com.zalexdev.stryker.ota;
+package com.allrecon.app.ota;
 
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
-import com.zalexdev.stryker.custom.News;
+import com.allrecon.app.custom.News;
 
 import java.util.ArrayList;
 import java.util.Collections;

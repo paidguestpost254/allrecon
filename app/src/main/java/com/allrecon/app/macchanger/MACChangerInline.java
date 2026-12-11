@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.macchanger;
+package com.allrecon.app.macchanger;
 
 import android.content.Context;
 import android.content.Intent;
@@ -16,10 +16,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.AdvancedProcess;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.SimpleProcess;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.AdvancedProcess;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.SimpleProcess;
 
 import java.util.ArrayList;
 import java.util.regex.Matcher;
@@ -64,7 +64,7 @@ public class MACChangerInline extends AppCompatActivity {
         new_mac.setText(mac);
         String finalMac = mac.toString();
         if (Build.VERSION.SDK_INT != Build.VERSION_CODES.R) {
-            new AdvancedProcess(this, this, "/data/data/com.zalexdev.stryker/files/changemac "
+            new AdvancedProcess(this, this, "/data/data/com.allrecon.app/files/changemac "
                     + iface
                     + " "
                     + finalMac, false) {

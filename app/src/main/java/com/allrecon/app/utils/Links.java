@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.utils;
+package com.allrecon.app.utils;
 
 public final class Links {
 

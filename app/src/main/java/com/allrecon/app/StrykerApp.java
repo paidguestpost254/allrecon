@@ -1,4 +1,4 @@
-package com.zalexdev.stryker;
+package com.allrecon.app;
 
 import android.app.Activity;
 import android.app.Application;
@@ -8,11 +8,11 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.zalexdev.stryker.logger.LogEntry;
-import com.zalexdev.stryker.logger.LogStore;
-import com.zalexdev.stryker.ota.NotificationCenter;
-import com.zalexdev.stryker.ota.UpdateScheduler;
-import com.zalexdev.stryker.utils.Utils;
+import com.allrecon.app.logger.LogEntry;
+import com.allrecon.app.logger.LogStore;
+import com.allrecon.app.ota.NotificationCenter;
+import com.allrecon.app.ota.UpdateScheduler;
+import com.allrecon.app.utils.Utils;
 
 public class StrykerApp extends com.stryker.terminal.App {
 
@@ -40,12 +40,12 @@ public class StrykerApp extends com.stryker.terminal.App {
         NotificationCenter.ensureChannel(this);
         UpdateScheduler.schedule(this);
         applyEdgeToEdgeInsets();
-        com.zalexdev.stryker.engine.GuestShellFactory.install();
+        com.allrecon.app.engine.GuestShellFactory.install();
         com.stryker.terminal.backend.TerminalSession.setShellChooser(() -> {
             try {
-                com.zalexdev.stryker.utils.Core core = new com.zalexdev.stryker.utils.Core(this);
-                if (!com.zalexdev.stryker.engine.EngineType.isChosen(core)) return null;
-                return com.zalexdev.stryker.engine.EngineType.isRootless(core) ? "ssh:guest" : null;
+                com.allrecon.app.utils.Core core = new com.allrecon.app.utils.Core(this);
+                if (!com.allrecon.app.engine.EngineType.isChosen(core)) return null;
+                return com.allrecon.app.engine.EngineType.isRootless(core) ? "ssh:guest" : null;
             } catch (Throwable t) {
                 return null;
             }

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.coremanger;
+package com.allrecon.app.coremanger;
 
 import android.app.Activity;
 import android.content.BroadcastReceiver;
@@ -33,11 +33,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Package;
-import com.zalexdev.stryker.engine.Apt;
-import com.zalexdev.stryker.install.InstallService;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Package;
+import com.allrecon.app.engine.Apt;
+import com.allrecon.app.install.InstallService;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.localnetwork.utils;
+package com.allrecon.app.localnetwork.utils;
 
-import com.zalexdev.stryker.localnetwork.nonroot.IpRange;
+import com.allrecon.app.localnetwork.nonroot.IpRange;
 
 import java.util.ArrayList;
 import java.util.Collections;

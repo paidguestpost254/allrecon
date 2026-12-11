@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.about;
+package com.allrecon.app.about;
 
 import android.content.Context;
 import android.graphics.drawable.GradientDrawable;
@@ -18,7 +18,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 import java.util.ArrayList;
 import java.util.List;

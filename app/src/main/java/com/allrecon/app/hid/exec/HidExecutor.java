@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.exec;
+package com.allrecon.app.hid.exec;
 
 import android.content.Context;
 
@@ -6,17 +6,17 @@ import androidx.annotation.MainThread;
 import androidx.annotation.NonNull;
 import androidx.annotation.WorkerThread;
 
-import com.zalexdev.stryker.hid.capability.HidCapabilities;
-import com.zalexdev.stryker.hid.capability.HidCapabilityProbe;
-import com.zalexdev.stryker.hid.configfs.UsbGadgetController;
-import com.zalexdev.stryker.hid.ducky.DuckyParseException;
-import com.zalexdev.stryker.hid.ducky.DuckyParser;
-import com.zalexdev.stryker.hid.ducky.Interpreter;
-import com.zalexdev.stryker.hid.ducky.Program;
-import com.zalexdev.stryker.hid.ducky.Step;
-import com.zalexdev.stryker.hid.keymap.Keymap;
-import com.zalexdev.stryker.hid.keymap.KeymapRegistry;
-import com.zalexdev.stryker.hid.report.HidReportStream;
+import com.allrecon.app.hid.capability.HidCapabilities;
+import com.allrecon.app.hid.capability.HidCapabilityProbe;
+import com.allrecon.app.hid.configfs.UsbGadgetController;
+import com.allrecon.app.hid.ducky.DuckyParseException;
+import com.allrecon.app.hid.ducky.DuckyParser;
+import com.allrecon.app.hid.ducky.Interpreter;
+import com.allrecon.app.hid.ducky.Program;
+import com.allrecon.app.hid.ducky.Step;
+import com.allrecon.app.hid.keymap.Keymap;
+import com.allrecon.app.hid.keymap.KeymapRegistry;
+import com.allrecon.app.hid.report.HidReportStream;
 
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicReference;

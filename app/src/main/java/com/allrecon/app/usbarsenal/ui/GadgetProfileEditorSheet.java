@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.usbarsenal.ui;
+package com.allrecon.app.usbarsenal.ui;
 
 import android.app.Activity;
 import android.content.Context;
@@ -21,11 +21,11 @@ import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.hid.configfs.GadgetFunction;
-import com.zalexdev.stryker.hid.configfs.GadgetProfile;
-import com.zalexdev.stryker.hid.configfs.TargetOs;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.hid.configfs.GadgetFunction;
+import com.allrecon.app.hid.configfs.GadgetProfile;
+import com.allrecon.app.hid.configfs.TargetOs;
+import com.allrecon.app.utils.Core;
 
 import java.util.EnumSet;
 import java.util.regex.Pattern;

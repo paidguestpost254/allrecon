@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.ui;
+package com.allrecon.app.hid.ui;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,8 +8,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.hid.payload.Payload;
+import com.allrecon.app.R;
+import com.allrecon.app.hid.payload.Payload;
 
 import java.util.ArrayList;
 import java.util.List;

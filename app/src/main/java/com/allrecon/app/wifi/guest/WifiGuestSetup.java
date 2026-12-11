@@ -1,19 +1,19 @@
-package com.zalexdev.stryker.wifi.guest;
+package com.allrecon.app.wifi.guest;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
 
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.engine.EngineType;
-import com.zalexdev.stryker.engine.Engines;
-import com.zalexdev.stryker.engine.GuestEngine;
-import com.zalexdev.stryker.engine.QemuInstaller;
-import com.zalexdev.stryker.engine.RootlessService;
-import com.zalexdev.stryker.engine.UmlProbe;
-import com.zalexdev.stryker.engine.VmSpecs;
-import com.zalexdev.stryker.engine.WifiDriverProbe;
-import com.zalexdev.stryker.engine.WifiEngine;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.engine.EngineType;
+import com.allrecon.app.engine.Engines;
+import com.allrecon.app.engine.GuestEngine;
+import com.allrecon.app.engine.QemuInstaller;
+import com.allrecon.app.engine.RootlessService;
+import com.allrecon.app.engine.UmlProbe;
+import com.allrecon.app.engine.VmSpecs;
+import com.allrecon.app.engine.WifiDriverProbe;
+import com.allrecon.app.engine.WifiEngine;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -282,8 +282,8 @@ public final class WifiGuestSetup {
 
     private String displayName(EngineType t) {
         return app.getString(t == EngineType.UML
-                ? com.zalexdev.stryker.R.string.engine_uml_name
-                : com.zalexdev.stryker.R.string.engine_vm_name);
+                ? com.allrecon.app.R.string.engine_uml_name
+                : com.allrecon.app.R.string.engine_vm_name);
     }
 
     private static String join(List<String> parts) {

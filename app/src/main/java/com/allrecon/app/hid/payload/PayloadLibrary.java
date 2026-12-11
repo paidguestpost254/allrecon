@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.payload;
+package com.allrecon.app.hid.payload;
 
 import android.content.Context;
 import android.content.res.AssetManager;
@@ -6,7 +6,7 @@ import android.content.res.AssetManager;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.utils.Core;
 
 import java.io.BufferedReader;
 import java.io.File;

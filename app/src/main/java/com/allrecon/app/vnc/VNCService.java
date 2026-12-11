@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.vnc;
+package com.allrecon.app.vnc;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -13,10 +13,10 @@ import android.os.IBinder;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.Utils;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.Utils;
 
 import java.io.IOException;
 import java.util.Timer;
@@ -24,10 +24,10 @@ import java.util.TimerTask;
 
 public class VNCService extends Service {
     private final String CHANNEL_ID = "VNCChannel";
-    public static final String ACTION_START = "com.zalexdev.stryker.vnc.action.START";
-    public static final String ACTION_STOP = "com.zalexdev.stryker.vnc.action.STOP";
-    public static final String EXTRA_RESOLUTION = "com.zalexdev.stryker.vnc.extra.resolution";
-    public static final String EXTRA_PORT = "com.zalexdev.stryker.vnc.extra.port";
+    public static final String ACTION_START = "com.allrecon.app.vnc.action.START";
+    public static final String ACTION_STOP = "com.allrecon.app.vnc.action.STOP";
+    public static final String EXTRA_RESOLUTION = "com.allrecon.app.vnc.extra.resolution";
+    public static final String EXTRA_PORT = "com.allrecon.app.vnc.extra.port";
     private Timer timer = new Timer();
     private String port = "";
     private Process vnc = null;
@@ -136,7 +136,7 @@ public class VNCService extends Service {
         if (!core.isRootless()) return;
         int p = parsePort(value);
         if (p <= 0) return;
-        com.zalexdev.stryker.engine.GuestEngine guest = core.guest();
+        com.allrecon.app.engine.GuestEngine guest = core.guest();
         boolean ok = guest.forwardPort(p, p);
         core.logger.writeLine(ok
                 ? "VNC port " + p + " forwarded out of " + guest.displayName()

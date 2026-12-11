@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.logger;
+package com.allrecon.app.logger;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -31,9 +31,9 @@ import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.settings.SettingsNew;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.settings.SettingsNew;
+import com.allrecon.app.utils.Core;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -439,7 +439,7 @@ public class LoggerFragment extends Fragment {
     }
 
     private File exportToShare(LogFilter snapshot) {
-        File out = com.zalexdev.stryker.utils.Exports.fresh(
+        File out = com.allrecon.app.utils.Exports.fresh(
                 context.getFilesDir(), EXPORT_PREFIX, EXPORT_SUFFIX);
         if (store.export(out, snapshot) < 0) return null;
         File shareDir = new File(core.getShareRoot());

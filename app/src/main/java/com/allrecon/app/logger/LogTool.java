@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.logger;
+package com.allrecon.app.logger;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;

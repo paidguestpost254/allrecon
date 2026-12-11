@@ -1,12 +1,12 @@
-package com.zalexdev.stryker.utils;
+package com.allrecon.app.utils;
 
 import android.app.Activity;
 import android.content.Context;
 
-import com.zalexdev.stryker.engine.GuestExec;
-import com.zalexdev.stryker.logger.LogEntry;
-import com.zalexdev.stryker.logger.LogStore;
-import com.zalexdev.stryker.logger.LogTool;
+import com.allrecon.app.engine.GuestExec;
+import com.allrecon.app.logger.LogEntry;
+import com.allrecon.app.logger.LogStore;
+import com.allrecon.app.logger.LogTool;
 
 import java.io.BufferedReader;
 import java.io.InputStream;

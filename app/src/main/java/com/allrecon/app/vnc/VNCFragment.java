@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.vnc;
+package com.allrecon.app.vnc;
 
 import android.app.Activity;
 import android.content.BroadcastReceiver;
@@ -38,15 +38,15 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.install.LogAdapter;
-import com.zalexdev.stryker.appintro.install.LogClassifier;
-import com.zalexdev.stryker.appintro.install.LogLevel;
-import com.zalexdev.stryker.appintro.install.LogLine;
-import com.zalexdev.stryker.vnc.install.VncInstallStage;
-import com.zalexdev.stryker.utils.AdvancedProcess;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.SimpleProcess;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.install.LogAdapter;
+import com.allrecon.app.appintro.install.LogClassifier;
+import com.allrecon.app.appintro.install.LogLevel;
+import com.allrecon.app.appintro.install.LogLine;
+import com.allrecon.app.vnc.install.VncInstallStage;
+import com.allrecon.app.utils.AdvancedProcess;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.SimpleProcess;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -278,7 +278,7 @@ public class VNCFragment extends Fragment {
     }
 
     private boolean stageForGuest() {
-        com.zalexdev.stryker.engine.GuestEngine guest = core.guest();
+        com.allrecon.app.engine.GuestEngine guest = core.guest();
         java.io.File share = guest.shareDir();
         if (share == null) share = new java.io.File(core.getShareRoot());
         java.io.File staging = new java.io.File(share, ".stryker-vnc");

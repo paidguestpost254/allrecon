@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.netdetect;
+package com.allrecon.app.netdetect;
 
 public final class ChipsetInfo {
 

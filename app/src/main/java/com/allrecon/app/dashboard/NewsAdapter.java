@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.dashboard;
+package com.allrecon.app.dashboard;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -24,8 +24,8 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.imageview.ShapeableImageView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.News;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.News;
 
 import java.util.ArrayList;
 import java.util.HashSet;

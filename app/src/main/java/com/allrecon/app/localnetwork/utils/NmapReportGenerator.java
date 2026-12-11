@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.localnetwork.utils;
+package com.allrecon.app.localnetwork.utils;
 
-import static com.zalexdev.stryker.utils.Core.EXECUTE;
+import static com.allrecon.app.utils.Core.EXECUTE;
 
 import android.app.IntentService;
 import android.app.NotificationChannel;
@@ -10,10 +10,10 @@ import android.content.Intent;
 
 import androidx.core.app.NotificationCompat;
 
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.engine.GuestExec;
-import com.zalexdev.stryker.logger.Logger;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.engine.GuestExec;
+import com.allrecon.app.logger.Logger;
+import com.allrecon.app.utils.Core;
 
 import java.io.BufferedReader;
 import java.io.IOException;

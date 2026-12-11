@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.handshakes.utils;
+package com.allrecon.app.handshakes.utils;
 
 import android.content.Context;
 import android.content.Intent;
@@ -12,7 +12,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public final class BruteJobs {
 
-    public static final String ACTION_STOP = "com.zalexdev.stryker.BRUTE_STOP";
+    public static final String ACTION_STOP = "com.allrecon.app.BRUTE_STOP";
     public static final String EXTRA_KEY = "brute_key";
 
     public interface Listener {

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.utils;
+package com.allrecon.app.utils;
 
 import android.app.Activity;
 import android.content.Context;
@@ -7,7 +7,7 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 import java.util.ArrayList;
 import java.util.List;

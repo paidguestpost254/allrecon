@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.usbarsenal;
+package com.allrecon.app.usbarsenal;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -9,9 +9,9 @@ import android.database.sqlite.SQLiteOpenHelper;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.zalexdev.stryker.hid.configfs.GadgetFunction;
-import com.zalexdev.stryker.hid.configfs.GadgetProfile;
-import com.zalexdev.stryker.hid.configfs.TargetOs;
+import com.allrecon.app.hid.configfs.GadgetFunction;
+import com.allrecon.app.hid.configfs.GadgetProfile;
+import com.allrecon.app.hid.configfs.TargetOs;
 
 import java.util.ArrayList;
 import java.util.EnumSet;

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.about;
+package com.allrecon.app.about;
 
 import android.graphics.PorterDuff;
 import android.os.Bundle;
@@ -18,7 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public class ThanksActivity extends AppCompatActivity {
 

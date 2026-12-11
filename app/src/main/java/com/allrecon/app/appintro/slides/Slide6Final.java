@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.slides;
+package com.allrecon.app.appintro.slides;
 
 import android.app.Activity;
 import android.content.Context;
@@ -12,12 +12,12 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.IntroLayout;
-import com.zalexdev.stryker.appintro.IntroPage;
-import com.zalexdev.stryker.engine.EngineType;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.IntroLayout;
+import com.allrecon.app.appintro.IntroPage;
+import com.allrecon.app.engine.EngineType;
+import com.allrecon.app.utils.Core;
 
 public class Slide6Final extends Fragment implements IntroPage {
 

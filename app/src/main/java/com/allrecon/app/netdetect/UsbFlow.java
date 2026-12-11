@@ -1,16 +1,16 @@
-package com.zalexdev.stryker.netdetect;
+package com.allrecon.app.netdetect;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
 
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.engine.EngineType;
-import com.zalexdev.stryker.engine.Engines;
-import com.zalexdev.stryker.engine.GuestEngine;
-import com.zalexdev.stryker.engine.GuestUsb;
-import com.zalexdev.stryker.engine.RootlessService;
-import com.zalexdev.stryker.engine.WifiEngine;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.engine.EngineType;
+import com.allrecon.app.engine.Engines;
+import com.allrecon.app.engine.GuestEngine;
+import com.allrecon.app.engine.GuestUsb;
+import com.allrecon.app.engine.RootlessService;
+import com.allrecon.app.engine.WifiEngine;
+import com.allrecon.app.utils.Core;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -55,10 +55,10 @@ public final class UsbFlow {
         } catch (Throwable t) {
             StrykerLog.e(TAG, "flow failed", t);
             try {
-                com.zalexdev.stryker.logger.LogStore store =
-                        com.zalexdev.stryker.logger.LogStore.peek();
+                com.allrecon.app.logger.LogStore store =
+                        com.allrecon.app.logger.LogStore.peek();
                 if (store != null) {
-                    store.add(com.zalexdev.stryker.logger.LogEntry.ERR, "usb",
+                    store.add(com.allrecon.app.logger.LogEntry.ERR, "usb",
                             "USB sheet: " + t);
                 }
             } catch (Throwable ignored) {

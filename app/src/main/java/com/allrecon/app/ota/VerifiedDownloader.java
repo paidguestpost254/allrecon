@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.ota;
+package com.allrecon.app.ota;
 
 import java.io.File;
 import java.io.IOException;

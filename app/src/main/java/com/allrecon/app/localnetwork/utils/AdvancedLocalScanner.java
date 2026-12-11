@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.localnetwork.utils;
+package com.allrecon.app.localnetwork.utils;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -6,14 +6,14 @@ import android.content.Context;
 import android.net.DhcpInfo;
 import android.net.wifi.WifiManager;
 
-import com.zalexdev.stryker.custom.Device;
-import com.zalexdev.stryker.custom.Port;
-import com.zalexdev.stryker.localnetwork.nonroot.IpRange;
-import com.zalexdev.stryker.localnetwork.nonroot.NonRootScanner;
-import com.zalexdev.stryker.logger.Logger;
-import com.zalexdev.stryker.utils.AdvancedProcess;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.GuestFiles;
+import com.allrecon.app.custom.Device;
+import com.allrecon.app.custom.Port;
+import com.allrecon.app.localnetwork.nonroot.IpRange;
+import com.allrecon.app.localnetwork.nonroot.NonRootScanner;
+import com.allrecon.app.logger.Logger;
+import com.allrecon.app.utils.AdvancedProcess;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.GuestFiles;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -427,7 +427,7 @@ public abstract class AdvancedLocalScanner {
                 if (mac.find()) {
                     device.setMac(Objects.requireNonNull(mac.group(0)).toUpperCase(Locale.ROOT));
                 }
-                String vendor = com.zalexdev.stryker.localnetwork.utils.MacLine.vendorOf(temp);
+                String vendor = com.allrecon.app.localnetwork.utils.MacLine.vendorOf(temp);
                 device.setVendor(vendor);
             } else if (temp.contains("Running:")) {
                 device.setOs(temp.replace("Running: ", "").replace("Microsoft", ""));

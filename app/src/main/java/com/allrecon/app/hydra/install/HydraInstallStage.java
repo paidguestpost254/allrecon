@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.hydra.install;
+package com.allrecon.app.hydra.install;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public enum HydraInstallStage {
     REFRESH(R.string.hydra_install_stage_refresh),

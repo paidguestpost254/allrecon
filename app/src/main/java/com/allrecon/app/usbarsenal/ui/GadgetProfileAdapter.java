@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.usbarsenal.ui;
+package com.allrecon.app.usbarsenal.ui;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,9 +8,9 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.hid.configfs.GadgetFunction;
-import com.zalexdev.stryker.hid.configfs.GadgetProfile;
+import com.allrecon.app.R;
+import com.allrecon.app.hid.configfs.GadgetFunction;
+import com.allrecon.app.hid.configfs.GadgetProfile;
 
 import java.util.ArrayList;
 import java.util.Iterator;

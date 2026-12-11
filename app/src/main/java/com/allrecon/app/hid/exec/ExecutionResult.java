@@ -1,8 +1,8 @@
-package com.zalexdev.stryker.hid.exec;
+package com.allrecon.app.hid.exec;
 
 import androidx.annotation.NonNull;
 
-import com.zalexdev.stryker.hid.capability.HidCapabilities;
+import com.allrecon.app.hid.capability.HidCapabilities;
 
 public final class ExecutionResult {
 

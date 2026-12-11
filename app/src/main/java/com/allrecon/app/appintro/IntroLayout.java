@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro;
+package com.allrecon.app.appintro;
 
 import android.view.View;
 

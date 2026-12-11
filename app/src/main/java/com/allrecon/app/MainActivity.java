@@ -1,4 +1,4 @@
-package com.zalexdev.stryker;
+package com.allrecon.app;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -33,30 +33,30 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
-import com.zalexdev.stryker.about.AboutFragment;
-import com.zalexdev.stryker.appintro.AppIntroActivity;
-import com.zalexdev.stryker.coremanger.CoreManager;
-import com.zalexdev.stryker.custom.Device;
-import com.zalexdev.stryker.custom.WiFINetwork;
-import com.zalexdev.stryker.dashboard.Dashboard;
-import com.zalexdev.stryker.arsenal.ArsenalFragment;
-import com.zalexdev.stryker.geomac.GeoMac;
-import com.zalexdev.stryker.handshakes.HandshakeStorage;
-import com.zalexdev.stryker.localnetwork.LocalMain;
-import com.zalexdev.stryker.macchanger.MACChangerFragment;
-import com.zalexdev.stryker.metasploit.InstallMetasploit;
-import com.zalexdev.stryker.metasploit.utils.MetasploitUtils;
-import com.zalexdev.stryker.nmap.NmapScanner;
-import com.zalexdev.stryker.nuclei.InstallNuclei;
-import com.zalexdev.stryker.ota.UpdateManager;
-import com.zalexdev.stryker.settings.SettingsNew;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.PromoDialogs;
-import com.zalexdev.stryker.hid.ui.HidFragment;
-import com.zalexdev.stryker.usbarsenal.ui.UsbArsenalFragment;
-import com.zalexdev.stryker.vnc.VNCFragment;
-import com.zalexdev.stryker.wifi.Wifi;
-import com.zalexdev.stryker.wpair.WpairFragment;
+import com.allrecon.app.about.AboutFragment;
+import com.allrecon.app.appintro.AppIntroActivity;
+import com.allrecon.app.coremanger.CoreManager;
+import com.allrecon.app.custom.Device;
+import com.allrecon.app.custom.WiFINetwork;
+import com.allrecon.app.dashboard.Dashboard;
+import com.allrecon.app.arsenal.ArsenalFragment;
+import com.allrecon.app.geomac.GeoMac;
+import com.allrecon.app.handshakes.HandshakeStorage;
+import com.allrecon.app.localnetwork.LocalMain;
+import com.allrecon.app.macchanger.MACChangerFragment;
+import com.allrecon.app.metasploit.InstallMetasploit;
+import com.allrecon.app.metasploit.utils.MetasploitUtils;
+import com.allrecon.app.nmap.NmapScanner;
+import com.allrecon.app.nuclei.InstallNuclei;
+import com.allrecon.app.ota.UpdateManager;
+import com.allrecon.app.settings.SettingsNew;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.PromoDialogs;
+import com.allrecon.app.hid.ui.HidFragment;
+import com.allrecon.app.usbarsenal.ui.UsbArsenalFragment;
+import com.allrecon.app.vnc.VNCFragment;
+import com.allrecon.app.wifi.Wifi;
+import com.allrecon.app.wpair.WpairFragment;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -99,7 +99,7 @@ public class MainActivity extends AppCompatActivity {
     private ArrayList<Device> devices = new ArrayList<>();
     private boolean usbState = false;
     private BottomSheetDialog usbDialog;
-    private com.zalexdev.stryker.netdetect.UsbDialogRenderer usbRenderer;
+    private com.allrecon.app.netdetect.UsbDialogRenderer usbRenderer;
     private final Receiver receiver = new Receiver();
 
     private volatile boolean landed;
@@ -111,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         core = new Core(this);
-        com.zalexdev.stryker.logger.LogStore.from(getApplicationContext());
+        com.allrecon.app.logger.LogStore.from(getApplicationContext());
         setContentView(R.layout.activity_main);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             String NOTIFICATION_PERMISSION = Manifest.permission.POST_NOTIFICATIONS;
@@ -136,7 +136,7 @@ public class MainActivity extends AppCompatActivity {
 
         new Thread(this::copyAssets).start();
         if (core.getBoolean("clean_after_update")) {
-            new Thread(() -> core.deleteFile("/data/data/com.zalexdev.stryker/files/Stryker.apk")).start();
+            new Thread(() -> core.deleteFile("/data/data/com.allrecon.app/files/Stryker.apk")).start();
             core.remove("clean_after_update");
         }
 
@@ -200,7 +200,7 @@ public class MainActivity extends AppCompatActivity {
         TextView chrootStatus = navView.findViewById(R.id.drawer_chroot_status);
         View statusDot = navView.findViewById(R.id.drawer_status_dot);
         if (chrootStatus == null && statusDot == null) return;
-        if (!com.zalexdev.stryker.engine.EngineType.isChosen(core)) {
+        if (!com.allrecon.app.engine.EngineType.isChosen(core)) {
             vmReady = false;
             if (chrootStatus != null) chrootStatus.setText(R.string.engine_not_chosen);
             if (statusDot != null) {
@@ -214,8 +214,8 @@ public class MainActivity extends AppCompatActivity {
         new Thread(() -> {
             boolean rootless = core.isRootless();
             boolean mounted = !rootless && core.isMounted();
-            com.zalexdev.stryker.engine.EngineStatus es =
-                    com.zalexdev.stryker.engine.EngineStatus.current(core, mounted, rootless);
+            com.allrecon.app.engine.EngineStatus es =
+                    com.allrecon.app.engine.EngineStatus.current(core, mounted, rootless);
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 if (chrootStatus != null) chrootStatus.setText(es.label);
@@ -318,7 +318,7 @@ public class MainActivity extends AppCompatActivity {
         this.networks = networks;
     }
 
-    private com.zalexdev.stryker.netdetect.UsbFlow usbFlow;
+    private com.allrecon.app.netdetect.UsbFlow usbFlow;
 
     private void usbDialog() {
         if (usbDialog != null && usbDialog.isShowing()) {
@@ -329,8 +329,8 @@ public class MainActivity extends AppCompatActivity {
         usbDialog.setDismissWithAnimation(true);
         usbDialog.setContentView(R.layout.usb_dialog);
 
-        com.zalexdev.stryker.netdetect.UsbDialogRenderer renderer =
-                new com.zalexdev.stryker.netdetect.UsbDialogRenderer(
+        com.allrecon.app.netdetect.UsbDialogRenderer renderer =
+                new com.allrecon.app.netdetect.UsbDialogRenderer(
                         usbDialog.getWindow() == null
                                 ? usbDialog.findViewById(android.R.id.content)
                                 : usbDialog.getWindow().getDecorView(),
@@ -352,9 +352,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void startUsbFlow() {
         if (usbFlow != null) usbFlow.cancel();
-        final com.zalexdev.stryker.netdetect.UsbDialogRenderer renderer = usbRenderer;
+        final com.allrecon.app.netdetect.UsbDialogRenderer renderer = usbRenderer;
         if (renderer == null) return;
-        usbFlow = new com.zalexdev.stryker.netdetect.UsbFlow(this, (report, chain) ->
+        usbFlow = new com.allrecon.app.netdetect.UsbFlow(this, (report, chain) ->
                 runOnUiThread(() -> {
                     if (usbDialog == null || !usbDialog.isShowing() || usbRenderer != renderer) {
                         return;
@@ -364,16 +364,16 @@ public class MainActivity extends AppCompatActivity {
         usbFlow.start();
     }
 
-    private void applyUsbFix(com.zalexdev.stryker.netdetect.UsbChain.Fix fix,
-                             com.zalexdev.stryker.netdetect.UsbDeviceReport report) {
+    private void applyUsbFix(com.allrecon.app.netdetect.UsbChain.Fix fix,
+                             com.allrecon.app.netdetect.UsbDeviceReport report) {
         switch (fix) {
             case SETUP_GUEST:
                 if (usbDialog != null) usbDialog.dismiss();
-                com.zalexdev.stryker.wifi.guest.WifiGuestSetupDialog.show(this, (armed, iface) -> {});
+                com.allrecon.app.wifi.guest.WifiGuestSetupDialog.show(this, (armed, iface) -> {});
                 break;
 
             case SEARCH_DRIVER:
-                openUrl(com.zalexdev.stryker.netdetect.UsbChain.searchUrl(report));
+                openUrl(com.allrecon.app.netdetect.UsbChain.searchUrl(report));
                 break;
 
             case RETRY:
@@ -413,19 +413,19 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startRootlessLaunch() {
-        com.zalexdev.stryker.engine.GuestEngine engine =
-                com.zalexdev.stryker.engine.Engines.active(core);
+        com.allrecon.app.engine.GuestEngine engine =
+                com.allrecon.app.engine.Engines.active(core);
         boolean forced = core.getBoolean(
-                com.zalexdev.stryker.engine.EngineType.PREF_FORCED);
+                com.allrecon.app.engine.EngineType.PREF_FORCED);
         if (!core.getBoolean("first_open")) {
             core.putString("username", "User");
             launchRunning = false;
             startActivity(new Intent(this, AppIntroActivity.class));
             return;
         }
-        com.zalexdev.stryker.engine.EngineType chosen =
-                com.zalexdev.stryker.engine.EngineType.active(core);
-        if (!forced && com.zalexdev.stryker.engine.EnginePayload.outdated(core)) {
+        com.allrecon.app.engine.EngineType chosen =
+                com.allrecon.app.engine.EngineType.active(core);
+        if (!forced && com.allrecon.app.engine.EnginePayload.outdated(core)) {
             launchRunning = false;
             startActivity(AppIntroActivity.replaceIntent(this, chosen));
             return;
@@ -441,7 +441,7 @@ public class MainActivity extends AppCompatActivity {
             startActivity(new Intent(this, AppIntroActivity.class));
             return;
         }
-        com.zalexdev.stryker.engine.RootlessService.start(this);
+        com.allrecon.app.engine.RootlessService.start(this);
         landOn(new Dashboard());
         schedulePromo();
         checkForUsb();
@@ -451,8 +451,8 @@ public class MainActivity extends AppCompatActivity {
         if (!forced) watchEngineBoot(engine);
     }
 
-    private boolean isEngineVerified(com.zalexdev.stryker.engine.GuestEngine engine) {
-        String key = com.zalexdev.stryker.engine.EngineType.PREF_VERIFIED;
+    private boolean isEngineVerified(com.allrecon.app.engine.GuestEngine engine) {
+        String key = com.allrecon.app.engine.EngineType.PREF_VERIFIED;
         if (core.contains(key)) return core.getBoolean(key);
         if (engine.isInstalled() && core.getBoolean("first_open")) {
             core.putBoolean(key, true);
@@ -463,7 +463,7 @@ public class MainActivity extends AppCompatActivity {
 
     private static final long LAUNCH_BOOT_DEADLINE_MS = 210_000;
 
-    private void watchEngineBoot(com.zalexdev.stryker.engine.GuestEngine engine) {
+    private void watchEngineBoot(com.allrecon.app.engine.GuestEngine engine) {
         Thread watchdog = new Thread(() -> {
             long deadline = System.currentTimeMillis() + LAUNCH_BOOT_DEADLINE_MS;
             while (System.currentTimeMillis() < deadline) {
@@ -482,16 +482,16 @@ public class MainActivity extends AppCompatActivity {
         watchdog.start();
     }
 
-    private void showEngineGate(com.zalexdev.stryker.engine.GuestEngine dead) {
+    private void showEngineGate(com.allrecon.app.engine.GuestEngine dead) {
         if (isFinishing() || isDestroyed()) return;
-        com.zalexdev.stryker.engine.EngineType failed = dead.type();
-        com.zalexdev.stryker.engine.EngineType next =
-                failed == com.zalexdev.stryker.engine.EngineType.UML
-                        ? com.zalexdev.stryker.engine.EngineType.ROOTLESS
-                        : com.zalexdev.stryker.engine.EngineType.UML;
+        com.allrecon.app.engine.EngineType failed = dead.type();
+        com.allrecon.app.engine.EngineType next =
+                failed == com.allrecon.app.engine.EngineType.UML
+                        ? com.allrecon.app.engine.EngineType.ROOTLESS
+                        : com.allrecon.app.engine.EngineType.UML;
         boolean haveAlternative =
-                com.zalexdev.stryker.engine.EngineType.rootlessSupported(this)
-                        && failed != com.zalexdev.stryker.engine.EngineType.CHROOT;
+                com.allrecon.app.engine.EngineType.rootlessSupported(this)
+                        && failed != com.allrecon.app.engine.EngineType.CHROOT;
 
         androidx.appcompat.app.AlertDialog.Builder b =
                 new androidx.appcompat.app.AlertDialog.Builder(this)
@@ -499,7 +499,7 @@ public class MainActivity extends AppCompatActivity {
                         .setTitle(R.string.setup_gate_title);
 
         if (haveAlternative) {
-            String nextName = com.zalexdev.stryker.engine.Engines.active(this, next).displayName();
+            String nextName = com.allrecon.app.engine.Engines.active(this, next).displayName();
             b.setMessage(getString(R.string.setup_gate_body, dead.displayName(), nextName))
                     .setPositiveButton(R.string.setup_gate_action,
                             (d, w) -> reinstallOn(next));
@@ -511,13 +511,13 @@ public class MainActivity extends AppCompatActivity {
         b.show();
     }
 
-    private void reinstallOn(com.zalexdev.stryker.engine.EngineType next) {
+    private void reinstallOn(com.allrecon.app.engine.EngineType next) {
         Context appContext = getApplicationContext();
-        Thread stop = new Thread(() -> com.zalexdev.stryker.engine.Engines.stopAll(appContext));
+        Thread stop = new Thread(() -> com.allrecon.app.engine.Engines.stopAll(appContext));
         stop.setDaemon(true);
         stop.start();
-        com.zalexdev.stryker.engine.EngineType.persist(core, next);
-        core.putBoolean(com.zalexdev.stryker.engine.EngineType.PREF_VERIFIED, false);
+        com.allrecon.app.engine.EngineType.persist(core, next);
+        core.putBoolean(com.allrecon.app.engine.EngineType.PREF_VERIFIED, false);
         Intent intent = new Intent(this, AppIntroActivity.class);
         intent.putExtra(AppIntroActivity.EXTRA_REPAIR_ENGINE, next.name());
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -543,7 +543,7 @@ public class MainActivity extends AppCompatActivity {
                     || core.probeFolder(Core.CHROOT_ROOT + "/usr") == Core.Presence.NO) {
                 launchRunning = false;
                 Intent update = AppIntroActivity.updateIntent(this,
-                        com.zalexdev.stryker.engine.EngineType.CHROOT);
+                        com.allrecon.app.engine.EngineType.CHROOT);
                 if (core.hasLegacyChroot()) {
                     update.putExtra(AppIntroActivity.EXTRA_MIGRATE, true);
                 }
@@ -567,7 +567,7 @@ public class MainActivity extends AppCompatActivity {
                 if (core != null && core.getBoolean("msf")) {
                     metasploitUtils = new MetasploitUtils(MainActivity.this, MainActivity.this);
                 }
-                if (core != null) core.chmodFolder("/data/data/com.zalexdev.stryker/files");
+                if (core != null) core.chmodFolder("/data/data/com.allrecon.app/files");
             }).start();
         }).start();
     }
@@ -607,7 +607,7 @@ public class MainActivity extends AppCompatActivity {
             OutputStream out = null;
             try {
                 in = assetManager.open(filename);
-                File outFile = new File("/data/data/com.zalexdev.stryker/files/", filename);
+                File outFile = new File("/data/data/com.allrecon.app/files/", filename);
                 out = new FileOutputStream(outFile);
                 copyFile(in, out);
                 out.close();
@@ -852,12 +852,12 @@ public class MainActivity extends AppCompatActivity {
             if (itemId == R.id.nuclei_item) return new InstallNuclei();
             if (itemId == R.id.hs_item) return new HandshakeStorage();
             if (itemId == R.id.metasploit_item) return new InstallMetasploit();
-            if (itemId == R.id.wordlists_item) return new com.zalexdev.stryker.wordlists.WordlistsFragment();
+            if (itemId == R.id.wordlists_item) return new com.allrecon.app.wordlists.WordlistsFragment();
             if (itemId == R.id.geomac_item) return new GeoMac();
             if (itemId == R.id.nmap_item) return new NmapScanner();
             if (itemId == R.id.wpair_item) return new WpairFragment();
             if (itemId == R.id.about_item) return new AboutFragment();
-            if (itemId == R.id.logs_item) return new com.zalexdev.stryker.logger.LoggerFragment();
+            if (itemId == R.id.logs_item) return new com.allrecon.app.logger.LoggerFragment();
             if (itemId == R.id.vnc_item) return new VNCFragment();
             if (itemId == R.id.hid_item) return new HidFragment();
             if (itemId == R.id.usb_arsenal_item) return new UsbArsenalFragment();

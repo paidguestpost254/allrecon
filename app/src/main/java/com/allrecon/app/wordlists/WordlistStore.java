@@ -1,10 +1,10 @@
-package com.zalexdev.stryker.wordlists;
+package com.allrecon.app.wordlists;
 
 import android.content.Context;
 import android.net.Uri;
 
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.GuestFiles;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.GuestFiles;
 
 import org.json.JSONException;
 import org.json.JSONObject;

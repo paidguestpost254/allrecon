@@ -1,9 +1,9 @@
-package com.zalexdev.stryker.geomac.store;
+package com.allrecon.app.geomac.store;
 
 import android.content.Context;
 
-import com.zalexdev.stryker.geomac.model.GeoPin;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.geomac.model.GeoPin;
+import com.allrecon.app.utils.Core;
 
 import org.json.JSONArray;
 import org.json.JSONException;

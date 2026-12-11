@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.logger;
+package com.allrecon.app.logger;
 
 import android.content.Context;
 import android.util.Log;
@@ -13,7 +13,7 @@ import android.os.SystemClock;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.utils.Core;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -38,7 +38,7 @@ import java.util.regex.Pattern;
 public final class LogStore {
 
     private static final String TAG = "LogStore";
-    public static final String ACTION_UPDATED = "com.zalexdev.stryker.LOG_UPDATED";
+    public static final String ACTION_UPDATED = "com.allrecon.app.LOG_UPDATED";
 
     private static final int MAX_ROWS = 200_000;
     private static final int TRIM_EVERY = 4_000;

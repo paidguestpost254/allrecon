@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.metasploit.adapters;
+package com.allrecon.app.metasploit.adapters;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -14,10 +14,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Argument;
-import com.zalexdev.stryker.custom.MsfExploit;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Argument;
+import com.allrecon.app.custom.MsfExploit;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 

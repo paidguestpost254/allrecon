@@ -1,7 +1,7 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
 
 public final class EngineStatus {
 

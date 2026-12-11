@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.handshakes;
+package com.allrecon.app.handshakes;
 
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;

@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.metasploit.install;
+package com.allrecon.app.metasploit.install;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public enum MsfInstallStage {
     REFRESH_INDEX(R.string.msf_stage_index),

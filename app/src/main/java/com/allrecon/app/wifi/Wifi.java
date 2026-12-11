@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wifi;
+package com.allrecon.app.wifi;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -31,15 +31,15 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textview.MaterialTextView;
 import com.nambimobile.widgets.efab.ExpandableFab;
 import com.nambimobile.widgets.efab.FabOption;
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.WiFINetwork;
-import com.zalexdev.stryker.utils.AdvancedProcess;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.wifi.attack.AttackKind;
-import com.zalexdev.stryker.wifi.attack.AttackMetric;
-import com.zalexdev.stryker.wifi.attack.AttackMonitor;
-import com.zalexdev.stryker.wifi.attack.AttackStage;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.WiFINetwork;
+import com.allrecon.app.utils.AdvancedProcess;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.wifi.attack.AttackKind;
+import com.allrecon.app.wifi.attack.AttackMetric;
+import com.allrecon.app.wifi.attack.AttackMonitor;
+import com.allrecon.app.wifi.attack.AttackStage;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -213,9 +213,9 @@ public class Wifi extends Fragment {
         scanThread = new Thread(() -> {
             try {
                 if (core.isRootless()) {
-                    com.zalexdev.stryker.engine.WifiEngine.ensureStarting(context);
-                    com.zalexdev.stryker.logger.Logger log = new com.zalexdev.stryker.logger.Logger();
-                    com.zalexdev.stryker.engine.GuestEngine guest = core.guest();
+                    com.allrecon.app.engine.WifiEngine.ensureStarting(context);
+                    com.allrecon.app.logger.Logger log = new com.allrecon.app.logger.Logger();
+                    com.allrecon.app.engine.GuestEngine guest = core.guest();
                     log.writeLine("Rootless WiFi: passing USB adapter into "
                             + guest.displayName() + "…", 1, "wifi");
                     boolean attached = guest.ensureUsbWifiAttached();
@@ -268,8 +268,8 @@ public class Wifi extends Fragment {
                 }
                 ArrayList<String> wlans = core.getInterfacesList();
                 if (!core.isRootless() && !wlans.contains(wlan) && !wlans.contains(wlan + "mon")) {
-                    com.zalexdev.stryker.engine.WifiDriverProbe.Result probe =
-                            com.zalexdev.stryker.engine.WifiDriverProbe.probe(context, core);
+                    com.allrecon.app.engine.WifiDriverProbe.Result probe =
+                            com.allrecon.app.engine.WifiDriverProbe.probe(context, core);
                     if (probe.needsGuest()) {
                         safeUi(() -> showKernelNoDriverState(probe));
                         return;
@@ -295,7 +295,7 @@ public class Wifi extends Fragment {
                 if (core.getBoolean("geomac_bg_scan") && list != null) {
                     for (WiFINetwork n : list) {
                         if (n != null && n.getMac() != null && !n.getMac().isEmpty()) {
-                            com.zalexdev.stryker.geomac.GeoHooks.recordScan(
+                            com.allrecon.app.geomac.GeoHooks.recordScan(
                                     context, n.getMac(), n.getSsid());
                         }
                     }
@@ -324,7 +324,7 @@ public class Wifi extends Fragment {
 
                 if (activity == null || !alive.get()) return;
                 if (list.isEmpty() && core.isRootless()) {
-                    new com.zalexdev.stryker.logger.Logger().writeLine(
+                    new com.allrecon.app.logger.Logger().writeLine(
                             "Scan returned 0 networks — guest state:", 3, "wifi");
                     core.customChrootCommand("echo '### iw dev'; iw dev 2>&1; "
                             + "echo '### reg'; iw reg get 2>&1; "
@@ -402,7 +402,7 @@ public class Wifi extends Fragment {
     }
 
     private void showKernelNoDriverState(
-            com.zalexdev.stryker.engine.WifiDriverProbe.Result probe) {
+            com.allrecon.app.engine.WifiDriverProbe.Result probe) {
         if (img != null) { img.setAnimation(R.raw.nothing); img.playAnimation(); }
         renderListState(false);
         text1.setText(R.string.wifi_nodriver_state_title);
@@ -419,7 +419,7 @@ public class Wifi extends Fragment {
         fab.hide();
     }
 
-    private void offerWifiGuest(com.zalexdev.stryker.engine.WifiDriverProbe.Result probe) {
+    private void offerWifiGuest(com.allrecon.app.engine.WifiDriverProbe.Result probe) {
         if (context == null || activity == null) return;
         new MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.wifi_nodriver_title)
@@ -432,7 +432,7 @@ public class Wifi extends Fragment {
 
     private void startWifiGuestSetup() {
         if (activity == null) return;
-        com.zalexdev.stryker.wifi.guest.WifiGuestSetupDialog.show(activity, (armed, iface) -> {
+        com.allrecon.app.wifi.guest.WifiGuestSetupDialog.show(activity, (armed, iface) -> {
             if (!armed) return;
             wlan = iface;
             bindCoreToInterface();
@@ -448,7 +448,7 @@ public class Wifi extends Fragment {
         tryagain.setVisibility(View.VISIBLE);
         tryagain.setText(R.string.try_again);
         tryagain.setOnClickListener(v -> {
-            com.zalexdev.stryker.engine.WifiEngine.ensureStarting(context);
+            com.allrecon.app.engine.WifiEngine.ensureStarting(context);
             scan();
         });
         scanProgress.setVisibility(View.GONE);
@@ -461,9 +461,9 @@ public class Wifi extends Fragment {
     }
 
     private void reportNoDriver() {
-        String setUpFor = com.zalexdev.stryker.engine.WifiEngine.adapter(core);
-        com.zalexdev.stryker.engine.WifiDriverProbe.Result now = setUpFor.isEmpty() ? null
-                : com.zalexdev.stryker.engine.WifiDriverProbe.probe(context, new Core(context));
+        String setUpFor = com.allrecon.app.engine.WifiEngine.adapter(core);
+        com.allrecon.app.engine.WifiDriverProbe.Result now = setUpFor.isEmpty() ? null
+                : com.allrecon.app.engine.WifiDriverProbe.probe(context, new Core(context));
         final boolean swapped = now != null && !now.vidPid.isEmpty()
                 && !setUpFor.equals(now.vidPid);
         final String nowLabel = now == null ? "" : now.label;
@@ -553,9 +553,9 @@ public class Wifi extends Fragment {
             Core phone = new Core(context);
             for (String s : phone.getInterfacesList()) if (!ifaces.contains(s)) ifaces.add(s);
 
-            com.zalexdev.stryker.engine.EngineType guestType =
-                    com.zalexdev.stryker.engine.WifiEngine.armed(phone)
-                            ? com.zalexdev.stryker.engine.WifiEngine.configured(phone) : null;
+            com.allrecon.app.engine.EngineType guestType =
+                    com.allrecon.app.engine.WifiEngine.armed(phone)
+                            ? com.allrecon.app.engine.WifiEngine.configured(phone) : null;
             if (guestType != null) {
                 try {
                     Core guestCore = new Core(context).overrideEngine(guestType);
@@ -575,7 +575,7 @@ public class Wifi extends Fragment {
         String[] items = new String[interfaces.size() + 1];
         for (int i = 0; i < interfaces.size(); i++) {
             String name = interfaces.get(i);
-            items[i] = com.zalexdev.stryker.engine.WifiEngine.isGuestInterface(core, name)
+            items[i] = com.allrecon.app.engine.WifiEngine.isGuestInterface(core, name)
                     ? getString(R.string.wifi_guest_active_meta, name) : name;
         }
         items[items.length - 1] = context.getString(R.string.customvalue);
@@ -629,7 +629,7 @@ public class Wifi extends Fragment {
     private void bindCoreToInterface() {
         if (core == null) return;
         String selected = core.getString("wlan_wifi");
-        com.zalexdev.stryker.engine.WifiEngine.bindFor(core.overrideEngine(null), selected);
+        com.allrecon.app.engine.WifiEngine.bindFor(core.overrideEngine(null), selected);
     }
 
     public boolean wifienabled() {
@@ -924,7 +924,7 @@ public class Wifi extends Fragment {
                                         networksHS.add(temp);
                                         wifimacs.add(temp.getMac());
                                         if (core.getBoolean("geomac_bg_scan")) {
-                                            com.zalexdev.stryker.geomac.GeoHooks.recordScan(
+                                            com.allrecon.app.geomac.GeoHooks.recordScan(
                                                     context, temp.getMac(), temp.getSsid());
                                         }
                                     }

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.usbarsenal.ui;
+package com.allrecon.app.usbarsenal.ui;
 
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,15 +16,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.hid.capability.HidCapabilities;
-import com.zalexdev.stryker.hid.capability.HidCapabilityProbe;
-import com.zalexdev.stryker.hid.configfs.GadgetFunction;
-import com.zalexdev.stryker.hid.configfs.GadgetProfile;
-import com.zalexdev.stryker.hid.configfs.GadgetState;
-import com.zalexdev.stryker.hid.configfs.UsbGadgetController;
-import com.zalexdev.stryker.usbarsenal.GadgetProfileDb;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.hid.capability.HidCapabilities;
+import com.allrecon.app.hid.capability.HidCapabilityProbe;
+import com.allrecon.app.hid.configfs.GadgetFunction;
+import com.allrecon.app.hid.configfs.GadgetProfile;
+import com.allrecon.app.hid.configfs.GadgetState;
+import com.allrecon.app.hid.configfs.UsbGadgetController;
+import com.allrecon.app.usbarsenal.GadgetProfileDb;
+import com.allrecon.app.utils.Core;
 
 import java.util.Iterator;
 import java.util.Locale;

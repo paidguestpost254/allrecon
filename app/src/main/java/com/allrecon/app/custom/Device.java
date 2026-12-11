@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.custom;
+package com.allrecon.app.custom;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 import org.json.JSONObject;
 

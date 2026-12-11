@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.slides;
+package com.allrecon.app.appintro.slides;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -12,8 +12,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.IntroPage;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.IntroPage;
 
 public class SlideWelcome extends Fragment implements IntroPage {
 
@@ -26,7 +26,7 @@ public class SlideWelcome extends Fragment implements IntroPage {
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.new_slide_welcome, container, false);
 
-        com.zalexdev.stryker.appintro.IntroLayout.centerOn(
+        com.allrecon.app.appintro.IntroLayout.centerOn(
                 view.findViewById(R.id.welcome_wave),
                 view.findViewById(R.id.welcome_eyebrow));
 

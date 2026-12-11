@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.geomac;
+package com.allrecon.app.geomac;
 
 import android.annotation.SuppressLint;
 import android.content.ClipData;
@@ -15,11 +15,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 
 import com.google.android.material.progressindicator.LinearProgressIndicator;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.geomac.model.GeoPin;
-import com.zalexdev.stryker.geomac.store.GeoStore;
-import com.zalexdev.stryker.geomac.ui.GeoMarkers;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.geomac.model.GeoPin;
+import com.allrecon.app.geomac.store.GeoStore;
+import com.allrecon.app.geomac.ui.GeoMarkers;
+import com.allrecon.app.utils.Core;
 
 import org.osmdroid.api.IMapController;
 import org.osmdroid.config.Configuration;

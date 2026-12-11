@@ -1,8 +1,8 @@
-package com.zalexdev.stryker.hid.capability;
+package com.allrecon.app.hid.capability;
 
 import android.content.Context;
 
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.utils.Core;
 
 import java.io.File;
 import java.util.ArrayList;

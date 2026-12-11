@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -11,7 +11,7 @@ import android.os.HandlerThread;
 
 import androidx.core.content.ContextCompat;
 
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.utils.Core;
 
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;

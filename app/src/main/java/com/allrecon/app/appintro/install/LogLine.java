@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.install;
+package com.allrecon.app.appintro.install;
 
 public final class LogLine {
     public final LogLevel level;

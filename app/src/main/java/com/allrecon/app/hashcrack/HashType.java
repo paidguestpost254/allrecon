@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hashcrack;
+package com.allrecon.app.hashcrack;
 
 import org.bouncycastle.crypto.digests.MD4Digest;
 

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.custom;
+package com.allrecon.app.custom;
 
 import org.json.JSONException;
 import org.json.JSONObject;

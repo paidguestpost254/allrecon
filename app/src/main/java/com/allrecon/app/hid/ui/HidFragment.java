@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.ui;
+package com.allrecon.app.hid.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -20,12 +20,12 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.hid.capability.HidCapabilities;
-import com.zalexdev.stryker.hid.capability.HidCapabilityProbe;
-import com.zalexdev.stryker.hid.payload.Payload;
-import com.zalexdev.stryker.hid.payload.PayloadLibrary;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.hid.capability.HidCapabilities;
+import com.allrecon.app.hid.capability.HidCapabilityProbe;
+import com.allrecon.app.hid.payload.Payload;
+import com.allrecon.app.hid.payload.PayloadLibrary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,7 +96,7 @@ public class HidFragment extends Fragment implements PayloadCardAdapter.OnPayloa
         ExtendedFloatingActionButton fab = v.findViewById(R.id.hid_files_fab);
         fab.setOnClickListener(b -> openIde(null));
 
-        String savedFilter = new com.zalexdev.stryker.utils.Core(requireContext())
+        String savedFilter = new com.allrecon.app.utils.Core(requireContext())
                 .getString(PREF_FILTER);
         if (savedFilter != null && !savedFilter.isEmpty()) {
             filterInput.setText(savedFilter);
@@ -107,7 +107,7 @@ public class HidFragment extends Fragment implements PayloadCardAdapter.OnPayloa
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) {
                 String text = s == null ? "" : s.toString();
-                new com.zalexdev.stryker.utils.Core(requireContext()).putString(PREF_FILTER, text);
+                new com.allrecon.app.utils.Core(requireContext()).putString(PREF_FILTER, text);
                 applyFilter(text);
             }
             @Override public void afterTextChanged(Editable s) {}
@@ -174,11 +174,11 @@ public class HidFragment extends Fragment implements PayloadCardAdapter.OnPayloa
                     String newName = name.getText().toString().trim();
                     if (newName.isEmpty() || newName.equals(payload.name)) return;
                     if (library.rename(payload, newName)) {
-                        new com.zalexdev.stryker.utils.Core(requireContext())
+                        new com.allrecon.app.utils.Core(requireContext())
                                 .toaster(getString(R.string.hid_payload_renamed, newName));
                         refreshPayloads();
                     } else {
-                        new com.zalexdev.stryker.utils.Core(requireContext())
+                        new com.allrecon.app.utils.Core(requireContext())
                                 .toaster(getString(R.string.hid_payload_rename_failed));
                     }
                 })
@@ -196,7 +196,7 @@ public class HidFragment extends Fragment implements PayloadCardAdapter.OnPayloa
                 .setMessage(msg)
                 .setPositiveButton(R.string.hid_payload_delete, (d, w) -> {
                     if (library.delete(payload)) {
-                        new com.zalexdev.stryker.utils.Core(requireContext())
+                        new com.allrecon.app.utils.Core(requireContext())
                                 .toaster(getString(R.string.hid_payload_deleted));
                         refreshPayloads();
                     }

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.netdetect;
+package com.allrecon.app.netdetect;
 
 public enum BusKind {
     EXTERNAL_USB,

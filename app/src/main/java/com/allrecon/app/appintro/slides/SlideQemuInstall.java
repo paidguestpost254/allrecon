@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.slides;
+package com.allrecon.app.appintro.slides;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -22,22 +22,22 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
-import com.zalexdev.stryker.BuildConfig;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.install.InstallLogDialog;
-import com.zalexdev.stryker.appintro.install.LogAdapter;
-import com.zalexdev.stryker.appintro.install.LogLevel;
-import com.zalexdev.stryker.appintro.install.LogLine;
-import com.zalexdev.stryker.appintro.AppIntroActivity;
-import com.zalexdev.stryker.appintro.IntroPage;
-import com.zalexdev.stryker.engine.DeviceCapabilities;
-import com.zalexdev.stryker.engine.EngineType;
-import com.zalexdev.stryker.engine.Engines;
-import com.zalexdev.stryker.engine.GuestEngine;
-import com.zalexdev.stryker.engine.QemuInstaller;
-import com.zalexdev.stryker.engine.RootlessEngine;
-import com.zalexdev.stryker.engine.VmSpecs;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.BuildConfig;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.install.InstallLogDialog;
+import com.allrecon.app.appintro.install.LogAdapter;
+import com.allrecon.app.appintro.install.LogLevel;
+import com.allrecon.app.appintro.install.LogLine;
+import com.allrecon.app.appintro.AppIntroActivity;
+import com.allrecon.app.appintro.IntroPage;
+import com.allrecon.app.engine.DeviceCapabilities;
+import com.allrecon.app.engine.EngineType;
+import com.allrecon.app.engine.Engines;
+import com.allrecon.app.engine.GuestEngine;
+import com.allrecon.app.engine.QemuInstaller;
+import com.allrecon.app.engine.RootlessEngine;
+import com.allrecon.app.engine.VmSpecs;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -93,7 +93,7 @@ public class SlideQemuInstall extends Fragment implements IntroPage {
 
         logAdapter = new LogAdapter(context);
         working = view.findViewById(R.id.install_working);
-        com.zalexdev.stryker.appintro.IntroLayout.centerOn(
+        com.allrecon.app.appintro.IntroLayout.centerOn(
                 working, view.findViewById(R.id.install_eyebrow));
         detailsToggle = view.findViewById(R.id.install_details_toggle);
         detailsToggle.setOnClickListener(v -> showLog());
@@ -189,7 +189,7 @@ public class SlideQemuInstall extends Fragment implements IntroPage {
                 context.getString(R.string.setup_update_body));
         log(LogLevel.STEP, context.getString(R.string.setup_update_body));
         Engines.stopAll(context);
-        long freed = com.zalexdev.stryker.engine.EnginePayload.wipe(context);
+        long freed = com.allrecon.app.engine.EnginePayload.wipe(context);
         if (freed > 0) {
             log(LogLevel.INFO, context.getString(R.string.setup_update_freed, formatMb(freed)));
         }
@@ -214,8 +214,8 @@ public class SlideQemuInstall extends Fragment implements IntroPage {
         log(LogLevel.STEP, "This install picked the virtual machine before " + umlName
                 + " existed — testing it first");
 
-        com.zalexdev.stryker.engine.UmlProbe.Result probe =
-                com.zalexdev.stryker.engine.UmlProbe.run(context);
+        com.allrecon.app.engine.UmlProbe.Result probe =
+                com.allrecon.app.engine.UmlProbe.run(context);
         DeviceCapabilities.rememberUmlNotes(core, probe);
         if (probe.ruledOut()) {
             log(LogLevel.INFO, umlName + " will not run here: " + probe.detail
@@ -442,7 +442,7 @@ public class SlideQemuInstall extends Fragment implements IntroPage {
         EngineType.persist(core, engineType);
         core.putBoolean(EngineType.PREF_VERIFIED, true);
         core.putBoolean(EngineType.PREF_FORCED, false);
-        com.zalexdev.stryker.engine.EnginePayload.mark(core);
+        com.allrecon.app.engine.EnginePayload.mark(core);
 
         setStatus(StatusKind.SUCCESS, engine.displayName(), "Done — moving on");
         runOnUi(() -> {

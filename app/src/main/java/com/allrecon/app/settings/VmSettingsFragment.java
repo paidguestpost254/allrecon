@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.settings;
+package com.allrecon.app.settings;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -23,12 +23,12 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.switchmaterial.SwitchMaterial;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.engine.RootlessEngine;
-import com.zalexdev.stryker.engine.RootlessService;
-import com.zalexdev.stryker.engine.VmBenchmark;
-import com.zalexdev.stryker.engine.VmSpecs;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.engine.RootlessEngine;
+import com.allrecon.app.engine.RootlessService;
+import com.allrecon.app.engine.VmBenchmark;
+import com.allrecon.app.engine.VmSpecs;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -297,8 +297,8 @@ public class VmSettingsFragment extends Fragment {
     private void probeAndApplyIoUring() {
         AlertDialog progress = progressDialog(getString(R.string.vm_aio_probing));
         new Thread(() -> {
-            com.zalexdev.stryker.engine.VmProbe.Result r =
-                    com.zalexdev.stryker.engine.VmProbe.probeAio(context, "io_uring");
+            com.allrecon.app.engine.VmProbe.Result r =
+                    com.allrecon.app.engine.VmProbe.probeAio(context, "io_uring");
             VmSpecs.setIoUringState(core, r.supported);
             if (r.supported) {
                 core.putString(VmSpecs.K_AIO, "io_uring");
@@ -442,12 +442,12 @@ public class VmSettingsFragment extends Fragment {
         com.google.android.material.textview.MaterialTextView sub = v.findViewById(R.id.vm_uml_sub);
         if (sw == null || row == null) return;
 
-        com.zalexdev.stryker.engine.UmlEngine probe =
-                new com.zalexdev.stryker.engine.UmlEngine(context);
+        com.allrecon.app.engine.UmlEngine probe =
+                new com.allrecon.app.engine.UmlEngine(context);
         java.util.List<String> gaps = probe.missing();
         boolean usable = gaps.isEmpty();
 
-        sw.setChecked(com.zalexdev.stryker.engine.EngineType.isUml(core));
+        sw.setChecked(com.allrecon.app.engine.EngineType.isUml(core));
         if (!usable) {
             sw.setEnabled(false);
             row.setAlpha(0.5f);
@@ -459,31 +459,31 @@ public class VmSettingsFragment extends Fragment {
             if (!usable) return;
             boolean on = !sw.isChecked();
             sw.setChecked(on);
-            com.zalexdev.stryker.engine.EngineType.persist(core,
-                    on ? com.zalexdev.stryker.engine.EngineType.UML
-                       : com.zalexdev.stryker.engine.EngineType.ROOTLESS);
+            com.allrecon.app.engine.EngineType.persist(core,
+                    on ? com.allrecon.app.engine.EngineType.UML
+                       : com.allrecon.app.engine.EngineType.ROOTLESS);
             android.widget.Toast.makeText(context, R.string.vm_uml_switch_note,
                     android.widget.Toast.LENGTH_LONG).show();
         });
     }
 
     private void applyEngineCapabilities(View v) {
-        com.zalexdev.stryker.engine.GuestEngine active =
-                com.zalexdev.stryker.engine.Engines.active(core);
+        com.allrecon.app.engine.GuestEngine active =
+                com.allrecon.app.engine.Engines.active(core);
         if (active == null) return;
 
         setRowVisible(v, R.id.vm_cache_row,
-                active.supports(com.zalexdev.stryker.engine.GuestEngine.Capability.DISK_TUNING));
+                active.supports(com.allrecon.app.engine.GuestEngine.Capability.DISK_TUNING));
         setRowVisible(v, R.id.vm_aio_row,
-                active.supports(com.zalexdev.stryker.engine.GuestEngine.Capability.DISK_TUNING));
+                active.supports(com.allrecon.app.engine.GuestEngine.Capability.DISK_TUNING));
         setRowVisible(v, R.id.vm_mttcg_row,
-                active.supports(com.zalexdev.stryker.engine.GuestEngine.Capability.TCG_TUNING));
+                active.supports(com.allrecon.app.engine.GuestEngine.Capability.TCG_TUNING));
         setRowVisible(v, R.id.vm_disk_row,
-                active.supports(com.zalexdev.stryker.engine.GuestEngine.Capability.DISK_RESIZE));
+                active.supports(com.allrecon.app.engine.GuestEngine.Capability.DISK_RESIZE));
         setRowVisible(v, R.id.vm_benchmark_row,
-                active.supports(com.zalexdev.stryker.engine.GuestEngine.Capability.TCG_TUNING));
+                active.supports(com.allrecon.app.engine.GuestEngine.Capability.TCG_TUNING));
         setRowVisible(v, R.id.vm_recommend_row,
-                active.supports(com.zalexdev.stryker.engine.GuestEngine.Capability.TCG_TUNING));
+                active.supports(com.allrecon.app.engine.GuestEngine.Capability.TCG_TUNING));
     }
 
     private void setRowVisible(View root, int id, boolean visible) {

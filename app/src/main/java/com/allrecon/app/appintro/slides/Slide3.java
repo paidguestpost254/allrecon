@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.slides;
+package com.allrecon.app.appintro.slides;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -28,21 +28,21 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
-import com.zalexdev.stryker.BuildConfig;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.install.InstallStage;
-import com.zalexdev.stryker.appintro.install.InstallLogDialog;
-import com.zalexdev.stryker.appintro.install.LogAdapter;
-import com.zalexdev.stryker.appintro.install.LogLevel;
-import com.zalexdev.stryker.appintro.install.LogLine;
-import com.zalexdev.stryker.engine.Apt;
-import com.zalexdev.stryker.engine.GuestCore;
-import com.zalexdev.stryker.ota.CoreDownloader;
-import com.zalexdev.stryker.ota.RemoteManifest;
-import com.zalexdev.stryker.ota.VerifiedDownloader;
-import com.zalexdev.stryker.appintro.AppIntroActivity;
-import com.zalexdev.stryker.appintro.IntroPage;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.BuildConfig;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.install.InstallStage;
+import com.allrecon.app.appintro.install.InstallLogDialog;
+import com.allrecon.app.appintro.install.LogAdapter;
+import com.allrecon.app.appintro.install.LogLevel;
+import com.allrecon.app.appintro.install.LogLine;
+import com.allrecon.app.engine.Apt;
+import com.allrecon.app.engine.GuestCore;
+import com.allrecon.app.ota.CoreDownloader;
+import com.allrecon.app.ota.RemoteManifest;
+import com.allrecon.app.ota.VerifiedDownloader;
+import com.allrecon.app.appintro.AppIntroActivity;
+import com.allrecon.app.appintro.IntroPage;
+import com.allrecon.app.utils.Core;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -53,7 +53,7 @@ public class Slide3 extends Fragment implements IntroPage {
 
     @SuppressLint("SdCardPath")
     private static final String DOWNLOADED_CHROOT_PATH =
-            "/data/data/com.zalexdev.stryker/files/chroot64-debian.tar.gz";
+            "/data/data/com.allrecon.app/files/chroot64-debian.tar.gz";
 
     private static final int NOTIFICATION_ID = 34;
 
@@ -105,7 +105,7 @@ public class Slide3 extends Fragment implements IntroPage {
 
         logAdapter = new LogAdapter(context);
         working = view.findViewById(R.id.install_working);
-        com.zalexdev.stryker.appintro.IntroLayout.centerOn(
+        com.allrecon.app.appintro.IntroLayout.centerOn(
                 working, view.findViewById(R.id.install_eyebrow));
         detailsToggle = view.findViewById(R.id.install_details_toggle);
         detailsToggle.setOnClickListener(v -> showLog());
@@ -208,10 +208,10 @@ public class Slide3 extends Fragment implements IntroPage {
                         log(LogLevel.WARN, "Stryker payload did not verify — /CORE tools may be missing");
                     }
                     core.deleteFile("/sdcard/Stryker/exploits/");
-                    core.copyFile("/data/data/com.zalexdev.stryker/files/checker.py",
+                    core.copyFile("/data/data/com.allrecon.app/files/checker.py",
                             "/data/local/stryker/release/exploits/checker.py");
                     core.copyFile("/data/local/stryker/release/exploits/", "/sdcard/Stryker/exploits");
-                    core.chmodFolder("/data/data/com.zalexdev.stryker/files");
+                    core.chmodFolder("/data/data/com.allrecon.app/files");
                     markStage(InstallStage.DEPLOYING_EXPLOITS, RowState.DONE);
                     log(LogLevel.SUCCESS, "Exploits deployed to /sdcard/Stryker/exploits");
 
@@ -357,7 +357,7 @@ public class Slide3 extends Fragment implements IntroPage {
 
     @SuppressLint("SdCardPath")
     private boolean clear() {
-        core.chmodFolder("/data/data/com.zalexdev.stryker/files/");
+        core.chmodFolder("/data/data/com.allrecon.app/files/");
         core.createFolder(core.getStorage() + "/Stryker/");
         core.createFolder("/data/local/stryker");
         boolean anyMount = !core.mountsUnder(Core.CHROOT_ROOT).isEmpty();

@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.hid.keymap;
+package com.allrecon.app.hid.keymap;
 
-import com.zalexdev.stryker.hid.report.KeyReport;
+import com.allrecon.app.hid.report.KeyReport;
 
 public final class KeyEntry {
 

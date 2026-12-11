@@ -1,9 +1,9 @@
-package com.zalexdev.stryker.localnetwork.nonroot;
+package com.allrecon.app.localnetwork.nonroot;
 
 import android.os.Build;
 import android.util.Xml;
 
-import com.zalexdev.stryker.logger.Logger;
+import com.allrecon.app.logger.Logger;
 
 import org.xmlpull.v1.XmlPullParser;
 

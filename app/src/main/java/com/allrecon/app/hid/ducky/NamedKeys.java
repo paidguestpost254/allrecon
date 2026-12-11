@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.hid.ducky;
+package com.allrecon.app.hid.ducky;
 
-import com.zalexdev.stryker.hid.report.UsbHid;
+import com.allrecon.app.hid.report.UsbHid;
 
 import java.util.Collections;
 import java.util.HashMap;

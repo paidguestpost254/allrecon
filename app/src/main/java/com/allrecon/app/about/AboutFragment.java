@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.about;
+package com.allrecon.app.about;
 
 import android.animation.Animator;
 import android.animation.AnimatorSet;
@@ -19,9 +19,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.zalexdev.stryker.BuildConfig;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.LicenseActivity;
+import com.allrecon.app.BuildConfig;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.LicenseActivity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,13 +55,13 @@ public class AboutFragment extends Fragment {
         }
 
         view.findViewById(R.id.about_link_site).setOnClickListener(
-                v -> openUrl(com.zalexdev.stryker.utils.Links.SITE));
+                v -> openUrl(com.allrecon.app.utils.Links.SITE));
         view.findViewById(R.id.about_link_github).setOnClickListener(
-                v -> openUrl(com.zalexdev.stryker.utils.Links.GITHUB));
+                v -> openUrl(com.allrecon.app.utils.Links.GITHUB));
         view.findViewById(R.id.about_link_blog).setOnClickListener(
-                v -> openUrl(com.zalexdev.stryker.utils.Links.BLOG));
+                v -> openUrl(com.allrecon.app.utils.Links.BLOG));
         view.findViewById(R.id.about_link_chat).setOnClickListener(
-                v -> openUrl(com.zalexdev.stryker.utils.Links.CHAT));
+                v -> openUrl(com.allrecon.app.utils.Links.CHAT));
         view.findViewById(R.id.about_oss_licenses).setOnClickListener(v -> {
             if (getContext() == null) return;
             startActivity(new Intent(getContext(), LicenseActivity.class));

@@ -1,10 +1,10 @@
-package com.zalexdev.stryker.hid.backchannel;
+package com.allrecon.app.hid.backchannel;
 
 import android.content.Context;
 
 import androidx.annotation.NonNull;
 
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.utils.Core;
 
 import java.util.List;
 

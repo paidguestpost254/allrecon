@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.backchannel;
+package com.allrecon.app.hid.backchannel;
 
 import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
@@ -18,7 +18,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 import java.io.IOException;
 
@@ -78,7 +78,7 @@ public class ScreenViewerActivity extends AppCompatActivity {
             return false;
         });
 
-        long stored = new com.zalexdev.stryker.utils.Core(this).getInt("acm_reap_settle_ms");
+        long stored = new com.allrecon.app.utils.Core(this).getInt("acm_reap_settle_ms");
         if (stored > 0) AcmFrameStream.setReapSettleMs(stored);
 
         try {

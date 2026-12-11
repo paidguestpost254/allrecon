@@ -1,12 +1,12 @@
-package com.zalexdev.stryker.wifi;
+package com.allrecon.app.wifi;
 
 import static android.content.ContentValues.TAG;
 
 import android.annotation.SuppressLint;
 import android.os.AsyncTask;
 
-import com.zalexdev.stryker.custom.WiFINetwork;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.custom.WiFINetwork;
+import com.allrecon.app.utils.Core;
 
 import java.io.BufferedReader;
 import java.io.IOException;

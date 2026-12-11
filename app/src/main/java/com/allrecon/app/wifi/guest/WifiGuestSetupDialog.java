@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wifi.guest;
+package com.allrecon.app.wifi.guest;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -16,11 +16,11 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.install.InstallLogDialog;
-import com.zalexdev.stryker.appintro.install.LogAdapter;
-import com.zalexdev.stryker.appintro.install.LogLevel;
-import com.zalexdev.stryker.appintro.install.LogLine;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.install.InstallLogDialog;
+import com.allrecon.app.appintro.install.LogAdapter;
+import com.allrecon.app.appintro.install.LogLevel;
+import com.allrecon.app.appintro.install.LogLine;
 
 import java.util.EnumMap;
 import java.util.Map;

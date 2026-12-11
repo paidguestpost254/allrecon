@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro;
+package com.allrecon.app.appintro;
 
 import android.content.Context;
 import android.content.Intent;
@@ -23,17 +23,17 @@ import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.button.MaterialButton;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.slides.Slide1;
-import com.zalexdev.stryker.appintro.slides.Slide2;
-import com.zalexdev.stryker.appintro.slides.Slide3;
-import com.zalexdev.stryker.appintro.slides.Slide6Final;
-import com.zalexdev.stryker.appintro.slides.SlideCapabilities;
-import com.zalexdev.stryker.appintro.slides.SlideEngineSelect;
-import com.zalexdev.stryker.appintro.slides.SlidePCheck;
-import com.zalexdev.stryker.appintro.slides.SlideQemuInstall;
-import com.zalexdev.stryker.appintro.slides.SlideWelcome;
-import com.zalexdev.stryker.engine.EngineType;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.slides.Slide1;
+import com.allrecon.app.appintro.slides.Slide2;
+import com.allrecon.app.appintro.slides.Slide3;
+import com.allrecon.app.appintro.slides.Slide6Final;
+import com.allrecon.app.appintro.slides.SlideCapabilities;
+import com.allrecon.app.appintro.slides.SlideEngineSelect;
+import com.allrecon.app.appintro.slides.SlidePCheck;
+import com.allrecon.app.appintro.slides.SlideQemuInstall;
+import com.allrecon.app.appintro.slides.SlideWelcome;
+import com.allrecon.app.engine.EngineType;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -253,7 +253,7 @@ public class AppIntroActivity extends FragmentActivity {
         EngineType target = engineExtra(EXTRA_REPAIR_ENGINE);
         if (target == null || target == EngineType.CHROOT) return;
 
-        EngineType.persist(new com.zalexdev.stryker.utils.Core(this), target);
+        EngineType.persist(new com.allrecon.app.utils.Core(this), target);
         pages.clear();
         pages.add(Page.INSTALL_QEMU);
         pages.add(Page.FINAL);

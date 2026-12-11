@@ -1,14 +1,14 @@
-package com.zalexdev.stryker.hid.ducky;
+package com.allrecon.app.hid.ducky;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.zalexdev.stryker.hid.backchannel.AcmChannel;
-import com.zalexdev.stryker.hid.keymap.KeyEntry;
-import com.zalexdev.stryker.hid.keymap.Keymap;
-import com.zalexdev.stryker.hid.report.HidReportStream;
-import com.zalexdev.stryker.hid.report.KeyReport;
-import com.zalexdev.stryker.hid.report.MouseReport;
+import com.allrecon.app.hid.backchannel.AcmChannel;
+import com.allrecon.app.hid.keymap.KeyEntry;
+import com.allrecon.app.hid.keymap.Keymap;
+import com.allrecon.app.hid.report.HidReportStream;
+import com.allrecon.app.hid.report.KeyReport;
+import com.allrecon.app.hid.report.MouseReport;
 
 import java.io.IOException;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -171,7 +171,7 @@ public final class Interpreter {
             }
         }
         if (step.trailingEnter) {
-            keyboard.sendKey(KeyReport.singleKey(0, com.zalexdev.stryker.hid.report.UsbHid.KEY_ENTER));
+            keyboard.sendKey(KeyReport.singleKey(0, com.allrecon.app.hid.report.UsbHid.KEY_ENTER));
             releaseIfNotHeld();
         }
     }

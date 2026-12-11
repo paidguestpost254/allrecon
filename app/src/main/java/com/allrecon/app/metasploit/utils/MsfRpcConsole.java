@@ -1,9 +1,9 @@
-package com.zalexdev.stryker.metasploit.utils;
+package com.allrecon.app.metasploit.utils;
 
 
-import com.zalexdev.stryker.engine.GuestExec;
-import com.zalexdev.stryker.engine.GuestSsh;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.engine.GuestExec;
+import com.allrecon.app.engine.GuestSsh;
+import com.allrecon.app.utils.Core;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -159,7 +159,7 @@ public class MsfRpcConsole {
             }
         }
         try {
-            com.jcraft.jsch.ChannelShell c = com.zalexdev.stryker.engine.GuestSsh.interactiveShell();
+            com.jcraft.jsch.ChannelShell c = com.allrecon.app.engine.GuestSsh.interactiveShell();
             stdin = c.getOutputStream();
             stdout = new BufferedReader(new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8));
             c.connect(GUEST_CONNECT_TIMEOUT_MS);

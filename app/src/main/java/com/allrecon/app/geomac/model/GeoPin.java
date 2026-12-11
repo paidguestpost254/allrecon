@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.geomac.model;
+package com.allrecon.app.geomac.model;
 
 import org.json.JSONException;
 import org.json.JSONObject;

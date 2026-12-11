@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.keymap;
+package com.allrecon.app.hid.keymap;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;

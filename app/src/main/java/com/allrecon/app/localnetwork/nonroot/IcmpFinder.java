@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.localnetwork.nonroot;
+package com.allrecon.app.localnetwork.nonroot;
 
-import com.zalexdev.stryker.logger.Logger;
+import com.allrecon.app.logger.Logger;
 
 import java.net.InetAddress;
 import java.util.List;

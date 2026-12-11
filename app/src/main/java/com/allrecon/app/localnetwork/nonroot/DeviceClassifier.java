@@ -1,7 +1,7 @@
-package com.zalexdev.stryker.localnetwork.nonroot;
+package com.allrecon.app.localnetwork.nonroot;
 
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
 
 import java.util.Locale;
 

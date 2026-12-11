@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.dashboard;
+package com.allrecon.app.dashboard;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -16,8 +16,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.Locale;

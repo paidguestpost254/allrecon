@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.ota;
+package com.allrecon.app.ota;
 
 import android.app.Activity;
 import android.app.NotificationManager;
@@ -15,9 +15,9 @@ import android.widget.Toast;
 import androidx.core.app.NotificationCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.zalexdev.stryker.BuildConfig;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.BuildConfig;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
 
 import java.io.File;
 

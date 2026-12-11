@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hydra;
+package com.allrecon.app.hydra;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -24,14 +24,14 @@ import com.google.android.material.slider.Slider;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Device;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.wordlists.Wordlist;
-import com.zalexdev.stryker.wordlists.WordlistCategory;
-import com.zalexdev.stryker.wordlists.WordlistPickerDialog;
-import com.zalexdev.stryker.wordlists.WordlistStore;
-import com.zalexdev.stryker.utils.NoNestedScrollView;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Device;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.wordlists.Wordlist;
+import com.allrecon.app.wordlists.WordlistCategory;
+import com.allrecon.app.wordlists.WordlistPickerDialog;
+import com.allrecon.app.wordlists.WordlistStore;
+import com.allrecon.app.utils.NoNestedScrollView;
 
 import java.util.LinkedHashMap;
 import java.util.Locale;

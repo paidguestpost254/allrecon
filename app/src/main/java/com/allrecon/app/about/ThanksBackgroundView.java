@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.about;
+package com.allrecon.app.about;
 
 import android.animation.ValueAnimator;
 import android.annotation.TargetApi;

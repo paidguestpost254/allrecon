@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.netdetect;
+package com.allrecon.app.netdetect;
 
 import java.util.ArrayList;
 import java.util.List;

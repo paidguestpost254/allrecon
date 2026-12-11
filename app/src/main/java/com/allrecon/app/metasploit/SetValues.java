@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.metasploit;
+package com.allrecon.app.metasploit;
 
 import android.app.Activity;
 import android.content.Context;
@@ -18,13 +18,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.MsfExploit;
-import com.zalexdev.stryker.dashboard.Dashboard;
-import com.zalexdev.stryker.metasploit.adapters.ValueAdapter;
-import com.zalexdev.stryker.metasploit.utils.MetasploitUtils;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.MsfExploit;
+import com.allrecon.app.dashboard.Dashboard;
+import com.allrecon.app.metasploit.adapters.ValueAdapter;
+import com.allrecon.app.metasploit.utils.MetasploitUtils;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -105,7 +105,7 @@ public class SetValues extends Fragment {
         cancelled.set(false);
         new Thread(() -> {
             msfExploit = metasploitUtils.getArguments(msfExploit);
-            ArrayList<com.zalexdev.stryker.custom.Argument> args = msfExploit.getArguments();
+            ArrayList<com.allrecon.app.custom.Argument> args = msfExploit.getArguments();
             if (cancelled.get() || activity == null || !isAdded()) {
                 return;
             }

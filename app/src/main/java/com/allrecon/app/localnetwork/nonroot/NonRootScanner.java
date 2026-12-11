@@ -1,11 +1,11 @@
-package com.zalexdev.stryker.localnetwork.nonroot;
+package com.allrecon.app.localnetwork.nonroot;
 
 import android.content.Context;
 
-import com.zalexdev.stryker.custom.Device;
-import com.zalexdev.stryker.custom.Port;
-import com.zalexdev.stryker.logger.Logger;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.custom.Device;
+import com.allrecon.app.custom.Port;
+import com.allrecon.app.logger.Logger;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.Collections;

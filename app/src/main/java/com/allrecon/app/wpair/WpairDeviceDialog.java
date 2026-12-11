@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wpair;
+package com.allrecon.app.wpair;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -17,7 +17,7 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.button.MaterialButton;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 import java.io.BufferedReader;
 import java.io.File;

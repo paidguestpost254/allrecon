@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.nuclei;
+package com.allrecon.app.nuclei;
 
 import android.annotation.SuppressLint;
 import android.app.Notification;
@@ -16,14 +16,14 @@ import android.os.PowerManager;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
 import android.text.TextUtils;
 
-import com.zalexdev.stryker.custom.NucleiItem;
-import com.zalexdev.stryker.custom.Site;
-import com.zalexdev.stryker.engine.GuestExec;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.custom.NucleiItem;
+import com.allrecon.app.custom.Site;
+import com.allrecon.app.engine.GuestExec;
+import com.allrecon.app.utils.Core;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -52,8 +52,8 @@ public class NucleiScanService extends Service {
 
     public static final String EXTRA_SITE_ID = "id";
     public static final String EXTRA_SEVERITY = "severity";
-    public static final String ACTION_CANCEL = "com.zalexdev.stryker.nuclei.CANCEL";
-    public static final String ACTION_UPDATED = "com.zalexdev.stryker.nuclei.UPDATED";
+    public static final String ACTION_CANCEL = "com.allrecon.app.nuclei.CANCEL";
+    public static final String ACTION_UPDATED = "com.allrecon.app.nuclei.UPDATED";
 
     private static final String CHANNEL_ID = "nuclei_scan_channel";
     private static final int FOREGROUND_NOTIFICATION_ID = 4090;
@@ -319,9 +319,9 @@ public class NucleiScanService extends Service {
         lines.add("export HOME=/root");
         lines.add("export TMPDIR=/tmp");
         lines.add("mkdir -p /tmp /root/.config/nuclei");
-        lines.add("if [ ! -f " + com.zalexdev.stryker.install.InstallService.NUCLEI_TEMPLATES_MARKER + " ]; then "
+        lines.add("if [ ! -f " + com.allrecon.app.install.InstallService.NUCLEI_TEMPLATES_MARKER + " ]; then "
                 + "echo " + TEMPLATES_MARKER + "; "
-                + com.zalexdev.stryker.install.InstallService.NUCLEI_FETCH_TEMPLATES + "; "
+                + com.allrecon.app.install.InstallService.NUCLEI_FETCH_TEMPLATES + "; "
                 + "tail -5 /tmp/nuclei-ut.log; rm -f /tmp/nuclei-ut.log; fi");
         StringBuilder cmd = new StringBuilder("/usr/bin/nuclei ");
         cmd.append("-u ").append(shellEscape(target)).append(' ');

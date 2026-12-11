@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.utils;
+package com.allrecon.app.utils;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -18,7 +18,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.content.ContextCompat;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public final class VmRingView extends View {
 

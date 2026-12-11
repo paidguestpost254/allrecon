@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -26,7 +26,7 @@ import com.stryker.terminal.bridge.StrykerLog;
 public final class UsbPassthroughManager implements GuestUsb {
 
     private static final String TAG = "UsbPassthrough";
-    private static final String ACTION_USB_PERMISSION = "com.zalexdev.stryker.USB_PERMISSION";
+    private static final String ACTION_USB_PERMISSION = "com.allrecon.app.USB_PERMISSION";
 
     private static final long PERMISSION_WAIT_MS = 30_000;
 

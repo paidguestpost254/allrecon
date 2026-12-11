@@ -1,9 +1,9 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.content.Context;
 import android.content.res.AssetManager;
 
-import com.zalexdev.stryker.ota.QemuDownloader;
+import com.allrecon.app.ota.QemuDownloader;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -85,7 +85,7 @@ public final class QemuInstaller {
     }
 
     public static Outcome install(Context context, Progress p) {
-        return install(context, p, EngineType.active(new com.zalexdev.stryker.utils.Core(context)));
+        return install(context, p, EngineType.active(new com.allrecon.app.utils.Core(context)));
     }
 
     public static Outcome install(Context context, Progress p, EngineType target) {
@@ -235,7 +235,7 @@ public final class QemuInstaller {
         }
     }
 
-    private static String fetch(com.zalexdev.stryker.ota.RemoteManifest.Asset asset, File dest,
+    private static String fetch(com.allrecon.app.ota.RemoteManifest.Asset asset, File dest,
                                 String label, Progress p) {
         if (asset == null || !asset.isUsable()) {
             String why = "no download URL in the manifest";
@@ -243,8 +243,8 @@ public final class QemuInstaller {
             return why;
         }
         log(p, 1, "GET " + asset.url);
-        com.zalexdev.stryker.ota.VerifiedDownloader.Result r =
-                com.zalexdev.stryker.ota.VerifiedDownloader.download(
+        com.allrecon.app.ota.VerifiedDownloader.Result r =
+                com.allrecon.app.ota.VerifiedDownloader.download(
                         asset.url, dest, asset.sha256, asset.size,
                         (done, total) -> { if (p != null) p.onBytes(label, done); });
         if (!r.ok) {
@@ -306,7 +306,7 @@ public final class QemuInstaller {
                 log(p, 3, "Could not reserve " + (target / VmSpecs.GB) + " GB for the VM disk");
                 return;
             }
-            com.zalexdev.stryker.utils.Core core = new com.zalexdev.stryker.utils.Core(context);
+            com.allrecon.app.utils.Core core = new com.allrecon.app.utils.Core(context);
             core.putBoolean(VmSpecs.K_RESIZE_PENDING, true);
             log(p, 2, "VM disk starts at " + (target / VmSpecs.GB)
                     + " GB and grows into free storage automatically");

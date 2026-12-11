@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.account;
+package com.allrecon.app.account;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -16,9 +16,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.card.MaterialCardView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.LicenseActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.LicenseActivity;
 
 public class Account extends Fragment {
 

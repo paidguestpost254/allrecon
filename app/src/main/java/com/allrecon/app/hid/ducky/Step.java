@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.ducky;
+package com.allrecon.app.hid.ducky;
 
 import androidx.annotation.NonNull;
 

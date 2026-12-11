@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.ui;
+package com.allrecon.app.hid.ui;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -28,25 +28,25 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.hid.backchannel.BackChannelMarker;
-import com.zalexdev.stryker.hid.capability.HidCapabilities;
-import com.zalexdev.stryker.hid.capability.HidCapabilityProbe;
-import com.zalexdev.stryker.hid.configfs.GadgetFunction;
-import com.zalexdev.stryker.hid.configfs.GadgetProfile;
-import com.zalexdev.stryker.hid.configfs.UsbGadgetController;
-import com.zalexdev.stryker.hid.ducky.Program;
-import com.zalexdev.stryker.hid.ducky.Step;
-import com.zalexdev.stryker.hid.exec.ExecutionResult;
-import com.zalexdev.stryker.hid.exec.HidExecutor;
-import com.zalexdev.stryker.hid.keymap.KeymapRegistry;
-import com.zalexdev.stryker.hid.payload.PayloadLibrary;
-import com.zalexdev.stryker.hid.ui.editor.DuckySyntaxHighlighter;
-import com.zalexdev.stryker.hid.ui.editor.LinedEditText;
-import com.zalexdev.stryker.hid.ui.editor.LiveSyntaxValidator;
-import com.zalexdev.stryker.hid.ui.editor.PayloadFileIo;
-import com.zalexdev.stryker.usbarsenal.GadgetProfileDb;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.hid.backchannel.BackChannelMarker;
+import com.allrecon.app.hid.capability.HidCapabilities;
+import com.allrecon.app.hid.capability.HidCapabilityProbe;
+import com.allrecon.app.hid.configfs.GadgetFunction;
+import com.allrecon.app.hid.configfs.GadgetProfile;
+import com.allrecon.app.hid.configfs.UsbGadgetController;
+import com.allrecon.app.hid.ducky.Program;
+import com.allrecon.app.hid.ducky.Step;
+import com.allrecon.app.hid.exec.ExecutionResult;
+import com.allrecon.app.hid.exec.HidExecutor;
+import com.allrecon.app.hid.keymap.KeymapRegistry;
+import com.allrecon.app.hid.payload.PayloadLibrary;
+import com.allrecon.app.hid.ui.editor.DuckySyntaxHighlighter;
+import com.allrecon.app.hid.ui.editor.LinedEditText;
+import com.allrecon.app.hid.ui.editor.LiveSyntaxValidator;
+import com.allrecon.app.hid.ui.editor.PayloadFileIo;
+import com.allrecon.app.usbarsenal.GadgetProfileDb;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -540,7 +540,7 @@ public class HidIdeActivity extends AppCompatActivity implements LiveSyntaxValid
         public void onOpenViewer(@NonNull Step step) {
             appendConsole("line " + step.sourceLine + ": opening viewer");
             Intent i = new Intent(HidIdeActivity.this,
-                    com.zalexdev.stryker.hid.backchannel.ScreenViewerActivity.class);
+                    com.allrecon.app.hid.backchannel.ScreenViewerActivity.class);
             i.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP
                      | Intent.FLAG_ACTIVITY_CLEAR_TOP
                      | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);

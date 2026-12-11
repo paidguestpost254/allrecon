@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.content.Context;
 import android.content.Intent;
@@ -9,9 +9,9 @@ import android.system.OsConstants;
 
 import androidx.core.content.FileProvider;
 
-import com.zalexdev.stryker.BuildConfig;
-import com.zalexdev.stryker.logger.LogFilter;
-import com.zalexdev.stryker.logger.LogStore;
+import com.allrecon.app.BuildConfig;
+import com.allrecon.app.logger.LogFilter;
+import com.allrecon.app.logger.LogStore;
 import com.stryker.terminal.bridge.StrykerLog;
 
 import java.io.File;
@@ -47,7 +47,7 @@ public final class Diagnostics {
         b.append("cpus           ").append(Runtime.getRuntime().availableProcessors()).append('\n');
         b.append('\n');
 
-        com.zalexdev.stryker.utils.Core core = new com.zalexdev.stryker.utils.Core(app);
+        com.allrecon.app.utils.Core core = new com.allrecon.app.utils.Core(app);
         b.append("engine         ").append(EngineType.active(core)).append('\n');
         b.append("rootless       ").append(core.isRootless()).append('\n');
         b.append("payload        ").append(EnginePayload.describe(core)).append('\n');
@@ -72,7 +72,7 @@ public final class Diagnostics {
 
     public static File collect(Context app) {
         try {
-            File out = com.zalexdev.stryker.utils.Exports.fresh(
+            File out = com.allrecon.app.utils.Exports.fresh(
                     app.getCacheDir(), "stryker-diagnostics", ".zip");
             ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(out));
             try {

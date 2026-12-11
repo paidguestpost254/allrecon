@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.localnetwork;
+package com.allrecon.app.localnetwork;
 
 
 import android.annotation.SuppressLint;
@@ -16,10 +16,10 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Device;
-import com.zalexdev.stryker.custom.Port;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Device;
+import com.allrecon.app.custom.Port;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 

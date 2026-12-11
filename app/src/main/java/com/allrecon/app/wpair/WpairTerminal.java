@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wpair;
+package com.allrecon.app.wpair;
 
 import android.content.BroadcastReceiver;
 import android.content.ClipData;
@@ -28,8 +28,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
 
 import java.io.BufferedReader;
 import java.io.File;

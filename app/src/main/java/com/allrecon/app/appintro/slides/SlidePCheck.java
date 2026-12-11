@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.slides;
+package com.allrecon.app.appintro.slides;
 
 
 import android.annotation.SuppressLint;
@@ -21,11 +21,11 @@ import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.progressindicator.LinearProgressIndicator;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.AppIntroActivity;
-import com.zalexdev.stryker.appintro.IntroPage;
-import com.zalexdev.stryker.engine.EngineType;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.AppIntroActivity;
+import com.allrecon.app.appintro.IntroPage;
+import com.allrecon.app.engine.EngineType;
+import com.allrecon.app.utils.Core;
 
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;

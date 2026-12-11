@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wpair;
+package com.allrecon.app.wpair;
 
 import android.Manifest;
 import android.app.Activity;
@@ -31,8 +31,8 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
 
 import java.io.File;
 import java.util.HashMap;

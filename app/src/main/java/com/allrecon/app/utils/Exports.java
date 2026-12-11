@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.utils;
+package com.allrecon.app.utils;
 
 import java.io.File;
 import java.text.SimpleDateFormat;

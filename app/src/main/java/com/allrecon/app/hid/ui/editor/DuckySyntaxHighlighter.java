@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.ui.editor;
+package com.allrecon.app.hid.ui.editor;
 
 import android.graphics.Typeface;
 import android.text.Editable;
@@ -11,7 +11,7 @@ import android.text.style.StyleSpan;
 
 import androidx.annotation.NonNull;
 
-import com.zalexdev.stryker.hid.ducky.NamedKeys;
+import com.allrecon.app.hid.ducky.NamedKeys;
 
 import java.util.Arrays;
 import java.util.Collections;

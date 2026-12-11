@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.cameradar.install;
+package com.allrecon.app.cameradar.install;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public enum CameradarInstallStage {
     REFRESH(R.string.cameradar_install_stage_refresh),

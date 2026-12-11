@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.settings.commands;
+package com.allrecon.app.settings.commands;
 
 
 import android.annotation.SuppressLint;
@@ -21,9 +21,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.UsbDev;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.UsbDev;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.Objects;

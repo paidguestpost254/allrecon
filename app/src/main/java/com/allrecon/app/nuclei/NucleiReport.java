@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.nuclei;
+package com.allrecon.app.nuclei;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -28,10 +28,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.NucleiItem;
-import com.zalexdev.stryker.custom.Site;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.NucleiItem;
+import com.allrecon.app.custom.Site;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -371,7 +371,7 @@ public class NucleiReport extends Fragment {
         body.append("Target: ").append(site.getUrl()).append('\n');
         body.append("Status: ").append(site.status).append('\n');
         body.append("Findings: ").append(site.getNucleis().size()).append("\n\n");
-        for (com.zalexdev.stryker.custom.NucleiItem item : site.getNucleis()) {
+        for (com.allrecon.app.custom.NucleiItem item : site.getNucleis()) {
             body.append("• [").append(NucleiMain.severityName(item.severity)).append("] ")
                     .append(item.title)
                     .append(" — ").append(item.host).append('\n');

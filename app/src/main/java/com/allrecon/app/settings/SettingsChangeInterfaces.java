@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.settings;
+package com.allrecon.app.settings;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -19,8 +19,8 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.Objects;

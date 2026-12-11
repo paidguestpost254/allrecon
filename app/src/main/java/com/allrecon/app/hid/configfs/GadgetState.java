@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.configfs;
+package com.allrecon.app.hid.configfs;
 
 import java.util.Collections;
 import java.util.EnumSet;

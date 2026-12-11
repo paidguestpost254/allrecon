@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.cameradar;
+package com.allrecon.app.cameradar;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -29,15 +29,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.install.LogAdapter;
-import com.zalexdev.stryker.appintro.install.LogClassifier;
-import com.zalexdev.stryker.appintro.install.LogLevel;
-import com.zalexdev.stryker.appintro.install.LogLine;
-import com.zalexdev.stryker.cameradar.install.CameradarInstallStage;
-import com.zalexdev.stryker.install.InstallService;
-import com.zalexdev.stryker.localnetwork.LocalMain;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.install.LogAdapter;
+import com.allrecon.app.appintro.install.LogClassifier;
+import com.allrecon.app.appintro.install.LogLevel;
+import com.allrecon.app.appintro.install.LogLine;
+import com.allrecon.app.cameradar.install.CameradarInstallStage;
+import com.allrecon.app.install.InstallService;
+import com.allrecon.app.localnetwork.LocalMain;
+import com.allrecon.app.utils.Core;
 
 import java.util.EnumMap;
 import java.util.List;

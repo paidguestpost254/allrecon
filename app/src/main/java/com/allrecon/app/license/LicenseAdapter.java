@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.license;
+package com.allrecon.app.license;
 
 import android.app.Activity;
 import android.content.Context;
@@ -14,9 +14,9 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.License;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.License;
+import com.allrecon.app.utils.Core;
 
 import java.util.List;
 

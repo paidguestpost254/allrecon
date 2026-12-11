@@ -1,10 +1,10 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
 
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -139,7 +139,7 @@ public final class WifiDriverProbe {
             for (String[] pair : core.monitorManager.listInterfaces()) {
                 String name = pair[0];
                 if (name == null || name.isEmpty()) continue;
-                if (com.zalexdev.stryker.utils.MonitorManager.isInternalRadio(name)) continue;
+                if (com.allrecon.app.utils.MonitorManager.isInternalRadio(name)) continue;
                 out.add(name);
             }
         } catch (Throwable ignored) {

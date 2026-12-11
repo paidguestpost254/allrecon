@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.metasploit.utils;
+package com.allrecon.app.metasploit.utils;
 
 import android.app.Activity;
 import android.app.NotificationChannel;
@@ -7,11 +7,11 @@ import android.content.Context;
 
 import androidx.core.app.NotificationCompat;
 
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Argument;
-import com.zalexdev.stryker.custom.MsfExploit;
-import com.zalexdev.stryker.logger.Logger;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Argument;
+import com.allrecon.app.custom.MsfExploit;
+import com.allrecon.app.logger.Logger;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.Locale;

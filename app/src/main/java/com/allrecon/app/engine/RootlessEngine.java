@@ -1,11 +1,11 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
 
-import com.zalexdev.stryker.netdetect.ChipsetDb;
-import com.zalexdev.stryker.netdetect.ChipsetInfo;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.netdetect.ChipsetDb;
+import com.allrecon.app.netdetect.ChipsetInfo;
+import com.allrecon.app.utils.Core;
 
 import java.io.BufferedReader;
 import java.io.File;

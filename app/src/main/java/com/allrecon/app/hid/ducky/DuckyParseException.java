@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.ducky;
+package com.allrecon.app.hid.ducky;
 
 public final class DuckyParseException extends Exception {
 

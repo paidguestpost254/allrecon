@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.utils;
+package com.allrecon.app.utils;
 
 import android.os.Bundle;
 
@@ -7,9 +7,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.License;
-import com.zalexdev.stryker.license.LicenseAdapter;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.License;
+import com.allrecon.app.license.LicenseAdapter;
 
 import java.util.ArrayList;
 

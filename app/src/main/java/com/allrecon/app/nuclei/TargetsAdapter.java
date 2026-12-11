@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.nuclei;
+package com.allrecon.app.nuclei;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
@@ -14,8 +14,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Site;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Site;
 
 import java.util.ArrayList;
 import java.util.List;

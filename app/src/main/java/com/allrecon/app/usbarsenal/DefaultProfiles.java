@@ -1,11 +1,11 @@
-package com.zalexdev.stryker.usbarsenal;
+package com.allrecon.app.usbarsenal;
 
 import androidx.annotation.NonNull;
 
-import com.zalexdev.stryker.hid.backchannel.BackChannelMarker;
-import com.zalexdev.stryker.hid.configfs.GadgetFunction;
-import com.zalexdev.stryker.hid.configfs.GadgetProfile;
-import com.zalexdev.stryker.hid.configfs.TargetOs;
+import com.allrecon.app.hid.backchannel.BackChannelMarker;
+import com.allrecon.app.hid.configfs.GadgetFunction;
+import com.allrecon.app.hid.configfs.GadgetProfile;
+import com.allrecon.app.hid.configfs.TargetOs;
 
 import java.util.ArrayList;
 import java.util.EnumSet;

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import com.stryker.terminal.bridge.StrykerLog;
 

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.ducky;
+package com.allrecon.app.hid.ducky;
 
 import androidx.annotation.NonNull;
 
@@ -328,9 +328,9 @@ public final class DuckyParser {
     private int parseMouseButton(String body, int line) throws DuckyParseException {
         switch (body.trim().toUpperCase(Locale.ROOT)) {
             case "":
-            case "LEFT":   return com.zalexdev.stryker.hid.report.MouseReport.BTN_LEFT;
-            case "RIGHT":  return com.zalexdev.stryker.hid.report.MouseReport.BTN_RIGHT;
-            case "MIDDLE": return com.zalexdev.stryker.hid.report.MouseReport.BTN_MIDDLE;
+            case "LEFT":   return com.allrecon.app.hid.report.MouseReport.BTN_LEFT;
+            case "RIGHT":  return com.allrecon.app.hid.report.MouseReport.BTN_RIGHT;
+            case "MIDDLE": return com.allrecon.app.hid.report.MouseReport.BTN_MIDDLE;
             default:
                 throw new DuckyParseException(line, "Unknown mouse button '" + body + "'");
         }

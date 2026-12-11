@@ -1,10 +1,10 @@
-package com.zalexdev.stryker.ota;
+package com.allrecon.app.ota;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Build;
 
-import com.zalexdev.stryker.BuildConfig;
+import com.allrecon.app.BuildConfig;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

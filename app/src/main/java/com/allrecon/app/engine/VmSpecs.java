@@ -1,10 +1,10 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.app.ActivityManager;
 import android.content.Context;
 import android.os.StatFs;
 
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.utils.Core;
 
 import java.io.File;
 

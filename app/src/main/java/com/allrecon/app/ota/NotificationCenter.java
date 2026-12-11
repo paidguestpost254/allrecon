@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.ota;
+package com.allrecon.app.ota;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -11,8 +11,8 @@ import android.os.Build;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
 
 public final class NotificationCenter {
 

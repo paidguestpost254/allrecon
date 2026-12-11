@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.arsenal;
+package com.allrecon.app.arsenal;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -18,10 +18,10 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Sploit;
-import com.zalexdev.stryker.searchsploit.ExploitWebview;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Sploit;
+import com.allrecon.app.searchsploit.ExploitWebview;
+import com.allrecon.app.utils.Core;
 
 public class SploitDetailSheet extends BottomSheetDialogFragment {
 

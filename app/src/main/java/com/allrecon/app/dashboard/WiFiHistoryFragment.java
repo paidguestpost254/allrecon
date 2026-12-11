@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.dashboard;
+package com.allrecon.app.dashboard;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -23,9 +23,9 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.logger.LogTool;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.logger.LogTool;
+import com.allrecon.app.utils.Core;
 
 import java.io.File;
 import java.io.FileWriter;

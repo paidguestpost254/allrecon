@@ -1,10 +1,10 @@
-package com.zalexdev.stryker.hydra;
+package com.allrecon.app.hydra;
 
 import android.app.Activity;
 import android.content.Context;
 
-import com.zalexdev.stryker.utils.AdvancedProcess;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.utils.AdvancedProcess;
+import com.allrecon.app.utils.Core;
 
 import java.io.File;
 import java.io.FileWriter;

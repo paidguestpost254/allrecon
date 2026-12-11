@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wifi.attack;
+package com.allrecon.app.wifi.attack;
 
 public enum AttackStage {
 

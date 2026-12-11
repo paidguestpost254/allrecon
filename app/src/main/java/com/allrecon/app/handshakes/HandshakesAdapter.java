@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.handshakes;
+package com.allrecon.app.handshakes;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -26,14 +26,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.handshakes.utils.BruteHandshake;
-import com.zalexdev.stryker.handshakes.utils.BruteJobs;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.GuestFiles;
-import com.zalexdev.stryker.wordlists.WordlistCategory;
-import com.zalexdev.stryker.wordlists.WordlistPickerDialog;
-import com.zalexdev.stryker.wordlists.WordlistStore;
+import com.allrecon.app.R;
+import com.allrecon.app.handshakes.utils.BruteHandshake;
+import com.allrecon.app.handshakes.utils.BruteJobs;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.GuestFiles;
+import com.allrecon.app.wordlists.WordlistCategory;
+import com.allrecon.app.wordlists.WordlistPickerDialog;
+import com.allrecon.app.wordlists.WordlistStore;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -302,7 +302,7 @@ public class HandshakesAdapter extends RecyclerView.Adapter<HandshakesAdapter.Vi
     }
 
     private void launchBrute(ViewHolder h, String path, String finalMac,
-                             com.zalexdev.stryker.wordlists.Wordlist wordlist) {
+                             com.allrecon.app.wordlists.Wordlist wordlist) {
         h.progress.setVisibility(View.VISIBLE);
         h.progress.setTextColor(Color.parseColor("#9E9E9E"));
         h.timeLeft.setVisibility(View.VISIBLE);

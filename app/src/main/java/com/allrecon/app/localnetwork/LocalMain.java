@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.localnetwork;
+package com.allrecon.app.localnetwork;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -31,11 +31,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Device;
-import com.zalexdev.stryker.localnetwork.utils.AdvancedLocalScanner;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Device;
+import com.allrecon.app.localnetwork.utils.AdvancedLocalScanner;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.Locale;

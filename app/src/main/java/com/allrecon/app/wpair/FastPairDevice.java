@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wpair;
+package com.allrecon.app.wpair;
 
 import java.util.Collections;
 import java.util.HashMap;

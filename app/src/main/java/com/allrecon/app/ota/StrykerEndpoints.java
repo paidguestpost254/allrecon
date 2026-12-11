@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.ota;
+package com.allrecon.app.ota;
 
 public final class StrykerEndpoints {
 

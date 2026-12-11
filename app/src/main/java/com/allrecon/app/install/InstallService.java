@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.install;
+package com.allrecon.app.install;
 
 import android.annotation.SuppressLint;
 import android.app.ActivityManager;
@@ -18,11 +18,11 @@ import android.os.SystemClock;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.engine.Apt;
-import com.zalexdev.stryker.engine.GuestExec;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.engine.Apt;
+import com.allrecon.app.engine.GuestExec;
+import com.allrecon.app.utils.Core;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -55,9 +55,9 @@ public class InstallService extends Service {
             + "-name '*.yaml' 2>/dev/null | head -1)\" ]; then touch "
             + NUCLEI_TEMPLATES_MARKER + "; fi";
 
-    public static final String ACTION_INSTALL = "com.zalexdev.stryker.install.INSTALL";
-    public static final String ACTION_CANCEL = "com.zalexdev.stryker.install.CANCEL";
-    public static final String ACTION_UPDATED = "com.zalexdev.stryker.install.UPDATED";
+    public static final String ACTION_INSTALL = "com.allrecon.app.install.INSTALL";
+    public static final String ACTION_CANCEL = "com.allrecon.app.install.CANCEL";
+    public static final String ACTION_UPDATED = "com.allrecon.app.install.UPDATED";
 
     public static final String EXTRA_TOOL = "tool";
     public static final String EXTRA_LINE = "line";

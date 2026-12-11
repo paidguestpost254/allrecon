@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.netdetect;
+package com.allrecon.app.netdetect;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -18,7 +18,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.google.android.material.card.MaterialCardView;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public final class UsbDialogRenderer {
 

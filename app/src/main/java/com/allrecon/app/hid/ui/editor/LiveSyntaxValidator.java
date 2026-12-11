@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.ui.editor;
+package com.allrecon.app.hid.ui.editor;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -7,9 +7,9 @@ import android.text.TextWatcher;
 
 import androidx.annotation.NonNull;
 
-import com.zalexdev.stryker.hid.ducky.DuckyParseException;
-import com.zalexdev.stryker.hid.ducky.DuckyParser;
-import com.zalexdev.stryker.hid.ducky.Program;
+import com.allrecon.app.hid.ducky.DuckyParseException;
+import com.allrecon.app.hid.ducky.DuckyParser;
+import com.allrecon.app.hid.ducky.Program;
 
 public final class LiveSyntaxValidator implements TextWatcher {
 

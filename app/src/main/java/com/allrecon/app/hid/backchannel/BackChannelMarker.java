@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.backchannel;
+package com.allrecon.app.hid.backchannel;
 
 public final class BackChannelMarker {
 

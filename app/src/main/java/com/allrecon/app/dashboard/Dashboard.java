@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.dashboard;
+package com.allrecon.app.dashboard;
 
 import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
 
@@ -29,19 +29,19 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.arsenal.ArsenalFragment;
-import com.zalexdev.stryker.engine.EngineStatus;
-import com.zalexdev.stryker.engine.Engines;
-import com.zalexdev.stryker.engine.GuestEngine;
-import com.zalexdev.stryker.engine.RootlessEngine;
-import com.zalexdev.stryker.engine.RootlessService;
-import com.zalexdev.stryker.engine.VmBootStage;
-import com.zalexdev.stryker.engine.VmStatsCollector;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.SparklineView;
-import com.zalexdev.stryker.utils.VmRingView;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.arsenal.ArsenalFragment;
+import com.allrecon.app.engine.EngineStatus;
+import com.allrecon.app.engine.Engines;
+import com.allrecon.app.engine.GuestEngine;
+import com.allrecon.app.engine.RootlessEngine;
+import com.allrecon.app.engine.RootlessService;
+import com.allrecon.app.engine.VmBootStage;
+import com.allrecon.app.engine.VmStatsCollector;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.SparklineView;
+import com.allrecon.app.utils.VmRingView;
 
 import net.cachapa.expandablelayout.ExpandableLayout;
 
@@ -80,7 +80,7 @@ public class Dashboard extends Fragment {
     private VmStatsCollector vmCollector;
     private TextView vmStatsChevron, vmStatsSummary, vmUsbChevron, vmUsbDetails;
     private MaterialButton vmUsbManage;
-    private com.zalexdev.stryker.utils.AuroraView vmAurora;
+    private com.allrecon.app.utils.AuroraView vmAurora;
     private final java.util.Map<TextView, Integer> vmCardTextColors = new java.util.HashMap<>();
     private final java.util.Map<View, android.graphics.drawable.Drawable> vmCardBackgrounds =
             new java.util.HashMap<>();
@@ -122,13 +122,13 @@ public class Dashboard extends Fragment {
         view.findViewById(R.id.dash_customize).setOnClickListener(v -> showCustomize());
         view.findViewById(R.id.dash_report).setOnClickListener(v -> reportBug());
         view.findViewById(R.id.dash_github).setOnClickListener(
-                v -> openUrl(com.zalexdev.stryker.utils.Links.GITHUB));
+                v -> openUrl(com.allrecon.app.utils.Links.GITHUB));
         view.findViewById(R.id.dash_site).setOnClickListener(
-                v -> openUrl(com.zalexdev.stryker.utils.Links.SITE));
+                v -> openUrl(com.allrecon.app.utils.Links.SITE));
         view.findViewById(R.id.dash_blog).setOnClickListener(
-                v -> openUrl(com.zalexdev.stryker.utils.Links.BLOG));
+                v -> openUrl(com.allrecon.app.utils.Links.BLOG));
         view.findViewById(R.id.dash_chat).setOnClickListener(
-                v -> openUrl(com.zalexdev.stryker.utils.Links.CHAT));
+                v -> openUrl(com.allrecon.app.utils.Links.CHAT));
 
         View.OnClickListener savedOpen = v -> receiver.changeFragment(
                 R.id.dasboard_item, new WiFiHistoryFragment(), "wifi_history");
@@ -169,7 +169,7 @@ public class Dashboard extends Fragment {
                 if (!core.checkFile(core.getShareRoot() + "/exploits/checker.py")) {
                     Snackbar s = Snackbar.make(activity.findViewById(android.R.id.content), "Updating please wait...", 60000);
                     activity.runOnUiThread(s::show);
-                    com.zalexdev.stryker.engine.GuestCore.ensure(core);
+                    com.allrecon.app.engine.GuestCore.ensure(core);
                     String guestShare = core.guestShare();
                     core.customChrootCommand("mkdir -p " + guestShare + "/exploits; "
                             + "cp -f /exploits/* " + guestShare + "/exploits/ 2>/dev/null", true);
@@ -434,7 +434,7 @@ public class Dashboard extends Fragment {
     private void tintForDarkGround(ViewGroup group) {
         for (int i = 0; i < group.getChildCount(); i++) {
             View child = group.getChildAt(i);
-            if (child instanceof com.zalexdev.stryker.utils.AuroraView) continue;
+            if (child instanceof com.allrecon.app.utils.AuroraView) continue;
             if (child instanceof ViewGroup) {
                 tintForDarkGround((ViewGroup) child);
                 continue;
@@ -542,7 +542,7 @@ public class Dashboard extends Fragment {
             int attached = 0;
             int total = 0;
             try {
-                com.zalexdev.stryker.engine.GuestUsb usb = engine == null ? null : engine.usb();
+                com.allrecon.app.engine.GuestUsb usb = engine == null ? null : engine.usb();
                 java.util.List<android.hardware.usb.UsbDevice> devs = usb != null
                         ? usb.devices() : java.util.Collections.emptyList();
                 for (android.hardware.usb.UsbDevice d : devs) {
@@ -591,7 +591,7 @@ public class Dashboard extends Fragment {
         final GuestEngine engine = vmEngine;
         final Activity host = activity;
         if (engine == null || host == null || context == null) return;
-        final com.zalexdev.stryker.engine.GuestUsb usb = engine.usb();
+        final com.allrecon.app.engine.GuestUsb usb = engine.usb();
         if (usb == null) return;
 
         final java.util.List<android.hardware.usb.UsbDevice> devs = usb.devices();
@@ -698,14 +698,14 @@ public class Dashboard extends Fragment {
             try { vmBadge.setTextColor(androidx.core.content.ContextCompat.getColor(context, color)); } catch (Exception ignored) {}
         }
 
-        int cpus = com.zalexdev.stryker.engine.VmSpecs.effectiveCpus(context, core);
-        int ram = com.zalexdev.stryker.engine.VmSpecs.effectiveRamMb(context, core);
-        String disk = com.zalexdev.stryker.engine.VmSpecs.humanBytes(
-                com.zalexdev.stryker.engine.VmSpecs.diskAllocatedBytes(context));
-        boolean uml = vmEngine != null && vmEngine.type() == com.zalexdev.stryker.engine.EngineType.UML;
+        int cpus = com.allrecon.app.engine.VmSpecs.effectiveCpus(context, core);
+        int ram = com.allrecon.app.engine.VmSpecs.effectiveRamMb(context, core);
+        String disk = com.allrecon.app.engine.VmSpecs.humanBytes(
+                com.allrecon.app.engine.VmSpecs.diskAllocatedBytes(context));
+        boolean uml = vmEngine != null && vmEngine.type() == com.allrecon.app.engine.EngineType.UML;
         String how = uml
                 ? "native"
-                : (com.zalexdev.stryker.engine.VmSpecs.kvmAvailable() ? "KVM" : "TCG");
+                : (com.allrecon.app.engine.VmSpecs.kvmAvailable() ? "KVM" : "TCG");
         vmSpecs.setText(cpus + (uml ? " CPU · " : " vCPU · ") + ram + " MB · " + disk
                 + " disk · " + how);
     }
@@ -1079,7 +1079,7 @@ public class Dashboard extends Fragment {
                 .setTitle(R.string.dashboard_report_title)
                 .setPositiveButton(R.string.dashboard_report_send, (d, w) -> sendDiagnostics())
                 .setNegativeButton(R.string.dashboard_report_tracker,
-                        (d, w) -> openUrl(com.zalexdev.stryker.utils.Links.ISSUES))
+                        (d, w) -> openUrl(com.allrecon.app.utils.Links.ISSUES))
                 .show();
     }
 
@@ -1087,7 +1087,7 @@ public class Dashboard extends Fragment {
         core.toaster(getString(R.string.dashboard_report_working));
         new Thread(() -> {
             final java.io.File bundle =
-                    com.zalexdev.stryker.engine.Diagnostics.collect(context.getApplicationContext());
+                    com.allrecon.app.engine.Diagnostics.collect(context.getApplicationContext());
             if (activity == null) return;
             activity.runOnUiThread(() -> {
                 if (!isAdded()) return;
@@ -1096,7 +1096,7 @@ public class Dashboard extends Fragment {
                     return;
                 }
                 try {
-                    startActivity(com.zalexdev.stryker.engine.Diagnostics.shareIntent(
+                    startActivity(com.allrecon.app.engine.Diagnostics.shareIntent(
                             context.getApplicationContext(), bundle));
                 } catch (Throwable t) {
                     core.toaster(getString(R.string.dashboard_report_failed));

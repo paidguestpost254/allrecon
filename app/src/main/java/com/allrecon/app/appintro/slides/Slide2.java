@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.slides;
+package com.allrecon.app.appintro.slides;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -18,10 +18,10 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.AppIntroActivity;
-import com.zalexdev.stryker.appintro.IntroPage;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.AppIntroActivity;
+import com.allrecon.app.appintro.IntroPage;
+import com.allrecon.app.utils.Core;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -64,7 +64,7 @@ public class Slide2 extends Fragment implements IntroPage {
         mPager = activity.findViewById(R.id.view_pager);
 
         title = view.findViewById(R.id.slide_title);
-        com.zalexdev.stryker.appintro.IntroLayout.centerOn(
+        com.allrecon.app.appintro.IntroLayout.centerOn(
                 view.findViewById(R.id.perms_key),
                 view.findViewById(R.id.perms_eyebrow));
 
@@ -189,9 +189,9 @@ public class Slide2 extends Fragment implements IntroPage {
     private void runSetup() {
         boolean rooted = rootGranted;
         if (rooted) {
-            core.customCommand("pm grant com.zalexdev.stryker android.permission.WRITE_EXTERNAL_STORAGE", true);
-            core.customCommand("pm grant com.zalexdev.stryker android.permission.READ_EXTERNAL_STORAGE", true);
-            core.customCommand("dumpsys deviceidle whitelist +com.zalexdev.stryker", true);
+            core.customCommand("pm grant com.allrecon.app android.permission.WRITE_EXTERNAL_STORAGE", true);
+            core.customCommand("pm grant com.allrecon.app android.permission.READ_EXTERNAL_STORAGE", true);
+            core.customCommand("dumpsys deviceidle whitelist +com.allrecon.app", true);
         }
 
         core.putString("vnc_passwd", "stryker");
@@ -216,7 +216,7 @@ public class Slide2 extends Fragment implements IntroPage {
         core.putBoolean("dash", true);
         core.putInt("night", 2);
         core.putInt("threads", 100);
-        if (rooted) core.chmodFolder("/data/data/com.zalexdev.stryker/files");
+        if (rooted) core.chmodFolder("/data/data/com.allrecon.app/files");
     }
 
     private void refreshStatuses() {
@@ -258,7 +258,7 @@ public class Slide2 extends Fragment implements IntroPage {
         try {
             android.os.PowerManager pm =
                     (android.os.PowerManager) context.getSystemService(Context.POWER_SERVICE);
-            return pm != null && pm.isIgnoringBatteryOptimizations("com.zalexdev.stryker");
+            return pm != null && pm.isIgnoringBatteryOptimizations("com.allrecon.app");
         } catch (Throwable t) {
             return false;
         }
@@ -281,7 +281,7 @@ public class Slide2 extends Fragment implements IntroPage {
             try {
                 in = assetManager.open(filename, AssetManager.ACCESS_STREAMING);
                 @SuppressLint("SdCardPath") File outFile =
-                        new File("/data/data/com.zalexdev.stryker/files/", filename);
+                        new File("/data/data/com.allrecon.app/files/", filename);
                 out = new FileOutputStream(outFile);
                 copyFile(in, out);
                 out.flush();
@@ -293,8 +293,8 @@ public class Slide2 extends Fragment implements IntroPage {
         }
         Core.extractBusybox(activity);
         if (!core.isRootless()) {
-            core.customCommand("dos2unix /data/data/com.zalexdev.stryker/files/*.sh", true);
-            core.customCommand("dos2unix /data/data/com.zalexdev.stryker/files/*root*", true);
+            core.customCommand("dos2unix /data/data/com.allrecon.app/files/*.sh", true);
+            core.customCommand("dos2unix /data/data/com.allrecon.app/files/*root*", true);
         }
     }
 

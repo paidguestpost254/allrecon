@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 import java.util.List;
 import java.util.Locale;

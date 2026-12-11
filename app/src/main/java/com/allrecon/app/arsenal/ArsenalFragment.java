@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.arsenal;
+package com.allrecon.app.arsenal;
 
 import android.app.Activity;
 import android.content.Context;
@@ -16,9 +16,9 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.utils.Core;
 
 public class ArsenalFragment extends Fragment {
 

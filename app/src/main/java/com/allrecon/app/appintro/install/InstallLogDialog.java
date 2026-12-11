@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.install;
+package com.allrecon.app.appintro.install;
 
 import android.app.Dialog;
 import android.content.ClipData;
@@ -16,7 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public final class InstallLogDialog {
 

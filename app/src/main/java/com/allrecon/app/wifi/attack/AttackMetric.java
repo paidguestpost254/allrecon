@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.wifi.attack;
+package com.allrecon.app.wifi.attack;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public enum AttackMetric {
 

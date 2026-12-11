@@ -1,4 +1,4 @@
-package com.zalexdev.stryker;
+package com.allrecon.app;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;

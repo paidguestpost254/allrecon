@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.arsenal;
+package com.allrecon.app.arsenal;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -13,8 +13,8 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Sploit;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Sploit;
 
 import java.util.List;
 

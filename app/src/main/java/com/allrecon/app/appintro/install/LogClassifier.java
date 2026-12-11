@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.install;
+package com.allrecon.app.appintro.install;
 
 import java.util.Locale;
 import java.util.regex.Pattern;

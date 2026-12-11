@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.ui.editor;
+package com.allrecon.app.hid.ui.editor;
 
 import android.content.Context;
 import android.net.Uri;

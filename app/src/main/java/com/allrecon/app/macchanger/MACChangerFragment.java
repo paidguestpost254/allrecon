@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.macchanger;
+package com.allrecon.app.macchanger;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -32,12 +32,12 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.engine.Apt;
-import com.zalexdev.stryker.utils.AdvancedProcess;
-import com.zalexdev.stryker.utils.Core;
-import com.zalexdev.stryker.utils.SimpleProcess;
-import com.zalexdev.stryker.utils.Utils;
+import com.allrecon.app.R;
+import com.allrecon.app.engine.Apt;
+import com.allrecon.app.utils.AdvancedProcess;
+import com.allrecon.app.utils.Core;
+import com.allrecon.app.utils.SimpleProcess;
+import com.allrecon.app.utils.Utils;
 
 import java.security.SecureRandom;
 import java.util.ArrayList;
@@ -357,7 +357,7 @@ public class MACChangerFragment extends Fragment {
 
     private void runChangemacScript(String iface, String mac) {
         new AdvancedProcess(activity, context,
-                "/data/data/com.zalexdev.stryker/files/changemac " + iface + " " + mac, false) {
+                "/data/data/com.allrecon.app/files/changemac " + iface + " " + mac, false) {
             @Override
             public void onFinished(ArrayList<String> outputList) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

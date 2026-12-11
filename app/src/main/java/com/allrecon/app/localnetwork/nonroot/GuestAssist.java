@@ -1,8 +1,8 @@
-package com.zalexdev.stryker.localnetwork.nonroot;
+package com.allrecon.app.localnetwork.nonroot;
 
-import com.zalexdev.stryker.engine.RootlessEngine;
-import com.zalexdev.stryker.logger.Logger;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.engine.RootlessEngine;
+import com.allrecon.app.logger.Logger;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -41,7 +41,7 @@ public final class GuestAssist {
                 cached = false;
                 return false;
             }
-            com.zalexdev.stryker.engine.GuestEngine engine = core.guest();
+            com.allrecon.app.engine.GuestEngine engine = core.guest();
             if (engine == null || !engine.isReady()) {
                 cached = false;
                 return false;

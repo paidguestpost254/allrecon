@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.backchannel;
+package com.allrecon.app.hid.backchannel;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -8,8 +8,8 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.zalexdev.stryker.hid.report.HidReportStream;
-import com.zalexdev.stryker.hid.report.MouseReport;
+import com.allrecon.app.hid.report.HidReportStream;
+import com.allrecon.app.hid.report.MouseReport;
 
 import java.io.IOException;
 

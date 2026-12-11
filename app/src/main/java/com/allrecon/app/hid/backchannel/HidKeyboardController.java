@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.hid.backchannel;
+package com.allrecon.app.hid.backchannel;
 
 import android.view.View;
 import android.view.ViewGroup;
@@ -6,8 +6,8 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.zalexdev.stryker.hid.report.HidReportStream;
-import com.zalexdev.stryker.hid.report.KeyReport;
+import com.allrecon.app.hid.report.HidReportStream;
+import com.allrecon.app.hid.report.KeyReport;
 
 import java.io.IOException;
 import java.util.ArrayList;

@@ -1,12 +1,12 @@
-package com.zalexdev.stryker.nmap.utils;
+package com.allrecon.app.nmap.utils;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.os.AsyncTask;
 
-import com.zalexdev.stryker.engine.GuestExec;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.engine.GuestExec;
+import com.allrecon.app.utils.Core;
 
 import java.io.BufferedReader;
 import java.io.IOException;

@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.hashcrack;
+package com.allrecon.app.hashcrack;
 
-import com.zalexdev.stryker.wordlists.Wordlist;
+import com.allrecon.app.wordlists.Wordlist;
 
 import java.io.BufferedReader;
 import java.io.FileInputStream;

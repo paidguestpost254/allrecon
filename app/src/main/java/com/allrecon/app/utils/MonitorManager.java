@@ -1,12 +1,12 @@
-package com.zalexdev.stryker.utils;
+package com.allrecon.app.utils;
 
 import android.content.Context;
 
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
 
-import com.zalexdev.stryker.logger.Logger;
-import com.zalexdev.stryker.custom.UsbDev;
+import com.allrecon.app.logger.Logger;
+import com.allrecon.app.custom.UsbDev;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Locale;
@@ -117,7 +117,7 @@ public class MonitorManager {
     }
 
     private boolean enableMonitorModeRootless(String ifc, String channel){
-        com.zalexdev.stryker.engine.GuestEngine guest = core.guest();
+        com.allrecon.app.engine.GuestEngine guest = core.guest();
         if (!guest.ensureUsbWifiAttached()) {
             logger.writeLine("No USB Wi-Fi adapter in " + guest.displayName()
                     + " — cannot enable monitor mode", 3);

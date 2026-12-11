@@ -1,9 +1,9 @@
-package com.zalexdev.stryker.logger;
+package com.allrecon.app.logger;
 
 import android.annotation.SuppressLint;
 import android.util.Log;
 
-import com.zalexdev.stryker.BuildConfig;
+import com.allrecon.app.BuildConfig;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -81,7 +81,7 @@ public class Logger {
     @SuppressLint("SdCardPath")
     public void generateNmapReport(String ip, ArrayList<String> output) {
         SimpleDateFormat sdf = new SimpleDateFormat("_dd-MM-yyyy_HH-mm-ss", Locale.US);
-        @SuppressLint("SdCardPath") String path = "/data/data/com.zalexdev.stryker/files/reports/";
+        @SuppressLint("SdCardPath") String path = "/data/data/com.allrecon.app/files/reports/";
         File folder = new File(path);
         folder.mkdirs();
         String filename = ip + sdf.format(new Date()) + ".txt";

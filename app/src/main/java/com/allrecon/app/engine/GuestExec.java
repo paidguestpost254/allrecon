@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 
 import com.jcraft.jsch.ChannelExec;
@@ -91,24 +91,24 @@ public final class GuestExec {
 
     static void logToStore(String msg) {
         try {
-            com.zalexdev.stryker.logger.LogStore st = com.zalexdev.stryker.logger.LogStore.peek();
+            com.allrecon.app.logger.LogStore st = com.allrecon.app.logger.LogStore.peek();
             if (st != null) st.add(levelOf(msg), "guest", msg);
         } catch (Throwable ignored) {}
     }
 
     private static int levelOf(String msg) {
-        if (msg == null) return com.zalexdev.stryker.logger.LogEntry.INFO;
+        if (msg == null) return com.allrecon.app.logger.LogEntry.INFO;
         String lower = msg.toLowerCase(java.util.Locale.ROOT);
         if (lower.contains("failed") || lower.contains("could not") || lower.contains("cannot")
                 || lower.contains("unreachable") || lower.contains("timed out")
                 || lower.contains("refused") || lower.contains("no ssh session")) {
-            return com.zalexdev.stryker.logger.LogEntry.ERR;
+            return com.allrecon.app.logger.LogEntry.ERR;
         }
         if (lower.contains("falling back") || lower.contains("retry") || lower.contains("no host")
                 || lower.contains("stray") || lower.contains("bootstrapping")) {
-            return com.zalexdev.stryker.logger.LogEntry.WARN;
+            return com.allrecon.app.logger.LogEntry.WARN;
         }
-        return com.zalexdev.stryker.logger.LogEntry.INFO;
+        return com.allrecon.app.logger.LogEntry.INFO;
     }
 
     private static String shortCmd(String c) {

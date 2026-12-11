@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.vnc.install;
+package com.allrecon.app.vnc.install;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public enum VncInstallStage {
     REFRESH(R.string.vnc_install_stage_refresh),

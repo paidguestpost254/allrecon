@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.slides;
+package com.allrecon.app.appintro.slides;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -11,10 +11,10 @@ import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.checkbox.MaterialCheckBox;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.AppIntroActivity;
-import com.zalexdev.stryker.appintro.IntroPage;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.AppIntroActivity;
+import com.allrecon.app.appintro.IntroPage;
+import com.allrecon.app.utils.Core;
 
 public class Slide1 extends Fragment implements IntroPage {
 
@@ -36,7 +36,7 @@ public class Slide1 extends Fragment implements IntroPage {
 
         hand = view.findViewById(R.id.consent_hand);
         hand.setMaxFrame(SIGNATURE_LAST_FRAME);
-        com.zalexdev.stryker.appintro.IntroLayout.centerOn(
+        com.allrecon.app.appintro.IntroLayout.centerOn(
                 hand, view.findViewById(R.id.consent_eyebrow));
 
         box1 = view.findViewById(R.id.slide_checkbox);

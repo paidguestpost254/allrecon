@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.wordlists;
+package com.allrecon.app.wordlists;
 
-import com.zalexdev.stryker.ota.Net;
+import com.allrecon.app.ota.Net;
 
 import java.io.BufferedOutputStream;
 import java.io.File;

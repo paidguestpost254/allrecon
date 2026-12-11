@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.handshakes.utils;
+package com.allrecon.app.handshakes.utils;
 
 import java.util.Locale;
 

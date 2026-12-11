@@ -1,8 +1,8 @@
-package com.zalexdev.stryker.custom;
+package com.allrecon.app.custom;
 
 import android.content.Context;
 
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.utils.Core;
 
 public class Cabinet {
     public Context context;

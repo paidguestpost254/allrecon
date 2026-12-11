@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -26,7 +26,7 @@ final class UsbHostAccess {
 
     private static final String TAG = "UsbHostAccess";
 
-    private static final String ACTION_PERMISSION = "com.zalexdev.stryker.USB_PERMISSION";
+    private static final String ACTION_PERMISSION = "com.allrecon.app.USB_PERMISSION";
 
     private final Context app;
     private final UsbManager manager;

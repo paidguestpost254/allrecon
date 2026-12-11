@@ -1,19 +1,19 @@
-package com.zalexdev.stryker.netdetect;
+package com.allrecon.app.netdetect;
 
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.zalexdev.stryker.netdetect.ChipsetInfo.Band.B24;
-import static com.zalexdev.stryker.netdetect.ChipsetInfo.Band.DUAL;
-import static com.zalexdev.stryker.netdetect.ChipsetInfo.Band.NA;
-import static com.zalexdev.stryker.netdetect.ChipsetInfo.Capability.CONDITIONAL;
-import static com.zalexdev.stryker.netdetect.ChipsetInfo.Capability.NO;
-import static com.zalexdev.stryker.netdetect.ChipsetInfo.Capability.PARTIAL;
-import static com.zalexdev.stryker.netdetect.ChipsetInfo.Capability.YES;
-import static com.zalexdev.stryker.netdetect.ChipsetInfo.Kind.ETHERNET;
-import static com.zalexdev.stryker.netdetect.ChipsetInfo.Kind.MOBILE_BROADBAND;
-import static com.zalexdev.stryker.netdetect.ChipsetInfo.Kind.WIFI;
+import static com.allrecon.app.netdetect.ChipsetInfo.Band.B24;
+import static com.allrecon.app.netdetect.ChipsetInfo.Band.DUAL;
+import static com.allrecon.app.netdetect.ChipsetInfo.Band.NA;
+import static com.allrecon.app.netdetect.ChipsetInfo.Capability.CONDITIONAL;
+import static com.allrecon.app.netdetect.ChipsetInfo.Capability.NO;
+import static com.allrecon.app.netdetect.ChipsetInfo.Capability.PARTIAL;
+import static com.allrecon.app.netdetect.ChipsetInfo.Capability.YES;
+import static com.allrecon.app.netdetect.ChipsetInfo.Kind.ETHERNET;
+import static com.allrecon.app.netdetect.ChipsetInfo.Kind.MOBILE_BROADBAND;
+import static com.allrecon.app.netdetect.ChipsetInfo.Kind.WIFI;
 
 public final class ChipsetDb {
 

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.arsenal;
+package com.allrecon.app.arsenal;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -32,12 +32,12 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.android.material.textview.MaterialTextView;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.appintro.install.LogAdapter;
-import com.zalexdev.stryker.appintro.install.LogLine;
-import com.zalexdev.stryker.custom.Sploit;
-import com.zalexdev.stryker.engine.Apt;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.appintro.install.LogAdapter;
+import com.allrecon.app.appintro.install.LogLine;
+import com.allrecon.app.custom.Sploit;
+import com.allrecon.app.engine.Apt;
+import com.allrecon.app.utils.Core;
 
 import org.json.JSONObject;
 
@@ -408,7 +408,7 @@ public class ArsenalDatabaseTab extends Fragment {
         final String source = guestSploitPath(sploit.getPath());
         String fileName = source.substring(source.lastIndexOf('/') + 1);
 
-        com.zalexdev.stryker.custom.Exploit prefill = new com.zalexdev.stryker.custom.Exploit();
+        com.allrecon.app.custom.Exploit prefill = new com.allrecon.app.custom.Exploit();
         prefill.setPath(fileName);
         if (sploit.getTitle() != null) prefill.setTitle(sploit.getTitle());
         AddExploitSheet sheet = AddExploitSheet.newInstance(prefill, () -> {

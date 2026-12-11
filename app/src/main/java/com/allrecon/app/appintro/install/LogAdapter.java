@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.appintro.install;
+package com.allrecon.app.appintro.install;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.wpair;
+package com.allrecon.app.wpair;
 
 import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothAdapter;

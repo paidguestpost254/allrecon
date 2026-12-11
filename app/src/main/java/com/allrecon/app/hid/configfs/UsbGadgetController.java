@@ -1,13 +1,13 @@
-package com.zalexdev.stryker.hid.configfs;
+package com.allrecon.app.hid.configfs;
 
 import android.content.Context;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.zalexdev.stryker.hid.capability.HidCapabilities;
-import com.zalexdev.stryker.hid.capability.HidCapabilityProbe;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.hid.capability.HidCapabilities;
+import com.allrecon.app.hid.capability.HidCapabilityProbe;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.EnumSet;

@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.settings;
+package com.allrecon.app.settings;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -22,12 +22,12 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.logger.LoggerFragment;
-import com.zalexdev.stryker.metasploit.utils.MetasploitUtils;
-import com.zalexdev.stryker.settings.commands.CustomCommandsWifi;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.logger.LoggerFragment;
+import com.allrecon.app.metasploit.utils.MetasploitUtils;
+import com.allrecon.app.settings.commands.CustomCommandsWifi;
+import com.allrecon.app.utils.Core;
 
 import java.util.Objects;
 
@@ -98,9 +98,9 @@ public class SettingsHomeFragment extends Fragment {
         autoScan.setOnCheckedChangeListener((btn, b) -> core.putBoolean("autoScan", b));
 
         promo.setChecked(!core.getBoolean(
-                com.zalexdev.stryker.utils.PromoDialogs.KEY_MUTED));
+                com.allrecon.app.utils.PromoDialogs.KEY_MUTED));
         promo.setOnCheckedChangeListener((btn, b) -> core.putBoolean(
-                com.zalexdev.stryker.utils.PromoDialogs.KEY_MUTED, !b));
+                com.allrecon.app.utils.PromoDialogs.KEY_MUTED, !b));
         bindRowToSwitch(promoRow, promo);
         bindRowToSwitch(autoWifiRow, autoWifi);
         bindRowToSwitch(saveApsRow, saveAps);
@@ -137,7 +137,7 @@ public class SettingsHomeFragment extends Fragment {
 
         LinearLayout engineSection = view.findViewById(R.id.engine_section);
         LinearLayout vmSettingsRow = view.findViewById(R.id.vm_settings_row);
-        boolean wifiGuest = com.zalexdev.stryker.engine.WifiEngine.armed(core);
+        boolean wifiGuest = com.allrecon.app.engine.WifiEngine.armed(core);
         if (core.isRootless() || wifiGuest) {
             engineSection.setVisibility(View.VISIBLE);
             vmSettingsRow.setOnClickListener(v -> openSub(new VmSettingsFragment(), "vm"));
@@ -165,9 +165,9 @@ public class SettingsHomeFragment extends Fragment {
             return;
         }
         card.setVisibility(View.VISIBLE);
-        com.zalexdev.stryker.engine.EngineType type =
-                com.zalexdev.stryker.engine.WifiEngine.configured(core);
-        String name = getString(type == com.zalexdev.stryker.engine.EngineType.UML
+        com.allrecon.app.engine.EngineType type =
+                com.allrecon.app.engine.WifiEngine.configured(core);
+        String name = getString(type == com.allrecon.app.engine.EngineType.UML
                 ? R.string.engine_uml_name : R.string.engine_vm_name);
         state.setText(getString(R.string.wifi_guest_settings_on, name));
         row.setOnClickListener(v -> confirmWifiEngineOff());
@@ -179,8 +179,8 @@ public class SettingsHomeFragment extends Fragment {
                 .setTitle(R.string.wifi_guest_settings_title)
                 .setMessage(R.string.wifi_guest_turn_off_body)
                 .setPositiveButton(R.string.wifi_guest_turn_off, (d, w) -> {
-                    com.zalexdev.stryker.engine.WifiEngine.disarm(core);
-                    com.zalexdev.stryker.engine.RootlessService.stop(requireContext());
+                    com.allrecon.app.engine.WifiEngine.disarm(core);
+                    com.allrecon.app.engine.RootlessService.stop(requireContext());
                     View root = getView();
                     if (root != null) bindWifiEngineRow(root, false);
                 })
@@ -305,7 +305,7 @@ public class SettingsHomeFragment extends Fragment {
             }
             ui(() -> progress.setMessage(getString(R.string.settings_delete_step_uninstall)));
 
-            core.customCommand("pm uninstall com.zalexdev.stryker");
+            core.customCommand("pm uninstall com.allrecon.app");
         }, "stryker-delete").start();
     }
 

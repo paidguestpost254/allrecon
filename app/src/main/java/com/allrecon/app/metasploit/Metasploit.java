@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.metasploit;
+package com.allrecon.app.metasploit;
 
 import android.app.Activity;
 import android.content.Context;
@@ -25,13 +25,13 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
-import com.zalexdev.stryker.MainActivity;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.MsfExploit;
-import com.zalexdev.stryker.metasploit.adapters.ExploitAdapter;
-import com.zalexdev.stryker.metasploit.utils.MetasploitUtils;
-import com.zalexdev.stryker.metasploit.utils.MsfRpcConsole;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.MainActivity;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.MsfExploit;
+import com.allrecon.app.metasploit.adapters.ExploitAdapter;
+import com.allrecon.app.metasploit.utils.MetasploitUtils;
+import com.allrecon.app.metasploit.utils.MsfRpcConsole;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -207,7 +207,7 @@ public class Metasploit extends Fragment {
                 }
             }, "msf-restart-console").start();
         });
-        actionPayload.setOnClickListener(v -> com.zalexdev.stryker.metasploit.PayloadGenerator
+        actionPayload.setOnClickListener(v -> com.allrecon.app.metasploit.PayloadGenerator
                 .show(context, activity, core));
     }
 

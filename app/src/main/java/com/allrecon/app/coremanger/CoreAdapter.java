@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.coremanger;
+package com.allrecon.app.coremanger;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -14,10 +14,10 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.progressindicator.CircularProgressIndicator;
-import com.zalexdev.stryker.R;
-import com.zalexdev.stryker.custom.Package;
-import com.zalexdev.stryker.engine.Apt;
-import com.zalexdev.stryker.utils.Core;
+import com.allrecon.app.R;
+import com.allrecon.app.custom.Package;
+import com.allrecon.app.engine.Apt;
+import com.allrecon.app.utils.Core;
 
 import java.util.ArrayList;
 

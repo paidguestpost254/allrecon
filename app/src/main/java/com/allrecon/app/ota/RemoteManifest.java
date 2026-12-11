@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.ota;
+package com.allrecon.app.ota;
 
-import com.zalexdev.stryker.custom.News;
+import com.allrecon.app.custom.News;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -118,7 +118,7 @@ public final class RemoteManifest {
         if (core != null) {
             JSONObject debian = pickForThisBuild(core, "debian_v2", "debian");
             if (debian != null
-                    && com.zalexdev.stryker.BuildConfig.VERSION_CODE
+                    && com.allrecon.app.BuildConfig.VERSION_CODE
                        >= debian.optInt("min_version_code", 0)) {
                 manifest.coreVersion = debian.optString("version", core.optString("version", ""));
                 manifest.chroot64 = asset(debian.optJSONObject("chroot64"));
@@ -195,7 +195,7 @@ public final class RemoteManifest {
     private static JSONObject pickForThisBuild(JSONObject parent, String preferred, String fallback) {
         JSONObject p = parent.optJSONObject(preferred);
         if (p != null
-                && com.zalexdev.stryker.BuildConfig.VERSION_CODE >= p.optInt("min_version_code", 0)) {
+                && com.allrecon.app.BuildConfig.VERSION_CODE >= p.optInt("min_version_code", 0)) {
             return p;
         }
         return parent.optJSONObject(fallback);

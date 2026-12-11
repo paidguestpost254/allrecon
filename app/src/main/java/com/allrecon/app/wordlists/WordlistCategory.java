@@ -1,6 +1,6 @@
-package com.zalexdev.stryker.wordlists;
+package com.allrecon.app.wordlists;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 import java.util.Locale;
 

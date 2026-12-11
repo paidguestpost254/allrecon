@@ -1,4 +1,4 @@
-package com.zalexdev.stryker.engine;
+package com.allrecon.app.engine;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -13,7 +13,7 @@ import android.os.IBinder;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 
-import com.zalexdev.stryker.R;
+import com.allrecon.app.R;
 
 public class RootlessService extends Service {
 
@@ -51,7 +51,7 @@ public class RootlessService extends Service {
     @Override
     public void onTimeout(int startId, int fgsType) {
         try {
-            com.zalexdev.stryker.logger.LogStore.from(getApplicationContext());
+            com.allrecon.app.logger.LogStore.from(getApplicationContext());
         } catch (Throwable ignored) {}
         updateNotification("VM stopped: 6h foreground limit reached, reopen Stryker to resume");
         stopSelf();
@@ -62,7 +62,7 @@ public class RootlessService extends Service {
         try { VmStatsCollector.get(getApplicationContext()).start(); } catch (Throwable ignored) {}
         try { UsbWatcher.start(getApplicationContext()); } catch (Throwable ignored) {}
         new Thread(() -> {
-            boolean ok = Engines.active(WifiEngine.bindForBoot(new com.zalexdev.stryker.utils.Core(this)))
+            boolean ok = Engines.active(WifiEngine.bindForBoot(new com.allrecon.app.utils.Core(this)))
                     .startBlocking(new RootlessEngine.BootListener() {
                 @Override public void onBootLine(String line) {}
                 @Override public void onBooted() {
