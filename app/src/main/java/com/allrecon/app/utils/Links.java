@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.utils;
+import com.allrecon.utils.AllReconLog;
 
 public final class Links {
 

@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.hid.report;
+import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 

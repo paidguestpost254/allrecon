@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.utils;
+import com.allrecon.utils.AllReconLog;
 
 import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
 import static android.content.Context.VIBRATOR_SERVICE;

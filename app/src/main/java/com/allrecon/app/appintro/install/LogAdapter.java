@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.appintro.install;
+import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.graphics.PorterDuff;

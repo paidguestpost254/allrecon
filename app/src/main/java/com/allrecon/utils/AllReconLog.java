@@ -1,4 +1,3 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.utils;
 
 import android.util.Log;

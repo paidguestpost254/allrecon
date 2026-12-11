@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.handshakes;
+import com.allrecon.utils.AllReconLog;
 
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;

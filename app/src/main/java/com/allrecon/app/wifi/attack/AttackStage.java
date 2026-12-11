@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.wifi.attack;
+import com.allrecon.utils.AllReconLog;
 
 public enum AttackStage {
 

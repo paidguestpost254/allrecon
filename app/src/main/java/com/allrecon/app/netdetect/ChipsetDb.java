@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.netdetect;
+import com.allrecon.utils.AllReconLog;
 
 import java.util.Collections;
 import java.util.HashMap;

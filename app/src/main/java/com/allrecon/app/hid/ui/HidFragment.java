@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.hid.ui;
+import com.allrecon.utils.AllReconLog;
 
 import android.content.Intent;
 import android.os.Bundle;

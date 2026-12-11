@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.ota;
+import com.allrecon.utils.AllReconLog;
 
 import java.io.File;
 import java.io.IOException;

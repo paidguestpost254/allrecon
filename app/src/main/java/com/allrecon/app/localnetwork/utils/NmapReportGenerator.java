@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.localnetwork.utils;
+import com.allrecon.utils.AllReconLog;
 
 import static com.allrecon.app.utils.Core.EXECUTE;
 

@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.hid.ui;
+import com.allrecon.utils.AllReconLog;
 
 import android.view.LayoutInflater;
 import android.view.View;

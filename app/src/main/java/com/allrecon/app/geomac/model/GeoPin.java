@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.geomac.model;
+import com.allrecon.utils.AllReconLog;
 
 import org.json.JSONException;
 import org.json.JSONObject;

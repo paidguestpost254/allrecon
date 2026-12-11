@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app;
+import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Application;

@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.custom;
+import com.allrecon.utils.AllReconLog;
 
 public class UsbDev {
     public String ifc = "";

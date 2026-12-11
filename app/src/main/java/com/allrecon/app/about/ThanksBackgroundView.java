@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.about;
+import com.allrecon.utils.AllReconLog;
 
 import android.animation.ValueAnimator;
 import android.annotation.TargetApi;

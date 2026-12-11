@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.localnetwork;
+import com.allrecon.utils.AllReconLog;
 
 
 import android.annotation.SuppressLint;

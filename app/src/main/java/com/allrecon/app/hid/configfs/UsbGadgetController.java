@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.hid.configfs;
+import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 

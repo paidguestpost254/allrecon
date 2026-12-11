@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.hid.configfs;
+import com.allrecon.utils.AllReconLog;
 
 public enum GadgetFunction {
     HID_KEYBOARD("hid_keyboard", "hid.keyboard"),

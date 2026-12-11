@@ -1,5 +1,5 @@
-import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.wordlists;
+import com.allrecon.utils.AllReconLog;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
