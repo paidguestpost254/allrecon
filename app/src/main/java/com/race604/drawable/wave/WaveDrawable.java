@@ -1,3 +1,4 @@
+import com.allrecon.utils.AllReconLog;
 package com.race604.drawable.wave;
 
 import android.animation.ValueAnimator;

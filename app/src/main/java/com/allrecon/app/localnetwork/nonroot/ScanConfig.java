@@ -1,3 +1,4 @@
+import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.localnetwork.nonroot;
 
 public final class ScanConfig {

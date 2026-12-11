@@ -1,3 +1,4 @@
+import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.nuclei;
 
 import android.content.BroadcastReceiver;

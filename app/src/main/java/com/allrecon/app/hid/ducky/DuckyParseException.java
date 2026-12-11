@@ -1,3 +1,4 @@
+import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.hid.ducky;
 
 public final class DuckyParseException extends Exception {

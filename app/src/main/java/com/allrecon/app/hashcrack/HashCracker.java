@@ -1,3 +1,4 @@
+import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.hashcrack;
 
 import com.allrecon.app.wordlists.Wordlist;

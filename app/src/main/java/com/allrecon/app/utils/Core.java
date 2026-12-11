@@ -1,3 +1,4 @@
+import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.utils;
 
 import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;

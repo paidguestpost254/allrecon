@@ -1,3 +1,4 @@
+import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.geomac.io;
 
 import com.allrecon.app.geomac.model.GeoPin;

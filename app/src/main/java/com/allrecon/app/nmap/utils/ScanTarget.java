@@ -1,3 +1,4 @@
+import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.nmap.utils;
 
 import android.annotation.SuppressLint;

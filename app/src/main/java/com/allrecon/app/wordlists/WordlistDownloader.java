@@ -1,3 +1,4 @@
+import com.allrecon.utils.AllReconLog;
 package com.allrecon.app.wordlists;
 
 import com.allrecon.app.ota.Net;
