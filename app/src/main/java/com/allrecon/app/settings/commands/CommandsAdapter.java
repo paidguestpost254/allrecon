@@ -1,5 +1,4 @@
 package com.allrecon.app.settings.commands;
-import com.allrecon.utils.AllReconLog;
 
 
 import android.annotation.SuppressLint;

@@ -1,5 +1,4 @@
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.custom.News;
 

@@ -1,5 +1,4 @@
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 

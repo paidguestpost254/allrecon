@@ -1,5 +1,4 @@
 package com.allrecon.app.coremanger;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.BroadcastReceiver;

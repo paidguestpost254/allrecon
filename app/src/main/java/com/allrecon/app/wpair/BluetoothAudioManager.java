@@ -1,5 +1,4 @@
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothA2dp;

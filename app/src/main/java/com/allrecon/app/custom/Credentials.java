@@ -1,5 +1,4 @@
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import org.json.JSONException;
 import org.json.JSONObject;

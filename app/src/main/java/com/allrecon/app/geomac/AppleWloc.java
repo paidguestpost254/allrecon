@@ -1,5 +1,4 @@
 package com.allrecon.app.geomac;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

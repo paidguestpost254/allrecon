@@ -1,5 +1,4 @@
 package com.allrecon.app.hid.backchannel;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;

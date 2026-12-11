@@ -1,5 +1,4 @@
 package com.allrecon.app.macchanger;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.Intent;

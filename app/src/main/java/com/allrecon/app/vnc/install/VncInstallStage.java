@@ -1,5 +1,4 @@
 package com.allrecon.app.vnc.install;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 

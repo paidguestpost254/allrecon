@@ -1,5 +1,4 @@
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 import java.util.Locale;

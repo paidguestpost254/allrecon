@@ -1,5 +1,4 @@
 package com.allrecon.app.hid.ducky;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.hid.report.UsbHid;
 

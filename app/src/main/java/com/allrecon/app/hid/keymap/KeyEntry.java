@@ -1,5 +1,4 @@
 package com.allrecon.app.hid.keymap;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.hid.report.KeyReport;
 

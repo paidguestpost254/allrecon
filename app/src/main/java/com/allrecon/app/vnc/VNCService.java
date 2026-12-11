@@ -1,5 +1,4 @@
 package com.allrecon.app.vnc;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;

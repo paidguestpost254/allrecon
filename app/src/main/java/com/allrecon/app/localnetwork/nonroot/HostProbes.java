@@ -1,5 +1,4 @@
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.BufferedReader;
 import java.io.Closeable;

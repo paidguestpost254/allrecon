@@ -1,5 +1,4 @@
 package com.allrecon.app.hashcrack;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;

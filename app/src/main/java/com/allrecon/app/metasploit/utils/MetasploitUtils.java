@@ -1,5 +1,4 @@
 package com.allrecon.app.metasploit.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.NotificationChannel;

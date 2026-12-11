@@ -1,5 +1,4 @@
 package com.allrecon.app.hid.ui.editor;
-import com.allrecon.utils.AllReconLog;
 
 import android.graphics.Typeface;
 import android.text.Editable;

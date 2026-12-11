@@ -1,5 +1,4 @@
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.webkit.ConsoleMessage;
 import android.webkit.WebView;

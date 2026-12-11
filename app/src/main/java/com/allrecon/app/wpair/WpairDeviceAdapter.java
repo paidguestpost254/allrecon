@@ -1,5 +1,4 @@
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.os.Handler;

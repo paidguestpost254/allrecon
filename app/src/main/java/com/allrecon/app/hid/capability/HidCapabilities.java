@@ -1,5 +1,4 @@
 package com.allrecon.app.hid.capability;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 

@@ -1,5 +1,4 @@
 package com.allrecon.app.nuclei;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;

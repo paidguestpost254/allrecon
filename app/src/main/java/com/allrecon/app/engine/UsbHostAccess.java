@@ -1,5 +1,4 @@
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;

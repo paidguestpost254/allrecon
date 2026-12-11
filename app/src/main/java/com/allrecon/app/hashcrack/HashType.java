@@ -1,5 +1,4 @@
 package com.allrecon.app.hashcrack;
-import com.allrecon.utils.AllReconLog;
 
 import org.bouncycastle.crypto.digests.MD4Digest;
 

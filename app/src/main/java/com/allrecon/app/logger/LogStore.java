@@ -1,5 +1,4 @@
 package com.allrecon.app.logger;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.util.Log;

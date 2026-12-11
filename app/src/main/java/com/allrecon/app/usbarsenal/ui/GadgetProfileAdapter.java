@@ -1,5 +1,4 @@
 package com.allrecon.app.usbarsenal.ui;
-import com.allrecon.utils.AllReconLog;
 
 import android.view.LayoutInflater;
 import android.view.View;

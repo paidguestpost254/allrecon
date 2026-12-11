@@ -1,5 +1,4 @@
 package com.allrecon.app.appintro.install;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.Locale;
 import java.util.regex.Pattern;

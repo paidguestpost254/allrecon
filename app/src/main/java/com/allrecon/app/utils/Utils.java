@@ -1,5 +1,4 @@
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import static android.app.PendingIntent.FLAG_IMMUTABLE;
 import static android.app.PendingIntent.FLAG_UPDATE_CURRENT;

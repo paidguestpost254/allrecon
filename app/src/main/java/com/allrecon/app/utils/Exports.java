@@ -1,5 +1,4 @@
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.File;
 import java.text.SimpleDateFormat;

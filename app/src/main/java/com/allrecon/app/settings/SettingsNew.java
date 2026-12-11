@@ -1,5 +1,4 @@
 package com.allrecon.app.settings;
-import com.allrecon.utils.AllReconLog;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;

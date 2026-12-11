@@ -1,5 +1,4 @@
 package com.allrecon.app.logger;
-import com.allrecon.utils.AllReconLog;
 
 public final class LogEntry {
 

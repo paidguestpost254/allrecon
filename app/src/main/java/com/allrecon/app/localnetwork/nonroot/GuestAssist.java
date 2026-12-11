@@ -1,5 +1,4 @@
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.engine.RootlessEngine;
 import com.allrecon.app.logger.Logger;

@@ -1,5 +1,4 @@
 package com.allrecon.app.about;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.graphics.drawable.GradientDrawable;

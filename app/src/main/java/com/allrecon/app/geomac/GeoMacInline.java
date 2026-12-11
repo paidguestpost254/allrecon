@@ -1,5 +1,4 @@
 package com.allrecon.app.geomac;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.content.ClipData;

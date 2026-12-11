@@ -1,5 +1,4 @@
 package com.allrecon.app.hid.configfs;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.Collections;
 import java.util.EnumSet;

@@ -1,5 +1,4 @@
 package com.allrecon.app.wifi.attack;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
