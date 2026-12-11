@@ -14,7 +14,7 @@ import com.allrecon.app.utils.Core;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class UsbFlow {
 
@@ -53,7 +53,7 @@ public final class UsbFlow {
         try {
             run();
         } catch (Throwable t) {
-            StrykerLog.e(TAG, "flow failed", t);
+            AllReconLog.e(TAG, "flow failed", t);
             try {
                 com.allrecon.app.logger.LogStore store =
                         com.allrecon.app.logger.LogStore.peek();

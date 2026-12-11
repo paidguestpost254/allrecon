@@ -5,7 +5,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 final class SysfsReader {
 
@@ -20,7 +20,7 @@ final class SysfsReader {
             String line = r.readLine();
             return line == null ? null : line.trim();
         } catch (IOException e) {
-            StrykerLog.v(TAG, "readText failed: " + path + " — " + e.getMessage());
+            AllReconLog.v(TAG, "readText failed: " + path + " — " + e.getMessage());
             return null;
         }
     }

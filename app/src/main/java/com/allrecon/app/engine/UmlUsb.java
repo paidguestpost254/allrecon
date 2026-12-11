@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 final class UmlUsb implements GuestUsb {
 
@@ -129,7 +129,7 @@ final class UmlUsb implements GuestUsb {
             stale = !attached.isEmpty();
         }
         if (!stale || engine.isRunning()) return;
-        StrykerLog.i(TAG, "the guest is gone; releasing the devices it had");
+        AllReconLog.i(TAG, "the guest is gone; releasing the devices it had");
         detachAll();
     }
 
@@ -290,7 +290,7 @@ final class UmlUsb implements GuestUsb {
             proc.destroy();
             close(fdSocket);
             String why = attachError(out);
-            StrykerLog.w(TAG, "attach failed: " + out);
+            AllReconLog.w(TAG, "attach failed: " + out);
             GuestExec.logToStore("USB: " + UsbHostAccess.describe(device)
                     + " was not attached — " + why);
             return false;
@@ -309,7 +309,7 @@ final class UmlUsb implements GuestUsb {
         else if (driver.isEmpty()) said.append(", with no driver bound — the node is there for a "
                 + "userspace driver to open");
         GuestExec.logToStore(said.toString());
-        StrykerLog.i(TAG, said.toString());
+        AllReconLog.i(TAG, said.toString());
         return true;
     }
 
@@ -348,7 +348,7 @@ final class UmlUsb implements GuestUsb {
         try {
             GuestExec.run("bash /host/usb-attach.sh --detach " + vhciPort + " 2>&1");
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "guest detach of port " + vhciPort + " failed", t);
+            AllReconLog.w(TAG, "guest detach of port " + vhciPort + " failed", t);
         }
     }
 
@@ -385,7 +385,7 @@ final class UmlUsb implements GuestUsb {
                     s.problem = lastProblem.isEmpty() ? "its output ended" : lastProblem;
                     return s;
                 }
-                StrykerLog.i(TAG, line);
+                AllReconLog.i(TAG, line);
                 Matcher m = probeLine.matcher(line);
                 if (m.find()) s.busid = m.group(1);
                 m = attachLine.matcher(line);
@@ -417,11 +417,11 @@ final class UmlUsb implements GuestUsb {
         Thread t = new Thread(() -> {
             try {
                 String line;
-                while ((line = reader.readLine()) != null) StrykerLog.i(TAG, line);
+                while ((line = reader.readLine()) != null) AllReconLog.i(TAG, line);
             } catch (IOException ignored) {
             } finally {
                 try { reader.close(); } catch (IOException ignored) {}
-                StrykerLog.i(TAG, "the USB/IP server for " + label + " ended");
+                AllReconLog.i(TAG, "the USB/IP server for " + label + " ended");
             }
         }, "umusb-log");
         t.setDaemon(true);
@@ -449,7 +449,7 @@ final class UmlUsb implements GuestUsb {
             int n;
             while ((n = in.read(buf)) > 0) out.write(buf, 0, stripCr(buf, n));
         } catch (IOException e) {
-            StrykerLog.w(TAG, "staging usb-attach.sh", e);
+            AllReconLog.w(TAG, "staging usb-attach.sh", e);
             return false;
         }
         target.setReadable(true, false);

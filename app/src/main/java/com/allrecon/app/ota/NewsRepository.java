@@ -31,7 +31,7 @@ public final class NewsRepository {
         oss.pinned = true;
         oss.actionbutton1 = true;
         oss.actionbutton1text = "Open GitHub";
-        oss.actionbutton1url = StrykerEndpoints.GITHUB_REPO;
+        oss.actionbutton1url = AllReconEndpoints.GITHUB_REPO;
         oss.actionbutton2 = false;
         List<News> list = new ArrayList<>();
         list.add(oss);

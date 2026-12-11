@@ -88,7 +88,7 @@ import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 
 public class Core {
@@ -1196,7 +1196,7 @@ public class Core {
             while ((r = in.read(buf)) != -1) os.write(buf, 0, r);
             os.flush();
         } catch (IOException e) {
-            StrykerLog.e("Core", "Failed to extract " + BUSYBOX_ASSET, e);
+            AllReconLog.e("Core", "Failed to extract " + BUSYBOX_ASSET, e);
             tmp.delete();
             return out.length() > 0 && out.canExecute();
         }

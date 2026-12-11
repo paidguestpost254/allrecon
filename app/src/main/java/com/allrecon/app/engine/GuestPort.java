@@ -9,7 +9,7 @@ import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class GuestPort {
 
@@ -95,7 +95,7 @@ public final class GuestPort {
         String holder = describeHolder(preferred);
         for (int p = preferred + 1; p < preferred + SEARCH_SPAN && p <= 65535; p++) {
             if (!free(p)) continue;
-            StrykerLog.w(TAG, "port " + preferred + " is taken (" + holder + "), using " + p);
+            AllReconLog.w(TAG, "port " + preferred + " is taken (" + holder + "), using " + p);
             GuestExec.logToStore(RootlessPaths.HOST_LOOPBACK + ":" + preferred
                     + " is already taken on the phone (" + holder + "), so " + forWhat
                     + " goes through " + RootlessPaths.HOST_LOOPBACK + ":" + p + " instead");

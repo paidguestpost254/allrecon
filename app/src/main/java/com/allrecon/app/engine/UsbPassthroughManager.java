@@ -21,7 +21,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class UsbPassthroughManager implements GuestUsb {
 
@@ -155,7 +155,7 @@ public final class UsbPassthroughManager implements GuestUsb {
         if (attached.containsKey(device.getDeviceId())) return true;
         UsbDeviceConnection connection = usbManager.openDevice(device);
         if (connection == null) {
-            StrykerLog.w(TAG, "openDevice returned null for " + device.getDeviceName());
+            AllReconLog.w(TAG, "openDevice returned null for " + device.getDeviceName());
             return false;
         }
         claimInterfaces(device, connection);
@@ -194,7 +194,7 @@ public final class UsbPassthroughManager implements GuestUsb {
         }
         registerReceiver();
         attached.put(device.getDeviceId(), new Attached(connection, pfd, fdSetId, qemuId));
-        StrykerLog.i(TAG, "Attached USB device " + device.getDeviceName() + " as " + qemuId);
+        AllReconLog.i(TAG, "Attached USB device " + device.getDeviceName() + " as " + qemuId);
         return true;
     }
 
@@ -209,7 +209,7 @@ public final class UsbPassthroughManager implements GuestUsb {
                 ok = false;
             }
             if (ok) continue;
-            StrykerLog.w(TAG, "claimInterface " + iface.getId() + " failed on " + device.getDeviceName());
+            AllReconLog.w(TAG, "claimInterface " + iface.getId() + " failed on " + device.getDeviceName());
             GuestExec.logToStore("USB: could not claim interface " + iface.getId() + " of "
                     + device.getDeviceName() + " — an Android driver still holds it, the guest will "
                     + "only get endpoint 0");
@@ -276,7 +276,7 @@ public final class UsbPassthroughManager implements GuestUsb {
             if (isAttached(d)) { ok++; continue; }
             if (!usbManager.hasPermission(d)
                     && (!requestPermissionBlocking(d, waitMs) || !usbManager.hasPermission(d))) {
-                StrykerLog.w(TAG, "USB permission not granted for " + d.getDeviceName());
+                AllReconLog.w(TAG, "USB permission not granted for " + d.getDeviceName());
                 continue;
             }
             if (attach(d)) ok++;

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class Neighbours {
 
@@ -27,7 +27,7 @@ public final class Neighbours {
             System.loadLibrary("protected");
         } catch (Throwable t) {
             available = false;
-            StrykerLog.w(TAG, "native library unavailable: " + t.getMessage());
+            AllReconLog.w(TAG, "native library unavailable: " + t.getMessage());
         }
     }
 
@@ -50,12 +50,12 @@ public final class Neighbours {
             rc = nativeDump(lines);
         } catch (Throwable t) {
             available = false;
-            StrykerLog.w(TAG, "netlink dump failed: " + t.getMessage());
+            AllReconLog.w(TAG, "netlink dump failed: " + t.getMessage());
             return out;
         }
         lastError = rc;
         if (rc < 0) {
-            StrykerLog.w(TAG, "netlink RTM_GETNEIGH refused, errno " + (-rc));
+            AllReconLog.w(TAG, "netlink RTM_GETNEIGH refused, errno " + (-rc));
             return out;
         }
         for (String line : lines) {

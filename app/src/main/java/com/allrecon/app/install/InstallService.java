@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicReference;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public class InstallService extends Service {
 
@@ -154,7 +154,7 @@ public class InstallService extends Service {
                 if (tail.size() > MAX_REPLAY_LINES) tail.removeFirst();
             }
         } catch (Exception e) {
-            StrykerLog.w("InstallService", "readLog failed: " + e.getMessage());
+            AllReconLog.w("InstallService", "readLog failed: " + e.getMessage());
         }
         return new ArrayList<>(tail);
     }
@@ -260,7 +260,7 @@ public class InstallService extends Service {
                 process.waitFor();
                 shellOk = true;
             } catch (Exception e) {
-                StrykerLog.e("InstallService", "install shell crashed", e);
+                AllReconLog.e("InstallService", "install shell crashed", e);
                 tee(tool, "[E] install shell crashed: " + e.getMessage());
             } finally {
                 if (process != null) {
@@ -297,7 +297,7 @@ public class InstallService extends Service {
             }
             return true;
         } catch (Exception e) {
-            StrykerLog.e("InstallService", "rootless install crashed", e);
+            AllReconLog.e("InstallService", "rootless install crashed", e);
             tee(tool, "[E] install shell crashed: " + e.getMessage());
             return false;
         } finally {
@@ -336,7 +336,7 @@ public class InstallService extends Service {
                 if (!t.isEmpty()) handleLine(tool, "[E] " + t);
             }
         } catch (Exception e) {
-            StrykerLog.d("InstallService", "stderr drained: " + e.getMessage());
+            AllReconLog.d("InstallService", "stderr drained: " + e.getMessage());
         }
     }
 
@@ -356,7 +356,7 @@ public class InstallService extends Service {
                             || core.guestFileExists("/opt/metasploit-framework/msfconsole");
             }
         } catch (Throwable t) {
-            StrykerLog.w("InstallService", "verify failed: " + t.getMessage());
+            AllReconLog.w("InstallService", "verify failed: " + t.getMessage());
             return false;
         }
     }
@@ -585,7 +585,7 @@ public class InstallService extends Service {
             try (PrintWriter pw = new PrintWriter(new FileWriter(f, true))) {
                 pw.println(line);
             } catch (Exception e) {
-                StrykerLog.w("InstallService", "tee failed: " + e.getMessage());
+                AllReconLog.w("InstallService", "tee failed: " + e.getMessage());
             }
         }
         broadcast(tool, line, statusOf(core, tool));

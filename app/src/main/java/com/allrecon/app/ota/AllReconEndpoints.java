@@ -1,6 +1,6 @@
 package com.allrecon.app.ota;
 
-public final class StrykerEndpoints {
+public final class AllReconEndpoints {
 
     public static final String GITHUB_REPO = "https://github.com/zalexdev/strykerapp";
 
@@ -20,6 +20,6 @@ public final class StrykerEndpoints {
 
     public static final String PREFS = "stryker_ota";
 
-    private StrykerEndpoints() {
+    private AllReconEndpoints() {
     }
 }

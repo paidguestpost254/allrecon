@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class UsbWatcher {
 
@@ -126,7 +126,7 @@ public final class UsbWatcher {
                         + " was unplugged — taken back from the guest");
             }
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "detach on unplug failed", t);
+            AllReconLog.w(TAG, "detach on unplug failed", t);
         }
     }
 
@@ -139,7 +139,7 @@ public final class UsbWatcher {
             forgetDevicesThatAreGone(usb);
             picks = usb.pickWifiDevices();
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "device list unavailable", t);
+            AllReconLog.w(TAG, "device list unavailable", t);
             return;
         }
 
@@ -158,7 +158,7 @@ public final class UsbWatcher {
             try {
                 ok = usb.attach(d);
             } catch (Throwable t) {
-                StrykerLog.w(TAG, "attach failed", t);
+                AllReconLog.w(TAG, "attach failed", t);
                 ok = false;
             }
             if (ok) {

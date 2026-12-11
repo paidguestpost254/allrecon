@@ -9,7 +9,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class GuestExec {
 
@@ -73,18 +73,18 @@ public final class GuestExec {
                 out.add(line);
             }
         } catch (java.net.SocketTimeoutException te) {
-            StrykerLog.w(TAG, "run timed out: " + shortCmd(command));
+            AllReconLog.w(TAG, "run timed out: " + shortCmd(command));
             logToStore("guest command timed out after " + (READ_TIMEOUT_MS / 1000)
                     + "s with no output (hung?) · " + shortCmd(command));
         } catch (IOException e) {
-            StrykerLog.w(TAG, "run failed: " + e.getMessage());
+            AllReconLog.w(TAG, "run failed: " + e.getMessage());
             logToStore("guest exec failed — no ssh session to the guest on :"
                     + GuestSsh.port() + " (" + e.getMessage() + ") · " + shortCmd(command));
         } finally {
             if (s != null) s.close();
         }
         if (out.isEmpty() && (s == null || s.exitCode != 0)) {
-            StrykerLog.w(TAG, "guest command produced no output: " + shortCmd(command));
+            AllReconLog.w(TAG, "guest command produced no output: " + shortCmd(command));
         }
         return out;
     }

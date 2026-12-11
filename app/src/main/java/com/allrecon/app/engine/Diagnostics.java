@@ -12,7 +12,7 @@ import androidx.core.content.FileProvider;
 import com.allrecon.app.BuildConfig;
 import com.allrecon.app.logger.LogFilter;
 import com.allrecon.app.logger.LogStore;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -89,10 +89,10 @@ public final class Diagnostics {
             } finally {
                 zip.close();
             }
-            StrykerLog.i(TAG, "diagnostics bundle written, " + out.length() + " bytes");
+            AllReconLog.i(TAG, "diagnostics bundle written, " + out.length() + " bytes");
             return out;
         } catch (Throwable t) {
-            StrykerLog.e(TAG, "could not collect diagnostics", t);
+            AllReconLog.e(TAG, "could not collect diagnostics", t);
             return null;
         }
     }
@@ -139,7 +139,7 @@ public final class Diagnostics {
             }
             zip.closeEntry();
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "could not add " + name + ": " + t);
+            AllReconLog.w(TAG, "could not add " + name + ": " + t);
         }
     }
 

@@ -3,7 +3,7 @@ package com.allrecon.app.engine;
 import android.content.Context;
 
 import com.allrecon.app.utils.Core;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class Engines {
 
@@ -16,7 +16,7 @@ public final class Engines {
     public static GuestEngine active(Context context, EngineType type) {
         if (type != lastReported) {
             lastReported = type;
-            StrykerLog.i("Engines", "active engine: " + type);
+            AllReconLog.i("Engines", "active engine: " + type);
         }
         if (type == EngineType.UML) return uml(context);
         return RootlessEngine.get(context);

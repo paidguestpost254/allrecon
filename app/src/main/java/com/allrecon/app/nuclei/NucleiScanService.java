@@ -46,7 +46,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public class NucleiScanService extends Service {
 
@@ -137,7 +137,7 @@ public class NucleiScanService extends Service {
         queued.remove(siteId);
         Site site = loadSite(siteId);
         if (site == null) {
-            StrykerLog.w("NucleiScanService", "Site " + siteId + " gone from prefs — skipping");
+            AllReconLog.w("NucleiScanService", "Site " + siteId + " gone from prefs — skipping");
             stopIfIdle();
             return;
         }
@@ -248,7 +248,7 @@ public class NucleiScanService extends Service {
             broadcast(siteId);
             }
         } catch (IOException | InterruptedException e) {
-            StrykerLog.e("NucleiScanService", "Scan crashed", e);
+            AllReconLog.e("NucleiScanService", "Scan crashed", e);
             Site failed = loadSite(siteId);
             if (failed != null) {
                 failed.status = "Failed";
@@ -289,7 +289,7 @@ public class NucleiScanService extends Service {
             logWriters.put(siteId, pw);
             broadcast(siteId);
         } catch (IOException e) {
-            StrykerLog.w("NucleiScanService", "Could not open log for " + siteId + ": " + e.getMessage());
+            AllReconLog.w("NucleiScanService", "Could not open log for " + siteId + ": " + e.getMessage());
         }
     }
 
@@ -346,11 +346,11 @@ public class NucleiScanService extends Service {
                 if (line.startsWith("{")) {
                     parseStatsLine(line, siteId);
                 } else if (!line.isEmpty()) {
-                    StrykerLog.d("NucleiScanService", "[" + siteId + "] " + line);
+                    AllReconLog.d("NucleiScanService", "[" + siteId + "] " + line);
                 }
             }
         } catch (IOException e) {
-            StrykerLog.d("NucleiScanService", "stderr drained: " + e.getMessage());
+            AllReconLog.d("NucleiScanService", "stderr drained: " + e.getMessage());
         }
     }
 

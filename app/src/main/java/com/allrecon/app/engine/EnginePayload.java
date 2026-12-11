@@ -3,7 +3,7 @@ package com.allrecon.app.engine;
 import android.content.Context;
 
 import com.allrecon.app.utils.Core;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 import java.io.File;
 
@@ -62,7 +62,7 @@ public final class EnginePayload {
         delete(Engines.uml(app).console());
 
         forgetGuestIdentity(app);
-        StrykerLog.i(TAG, "wiped the previous payload, freed " + freed + " bytes");
+        AllReconLog.i(TAG, "wiped the previous payload, freed " + freed + " bytes");
         return freed;
     }
 

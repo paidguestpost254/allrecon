@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class RootlessEngine implements GuestEngine {
 
@@ -246,7 +246,7 @@ public final class RootlessEngine implements GuestEngine {
             autoGrowDisk();
             VmProbe.ensureCpuProfileVerified(app, prefs());
             List<String> cmd = buildCommand();
-            StrykerLog.i(TAG, "QEMU: " + join(cmd));
+            AllReconLog.i(TAG, "QEMU: " + join(cmd));
 
             ProcessBuilder pb = new ProcessBuilder(cmd);
             pb.directory(RootlessPaths.base(app));
@@ -297,14 +297,14 @@ public final class RootlessEngine implements GuestEngine {
             return "Boot timed out after " + watch.elapsedSeconds() + "s — "
                     + watch.reason(BootDiagnosis.reason(tail, stage));
         } catch (java.io.IOException e) {
-            StrykerLog.e(TAG, "start failed", e);
+            AllReconLog.e(TAG, "start failed", e);
             String msg = e.getMessage() == null ? "" : e.getMessage();
             return msg.startsWith("Android will not") || msg.contains("is not on disk")
                     || msg.contains("is empty")
                     ? msg
                     : NativeExec.explain(RootlessPaths.qemuBin(app), e);
         } catch (Exception e) {
-            StrykerLog.e(TAG, "start failed", e);
+            AllReconLog.e(TAG, "start failed", e);
             return e.getMessage() == null ? e.toString() : e.getMessage();
         }
     }
@@ -338,7 +338,7 @@ public final class RootlessEngine implements GuestEngine {
         }
         if (!java.util.Objects.equals(saw, lastReadinessMiss)) {
             lastReadinessMiss = saw;
-            StrykerLog.w(TAG, "guest answers but does not look like root yet: "
+            AllReconLog.w(TAG, "guest answers but does not look like root yet: "
                     + (saw == null ? "no marker in the reply" : "\"" + saw + "\""));
         }
         return false;
@@ -382,7 +382,7 @@ public final class RootlessEngine implements GuestEngine {
             GuestExec.logToStore("VM disk grew " + (before / VmSpecs.GB) + " GB -> "
                     + (target / VmSpecs.GB) + " GB to match free storage");
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "autoGrowDisk: " + t.getMessage());
+            AllReconLog.w(TAG, "autoGrowDisk: " + t.getMessage());
         }
     }
 
@@ -390,7 +390,7 @@ public final class RootlessEngine implements GuestEngine {
         try {
             GuestExec.run("command -v fstrim >/dev/null 2>&1 && fstrim / 2>&1 || true");
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "fstrim: " + t.getMessage());
+            AllReconLog.w(TAG, "fstrim: " + t.getMessage());
         }
     }
 
@@ -411,12 +411,12 @@ public final class RootlessEngine implements GuestEngine {
     private int reapStrayVms() {
         java.util.List<Integer> pids = findVmPids();
         if (pids.isEmpty()) return 0;
-        StrykerLog.w(TAG, "stopping VM process(es) left over from an earlier run: " + pids);
+        AllReconLog.w(TAG, "stopping VM process(es) left over from an earlier run: " + pids);
         for (int pid : pids) android.os.Process.sendSignal(pid, 15);
         long deadline = System.currentTimeMillis() + 4000;
         while (System.currentTimeMillis() < deadline && !findVmPids().isEmpty()) sleep(200);
         for (int pid : findVmPids()) {
-            StrykerLog.w(TAG, "VM pid " + pid + " ignored SIGTERM, killing");
+            AllReconLog.w(TAG, "VM pid " + pid + " ignored SIGTERM, killing");
             android.os.Process.killProcess(pid);
         }
         deadline = System.currentTimeMillis() + 3000;
@@ -601,11 +601,11 @@ public final class RootlessEngine implements GuestEngine {
             raf.setLength(targetBytes);
             raf.getFD().sync();
         } catch (Exception e) {
-            StrykerLog.e(TAG, "resizeDisk failed", e);
+            AllReconLog.e(TAG, "resizeDisk failed", e);
             return ResizeResult.IO_ERROR;
         }
         if (img.length() != targetBytes) {
-            StrykerLog.e(TAG, "resizeDisk: image is " + img.length() + " after asking for " + targetBytes);
+            AllReconLog.e(TAG, "resizeDisk: image is " + img.length() + " after asking for " + targetBytes);
             return ResizeResult.IO_ERROR;
         }
         try {
@@ -673,7 +673,7 @@ public final class RootlessEngine implements GuestEngine {
             GuestExec.logToStore("resize2fs did not expand the filesystem"
                     + (done ? "" : " (command did not finish)") + " — retrying on the next boot");
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "maybeResizeFilesystem: " + t.getMessage());
+            AllReconLog.w(TAG, "maybeResizeFilesystem: " + t.getMessage());
         }
     }
 
@@ -746,7 +746,7 @@ public final class RootlessEngine implements GuestEngine {
             }
             GuestExec.logToStore("loop still unavailable after loading modules");
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "ensureKernelModules: " + t.getMessage());
+            AllReconLog.w(TAG, "ensureKernelModules: " + t.getMessage());
         }
     }
 
@@ -845,7 +845,7 @@ public final class RootlessEngine implements GuestEngine {
             if (ok) restartGuestAgent();
             return ok;
         } catch (Exception e) {
-            StrykerLog.w(TAG, "deployGuestCore failed: " + e.getMessage());
+            AllReconLog.w(TAG, "deployGuestCore failed: " + e.getMessage());
             return false;
         }
     }
@@ -860,7 +860,7 @@ public final class RootlessEngine implements GuestEngine {
             try {
                 staged = stageGuestCore(shareInUse);
             } catch (Exception e) {
-                StrykerLog.w(TAG, "staging guest core for console bootstrap failed: " + e.getMessage());
+                AllReconLog.w(TAG, "staging guest core for console bootstrap failed: " + e.getMessage());
                 staged = null;
             }
         }
@@ -928,7 +928,7 @@ public final class RootlessEngine implements GuestEngine {
             }
         }
         String why = guestAgentPortReason();
-        StrykerLog.w(TAG, "guest agent restarted but port 1052 never came up: " + why);
+        AllReconLog.w(TAG, "guest agent restarted but port 1052 never came up: " + why);
         GuestExec.logToStore("guest agent: port 1052 never came up — " + why);
     }
 
@@ -1082,7 +1082,7 @@ public final class RootlessEngine implements GuestEngine {
                 reclaimFreedSpace();
                 ensureKernelModules();
             } catch (Throwable t) {
-                StrykerLog.w(TAG, "post-boot maintenance failed: " + t.getMessage());
+                AllReconLog.w(TAG, "post-boot maintenance failed: " + t.getMessage());
             }
         });
     }
@@ -1114,10 +1114,10 @@ public final class RootlessEngine implements GuestEngine {
             if (qmp.connect()) {
                 usb = new UsbPassthroughManager(app, qmp);
             } else {
-                StrykerLog.w(TAG, "QMP connect failed — USB passthrough unavailable");
+                AllReconLog.w(TAG, "QMP connect failed — USB passthrough unavailable");
             }
         } catch (Exception e) {
-            StrykerLog.w(TAG, "control connect failed: " + e.getMessage());
+            AllReconLog.w(TAG, "control connect failed: " + e.getMessage());
         }
     }
 
@@ -1199,7 +1199,7 @@ public final class RootlessEngine implements GuestEngine {
                 a.add("-fsdev"); a.add("local,id=fsdev0,security_model=none,path=" + share.getAbsolutePath());
                 a.add("-device"); a.add("virtio-9p-pci,fsdev=fsdev0,mount_tag=strykershare");
             } else {
-                StrykerLog.w(TAG, "9p share dir unavailable — booting without /sdcard share");
+                AllReconLog.w(TAG, "9p share dir unavailable — booting without /sdcard share");
             }
         }
         if (!shareActive) {

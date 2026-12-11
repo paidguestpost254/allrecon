@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public class ScanTarget extends AsyncTask<Void, String, Boolean> {
 
@@ -90,7 +90,7 @@ public class ScanTarget extends AsyncTask<Void, String, Boolean> {
             process.waitFor();
             process.destroy();
         } catch (IOException | InterruptedException e) {
-            StrykerLog.d("NmapScan", "exception: " + e.getMessage());
+            AllReconLog.d("NmapScan", "exception: " + e.getMessage());
         }
         return ok && !killed;
     }
@@ -117,7 +117,7 @@ public class ScanTarget extends AsyncTask<Void, String, Boolean> {
                 publishProgress(line);
             }
         } catch (IOException e) {
-            StrykerLog.d("NmapScan", "rootless exception: " + e.getMessage());
+            AllReconLog.d("NmapScan", "rootless exception: " + e.getMessage());
         } finally {
             if (guestSession != null) {
                 try {

@@ -18,7 +18,7 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class GuestSsh {
 
@@ -108,7 +108,7 @@ public final class GuestSsh {
 
         JSch jsch = new JSch();
         if (!writeKeypair(jsch, KeyPair.ED25519, 0)) {
-            StrykerLog.i(TAG, "Ed25519 cannot be stored by this jsch build; using RSA");
+            AllReconLog.i(TAG, "Ed25519 cannot be stored by this jsch build; using RSA");
             if (!writeKeypair(jsch, KeyPair.RSA, 3072)) {
                 throw new JSchException("could not generate a usable keypair for the guest");
             }
@@ -117,7 +117,7 @@ public final class GuestSsh {
         priv.setReadable(false, false);
         priv.setReadable(true, true);
         priv.setWritable(false, false);
-        StrykerLog.i(TAG, "generated a new keypair for the guest");
+        AllReconLog.i(TAG, "generated a new keypair for the guest");
     }
 
     private static boolean writeKeypair(JSch jsch, int type, int bits) {
@@ -128,7 +128,7 @@ public final class GuestSsh {
             kp.writePublicKey(publicKey().getAbsolutePath(), "stryker@" + android.os.Build.MODEL);
             return privateKey().length() > 0 && publicKey().length() > 0;
         } catch (Throwable t) {
-            StrykerLog.i(TAG, "keypair type " + type + " unusable here: " + t);
+            AllReconLog.i(TAG, "keypair type " + type + " unusable here: " + t);
             privateKey().delete();
             publicKey().delete();
             return false;
@@ -194,7 +194,7 @@ public final class GuestSsh {
                     last = e;
                     noteSessionLost();
                     if (!looksLikeHostKeyTrouble(e)) break;
-                    StrykerLog.w(TAG, "host key was rejected, re-reading the guest's copy: "
+                    AllReconLog.w(TAG, "host key was rejected, re-reading the guest's copy: "
                             + e.getMessage());
                     sleep(1200);
                 }
@@ -222,7 +222,7 @@ public final class GuestSsh {
         s.setServerAliveCountMax(4);
         s.connect(CONNECT_TIMEOUT_MS);
         session = s;
-        StrykerLog.i(TAG, "connected to the guest over ssh on port " + port);
+        AllReconLog.i(TAG, "connected to the guest over ssh on port " + port);
         reapplyForwards(s);
         return s;
     }
@@ -232,7 +232,7 @@ public final class GuestSsh {
             try {
                 applyForward(s, f.getKey(), f.getValue());
             } catch (Exception e) {
-                StrykerLog.w(TAG, "could not restore the forward of 127.0.0.1:" + f.getKey()
+                AllReconLog.w(TAG, "could not restore the forward of 127.0.0.1:" + f.getKey()
                         + " on the new session: " + e.getMessage());
             }
         }
@@ -277,7 +277,7 @@ public final class GuestSsh {
 
     public static boolean forwardLocalPort(int hostPort, int guestPort) {
         if (hostPort == port) {
-            StrykerLog.w(TAG, "refusing to forward 127.0.0.1:" + hostPort
+            AllReconLog.w(TAG, "refusing to forward 127.0.0.1:" + hostPort
                     + ": it is the port the guest's ssh comes in on");
             return false;
         }
@@ -286,10 +286,10 @@ public final class GuestSsh {
             synchronized (LOCK) {
                 applyForward(session(), hostPort, guestPort);
             }
-            StrykerLog.i(TAG, "forwarded 127.0.0.1:" + hostPort + " to guest port " + guestPort);
+            AllReconLog.i(TAG, "forwarded 127.0.0.1:" + hostPort + " to guest port " + guestPort);
             return true;
         } catch (Exception e) {
-            StrykerLog.w(TAG, "cannot forward port " + hostPort + ": " + e.getMessage());
+            AllReconLog.w(TAG, "cannot forward port " + hostPort + ": " + e.getMessage());
             return false;
         }
     }
@@ -326,7 +326,7 @@ public final class GuestSsh {
                             : "no answer within " + budget + "ms");
                 }
                 if (lastPingFailure != null) {
-                    StrykerLog.i(TAG, "guest is answering again");
+                    AllReconLog.i(TAG, "guest is answering again");
                     lastPingFailure = null;
                 }
                 return true;
@@ -341,7 +341,7 @@ public final class GuestSsh {
             if (!why.equals(lastPingFailure) || now - lastPingReport > PING_REPORT_EVERY_MS) {
                 lastPingFailure = why;
                 lastPingReport = now;
-                StrykerLog.w(TAG, "ping failed at " + why);
+                AllReconLog.w(TAG, "ping failed at " + why);
             }
             return false;
         }

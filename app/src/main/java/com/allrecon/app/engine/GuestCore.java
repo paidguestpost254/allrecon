@@ -5,7 +5,7 @@ import android.content.Context;
 import com.allrecon.app.utils.Core;
 
 import java.io.File;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class GuestCore {
 
@@ -55,7 +55,7 @@ public final class GuestCore {
         try {
             GuestCorePackage.extractTo(ctx, staged);
         } catch (Exception e) {
-            StrykerLog.w(TAG, "staging failed: " + e.getMessage());
+            AllReconLog.w(TAG, "staging failed: " + e.getMessage());
             staged.delete();
             return false;
         }

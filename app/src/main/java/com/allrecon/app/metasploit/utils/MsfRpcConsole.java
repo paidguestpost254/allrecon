@@ -15,7 +15,7 @@ import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public class MsfRpcConsole {
 
@@ -101,7 +101,7 @@ public class MsfRpcConsole {
             publishState(State.DEAD, eof ? "msfconsole exited" : "boot timeout");
             return false;
         } catch (IOException e) {
-            StrykerLog.e(TAG, label + " boot failed", e);
+            AllReconLog.e(TAG, label + " boot failed", e);
             publishState(State.DEAD, e.getMessage() == null ? "io error" : e.getMessage());
             return false;
         }
@@ -145,7 +145,7 @@ public class MsfRpcConsole {
             stdin.flush();
             return null;
         } catch (IOException e) {
-            StrykerLog.e(TAG, label + " su channel failed", e);
+            AllReconLog.e(TAG, label + " su channel failed", e);
             return e.getMessage() == null ? "io error" : e.getMessage();
         }
     }
@@ -170,7 +170,7 @@ public class MsfRpcConsole {
             stdin.flush();
             return null;
         } catch (Exception e) {
-            StrykerLog.e(TAG, label + " guest channel failed", e);
+            AllReconLog.e(TAG, label + " guest channel failed", e);
             return "guest unreachable over ssh on :" + GuestSsh.port();
         }
     }
@@ -203,7 +203,7 @@ public class MsfRpcConsole {
                 }
                 publishState(State.DEAD, eof ? "msfconsole exited" : "command timeout");
             } catch (Exception e) {
-                StrykerLog.e(TAG, label + " io error in command", e);
+                AllReconLog.e(TAG, label + " io error in command", e);
                 publishState(State.DEAD, e.getMessage() == null ? "io error" : e.getMessage());
             }
         }
@@ -259,7 +259,7 @@ public class MsfRpcConsole {
         stdin = null;
         stdout = null;
         eof = false;
-        StrykerLog.d(TAG, label + " torn down (" + why + ")");
+        AllReconLog.d(TAG, label + " torn down (" + why + ")");
     }
 
     private void startStderrPump(final InputStream err) {

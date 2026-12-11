@@ -20,7 +20,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 final class UsbHostAccess {
 
@@ -125,7 +125,7 @@ final class UsbHostAccess {
                 app.registerReceiver(receiver, filter);
             }
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "cannot register the permission receiver", t);
+            AllReconLog.w(TAG, "cannot register the permission receiver", t);
             return false;
         }
         try {
@@ -138,7 +138,7 @@ final class UsbHostAccess {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "requestPermission failed", t);
+            AllReconLog.w(TAG, "requestPermission failed", t);
         } finally {
             try { app.unregisterReceiver(receiver); } catch (Throwable ignored) {}
         }
@@ -149,13 +149,13 @@ final class UsbHostAccess {
         if (manager == null || device == null) return null;
         UsbDeviceConnection conn = manager.openDevice(device);
         if (conn == null) {
-            StrykerLog.w(TAG, "openDevice returned null for " + device.getDeviceName());
+            AllReconLog.w(TAG, "openDevice returned null for " + device.getDeviceName());
             return null;
         }
         int fd = conn.getFileDescriptor();
         if (fd < 0) {
             conn.close();
-            StrykerLog.w(TAG, "no descriptor for " + device.getDeviceName());
+            AllReconLog.w(TAG, "no descriptor for " + device.getDeviceName());
             return null;
         }
         int claimed = 0;
@@ -168,7 +168,7 @@ final class UsbHostAccess {
                 ok = false;
             }
             if (ok) claimed++;
-            else StrykerLog.w(TAG, "the framework would not claim interface " + intf.getId()
+            else AllReconLog.w(TAG, "the framework would not claim interface " + intf.getId()
                     + " of " + device.getDeviceName());
         }
         if (claimed == 0 && device.getInterfaceCount() > 0 && reconfigure(device, conn)) {
@@ -179,10 +179,10 @@ final class UsbHostAccess {
                 } catch (Throwable ignored) {
                 }
             }
-            StrykerLog.i(TAG, "reconfigured " + describe(device)
+            AllReconLog.i(TAG, "reconfigured " + describe(device)
                     + ", interfaces claimed " + claimed + "/" + device.getInterfaceCount());
         }
-        StrykerLog.i(TAG, "opened " + describe(device) + " fd=" + fd
+        AllReconLog.i(TAG, "opened " + describe(device) + " fd=" + fd
                 + " interfaces claimed " + claimed + "/" + device.getInterfaceCount());
         return new Handle(device, conn, fd);
     }
@@ -193,7 +193,7 @@ final class UsbHostAccess {
             if (device.getConfigurationCount() <= 0) return false;
             return conn.setConfiguration(device.getConfiguration(0));
         } catch (Throwable t) {
-            StrykerLog.w(TAG, "could not set a configuration on " + describe(device) + ": " + t);
+            AllReconLog.w(TAG, "could not set a configuration on " + describe(device) + ": " + t);
             return false;
         }
     }
@@ -226,13 +226,13 @@ final class UsbHostAccess {
                             new java.io.FileDescriptor[]{pfd.getFileDescriptor()});
                     client.getOutputStream().write(0);
                     client.getOutputStream().flush();
-                    StrykerLog.i(TAG, "descriptor sent over @" + name);
+                    AllReconLog.i(TAG, "descriptor sent over @" + name);
                 } finally {
                     if (pfd != null) try { pfd.close(); } catch (Throwable ignored) {}
                     try { client.close(); } catch (Throwable ignored) {}
                 }
             } catch (Throwable t2) {
-                StrykerLog.w(TAG, "serving @" + name + ": " + t2.getMessage());
+                AllReconLog.w(TAG, "serving @" + name + ": " + t2.getMessage());
             } finally {
                 try { server.close(); } catch (Throwable ignored) {}
             }

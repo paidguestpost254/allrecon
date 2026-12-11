@@ -7,7 +7,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 final class GuestConsole {
 
@@ -42,7 +42,7 @@ final class GuestConsole {
             }
             collect(buf.toString(), out);
         } catch (Exception e) {
-            StrykerLog.w(TAG, "console command failed: " + e.getMessage());
+            AllReconLog.w(TAG, "console command failed: " + e.getMessage());
         } finally {
             try { sock.close(); } catch (Exception ignored) {}
         }

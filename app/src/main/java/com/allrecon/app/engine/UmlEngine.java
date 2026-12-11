@@ -7,7 +7,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public final class UmlEngine implements GuestEngine {
 
@@ -328,7 +328,7 @@ public final class UmlEngine implements GuestEngine {
             GuestExec.logToStore("installed a systemctl that works without systemd "
                     + "(this guest's init is not systemd, so services start through it)");
         } catch (Exception e) {
-            StrykerLog.w(TAG, "could not install the systemctl shim: " + e.getMessage());
+            AllReconLog.w(TAG, "could not install the systemctl shim: " + e.getMessage());
         }
     }
 
@@ -498,7 +498,7 @@ public final class UmlEngine implements GuestEngine {
     @Override
     public boolean startBlocking(BootListener listener) {
         stopRequested = false;
-        StrykerLog.i(TAG, "startBlocking: installed=" + isInstalled() + " running=" + isRunning());
+        AllReconLog.i(TAG, "startBlocking: installed=" + isInstalled() + " running=" + isRunning());
         try {
             if (isRunning() && GuestExec.ping(BOOT_PING_TIMEOUT_MS)) {
                 ensureSystemctlShim();
@@ -553,7 +553,7 @@ public final class UmlEngine implements GuestEngine {
             return fail(listener, "the guest did not answer within " + watch.elapsedSeconds() + "s — "
                     + watch.reason(lastConsoleProblem()));
         } catch (Exception e) {
-            StrykerLog.w(TAG, "start failed", e);
+            AllReconLog.w(TAG, "start failed", e);
             return fail(listener, e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
         }
     }
@@ -572,7 +572,7 @@ public final class UmlEngine implements GuestEngine {
             if (hint != null) reason = reason + " — " + hint;
         }
         lastError = reason;
-        StrykerLog.w(TAG, "boot failed: " + reason);
+        AllReconLog.w(TAG, "boot failed: " + reason);
         GuestExec.logToStore("UML engine: " + reason);
         if (listener != null) listener.onFailed(reason);
         return false;
@@ -656,7 +656,7 @@ public final class UmlEngine implements GuestEngine {
         }
 
         List<String> cmd = buildCommand(shareDir, memoryMb, cpus, seccomp);
-        StrykerLog.i(TAG, "starting: " + String.join(" ", cmd));
+        AllReconLog.i(TAG, "starting: " + String.join(" ", cmd));
         GuestExec.logToStore("UML engine starting, share " + shareDir.getAbsolutePath());
 
         ProcessBuilder pb = new ProcessBuilder(cmd);
@@ -715,7 +715,7 @@ public final class UmlEngine implements GuestEngine {
                     out.println(line);
                     out.flush();
                     if (line.startsWith("STRYKER_BOOT") || line.startsWith("STRYKER_INIT")) {
-                        StrykerLog.i(TAG, line);
+                        AllReconLog.i(TAG, line);
                     }
                 }
             } catch (IOException ignored) {
@@ -730,7 +730,7 @@ public final class UmlEngine implements GuestEngine {
         java.util.List<Integer> pids = findGuestPids();
         if (pids.isEmpty()) return 0;
 
-        StrykerLog.i(TAG, "reaping " + pids.size() + " stray guest process(es): " + pids);
+        AllReconLog.i(TAG, "reaping " + pids.size() + " stray guest process(es): " + pids);
         for (int pid : pids) {
             android.os.Process.sendSignal(pid, 15);
         }
@@ -740,7 +740,7 @@ public final class UmlEngine implements GuestEngine {
         }
         java.util.List<Integer> left = findGuestPids();
         for (int pid : left) {
-            StrykerLog.w(TAG, "guest pid " + pid + " ignored SIGTERM, killing");
+            AllReconLog.w(TAG, "guest pid " + pid + " ignored SIGTERM, killing");
             android.os.Process.killProcess(pid);
         }
         deadline = System.currentTimeMillis() + 3000;

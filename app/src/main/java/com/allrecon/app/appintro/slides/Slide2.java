@@ -29,7 +29,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
-import com.stryker.terminal.bridge.StrykerLog;
+import com.stryker.terminal.bridge.AllReconLog;
 
 public class Slide2 extends Fragment implements IntroPage {
 
@@ -270,7 +270,7 @@ public class Slide2 extends Fragment implements IntroPage {
         try {
             files = assetManager.list("");
         } catch (IOException e) {
-            StrykerLog.e("Slide2", "Failed to get asset file list.", e);
+            AllReconLog.e("Slide2", "Failed to get asset file list.", e);
         }
         if (files == null) return;
         for (String filename : files) {

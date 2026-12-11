@@ -14,7 +14,7 @@ import com.allrecon.app.ota.NotificationCenter;
 import com.allrecon.app.ota.UpdateScheduler;
 import com.allrecon.app.utils.Utils;
 
-public class StrykerApp extends com.stryker.terminal.App {
+public class AllReconApp extends com.stryker.terminal.App {
 
     @Override
     public void onCreate() {
@@ -26,7 +26,7 @@ public class StrykerApp extends com.stryker.terminal.App {
         store.add(LogEntry.INFO, "session", "Device: " + Build.MANUFACTURER + " " + Build.MODEL
                 + " · Android " + Build.VERSION.RELEASE
                 + " (" + abi + ")");
-        com.stryker.terminal.bridge.StrykerLog.install((level, tag, message, error) -> {
+        com.stryker.terminal.bridge.AllReconLog.install((level, tag, message, error) -> {
             LogStore s = LogStore.peek();
             if (s == null) return;
             String text = message;
