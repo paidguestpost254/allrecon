@@ -1,5 +1,4 @@
 package com.race604.drawable.wave;
-import com.allrecon.utils.AllReconLog;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -204,7 +203,6 @@ public class WaveDrawable extends Drawable implements Animatable, ValueAnimator.
         mMask = bm;
 }
 package com.allrecon.app.account;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -269,7 +267,6 @@ public class Account extends Fragment {
         startActivity(browserIntent);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -320,7 +317,6 @@ public final class Apt {
         return "'" + raw.replace("'", "'\\''") + "'";
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.ActivityManager;
 import android.content.Context;
@@ -618,7 +614,6 @@ public final class DeviceCapabilities {
         return String.format(Locale.US, "%.1f GB", g);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.List;
 import java.util.Locale;
@@ -737,7 +732,6 @@ public final class BootDiagnosis {
                 return "the guest kernel never printed anything";
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.Intent;
@@ -857,7 +851,6 @@ public final class Diagnostics {
             b.append(items[i]);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.utils.Core;
@@ -921,7 +914,6 @@ public final class EnginePayload {
         return f.delete() ? size : 0;
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.hardware.usb.UsbDevice;
 import java.util.List;
@@ -946,7 +938,6 @@ public interface GuestUsb {
     String attachmentDetail(UsbDevice device);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.util.Log;
@@ -1504,7 +1495,6 @@ public final class UmlEngine implements GuestEngine {
         return p.exitValue();
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.jcraft.jsch.ChannelExec;
@@ -1769,7 +1759,6 @@ public final class GuestSsh {
         return buf;
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -1863,7 +1852,6 @@ public class RootlessService extends Service {
         if (nm != null) nm.notify(NOTIF_ID, buildNotification(text));
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import com.stryker.terminal.bridge.AllReconLog;
 final class SshBootWatch {
@@ -1966,7 +1954,6 @@ final class SshBootWatch {
             default: return -1;
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
@@ -2292,7 +2279,6 @@ final class UmlUsb implements GuestUsb {
         try { c.close(); } catch (Exception ignored) {}
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import java.io.File;
@@ -2342,7 +2328,6 @@ public final class NativeExec {
         return name + " could not be started: " + (raw.isEmpty() ? t.toString() : raw);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
@@ -3240,7 +3225,6 @@ public final class RootlessEngine implements GuestEngine {
         return sb.toString().trim();
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.res.AssetManager;
@@ -3472,7 +3456,6 @@ public final class QemuInstaller {
     private static void log(Progress p, int level, String msg) { if (p != null) p.onLog(level, msg); }
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import java.io.BufferedReader;
@@ -3650,7 +3633,6 @@ public final class UmlProbe {
             Thread.currentThread().interrupt();
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import java.io.File;
@@ -3687,7 +3669,6 @@ public final class RootlessPaths {
             "/data/data/com.allrecon.app/files/rootless/.active";
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.net.LocalSocket;
 import android.net.LocalSocketAddress;
@@ -3795,7 +3776,6 @@ public final class QmpClient {
         return o;
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.utils.Core;
@@ -3846,7 +3826,6 @@ public final class GuestCore {
         return core.checkFile(Core.CHROOT_ROOT + MARKER);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import com.jcraft.jsch.ChannelShell;
 import com.stryker.terminal.backend.TerminalSession;
@@ -3881,7 +3860,6 @@ public final class GuestShellFactory implements TerminalSession.RemoteShellFacto
         };
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import java.io.ByteArrayOutputStream;
@@ -3957,7 +3935,6 @@ public final class GuestCorePackage {
         return sink.toByteArray();
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.File;
 import java.util.List;
@@ -4016,7 +3993,6 @@ public interface GuestEngine {
         SECCOMP,
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import com.jcraft.jsch.ChannelExec;
 import java.io.BufferedReader;
@@ -4155,7 +4131,6 @@ public final class GuestExec {
             if (first && jobId != null) killJob(jobId);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -4290,7 +4265,6 @@ public final class GuestPort {
         return line.isEmpty() ? "an unrecognised greeting" : line;
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.os.Build;
@@ -4343,7 +4317,6 @@ public enum EngineType {
         return false;
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.utils.Core;
@@ -4379,7 +4352,6 @@ public final class Engines {
         if (q.isRunning()) q.stop();
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.net.LocalSocket;
 import android.net.LocalSocketAddress;
@@ -4440,7 +4412,6 @@ final class GuestConsole {
             out.add(t);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 import com.allrecon.app.utils.Core;
@@ -4483,7 +4454,6 @@ public final class EngineStatus {
                 "CHROOT", false, chrootMounted);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.utils.Core;
@@ -4764,7 +4734,6 @@ public final class VmBenchmark {
                 VmSpecs.kvmAvailable() ? "KVM" : "TCG");
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -4943,7 +4912,6 @@ final class UsbHostAccess {
             try { server.close(); } catch (Throwable ignored) {}
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
@@ -5053,7 +5021,6 @@ public final class WifiDriverProbe {
                 out.add(name);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 import java.util.List;
@@ -5107,7 +5074,6 @@ public final class VmBootStage {
             default: return R.string.vm_boot_stage_start;
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -5366,7 +5332,6 @@ public final class UsbPassthroughManager implements GuestUsb {
         synchronized (permissionCallbacks) { permissionCallbacks.clear(); }
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.utils.Core;
@@ -5543,7 +5508,6 @@ public final class VmProbe {
             Thread.currentThread().interrupt();
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 public final class VmStatsCollector {
@@ -5681,7 +5645,6 @@ public final class VmStatsCollector {
                 lastCpu, lastRam, peak, lastRunning, lastBlocked);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.ActivityManager;
 import android.content.Context;
@@ -5838,7 +5801,6 @@ public final class VmSpecs {
         return v < lo ? lo : (v > hi ? hi : v);
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -5991,7 +5953,6 @@ public final class UsbWatcher {
                 d.getVendorId(), d.getProductId(), d.getDeviceId());
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.utils.Core;
@@ -6058,7 +6019,6 @@ public final class WifiEngine {
         return engine;
 }
 package com.allrecon.app.engine;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.ActivityManager;
 import android.content.Context;
@@ -6217,7 +6177,6 @@ public final class VmStats {
             return new String(buffer, 0, total, StandardCharsets.UTF_8);
 }
 package com.allrecon.app.wifi;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -7519,7 +7478,6 @@ public class WiFIAdapter extends RecyclerView.Adapter<WiFIAdapter.ViewHolder> {
             divider = v.findViewById(R.id.wifi_item_divider);
 }
 package com.allrecon.app.wifi;
-import com.allrecon.utils.AllReconLog;
 
 import static android.content.ContentValues.TAG;
 import android.annotation.SuppressLint;
@@ -7710,7 +7668,6 @@ public class ScanWifi extends AsyncTask<Void, String, ArrayList<WiFINetwork>> {
             networks.add(cur);
 }
 package com.allrecon.app.wifi.guest;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -7885,7 +7842,6 @@ public final class WifiGuestSetupDialog {
             default:          return R.string.wifi_guest_step_interface;
 }
 package com.allrecon.app.wifi.guest;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
@@ -8122,7 +8078,6 @@ public final class WifiGuestSetup {
         return out;
 }
 package com.allrecon.app.wifi.attack;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -8713,7 +8668,6 @@ public final class AttackMonitor {
             this.wantColor = defaultColor;
 }
 package com.allrecon.app.wifi.attack;
-import com.allrecon.utils.AllReconLog;
 
 public enum AttackStage {
     RADIO("Freeing the radio"),
@@ -8742,7 +8696,6 @@ public enum AttackStage {
         FAILED
 }
 package com.allrecon.app.wifi.attack;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 public enum AttackMetric {
@@ -8776,7 +8729,6 @@ public enum AttackMetric {
     }
 }
 package com.allrecon.app.wifi.attack;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 import static com.allrecon.app.wifi.attack.AttackMetric.ATTEMPTS;
@@ -8864,7 +8816,6 @@ public enum AttackKind {
     }
 }
 package com.allrecon.app.wifi;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -9677,7 +9628,6 @@ public class Wifi extends Fragment {
                 pixieProcess.kill();
 }
 package com.allrecon.app.about;
-import com.allrecon.utils.AllReconLog;
 
 import android.animation.ValueAnimator;
 import android.annotation.TargetApi;
@@ -10092,7 +10042,6 @@ public class ThanksBackgroundView extends View {
         return v < lo ? lo : (v > hi ? hi : v);
 }
 package com.allrecon.app.about;
-import com.allrecon.utils.AllReconLog;
 
 import android.graphics.PorterDuff;
 import android.os.Bundle;
@@ -10180,7 +10129,6 @@ public class ThanksActivity extends AppCompatActivity {
                 });
 }
 package com.allrecon.app.about;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.graphics.drawable.GradientDrawable;
@@ -10458,7 +10406,6 @@ public class FeatureCardStack extends FrameLayout {
         super.onDetachedFromWindow();
 }
 package com.allrecon.app.about;
-import com.allrecon.utils.AllReconLog;
 
 import android.animation.Animator;
 import android.animation.AnimatorSet;
@@ -10609,7 +10556,6 @@ public class AboutFragment extends Fragment {
         super.onDestroyView();
 }
 package com.allrecon.app.hashcrack;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.wordlists.Wordlist;
 import java.io.BufferedReader;
@@ -10772,7 +10718,6 @@ public class HashCracker {
         return perSecond + " h/s";
 }
 package com.allrecon.app.hashcrack;
-import com.allrecon.utils.AllReconLog;
 
 import org.bouncycastle.crypto.digests.MD4Digest;
 import java.io.UnsupportedEncodingException;
@@ -10888,7 +10833,6 @@ public enum HashType {
     private static final char[] HEX = "0123456789abcdef".toCharArray();
 }
 package com.allrecon.app.hashcrack;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -11107,7 +11051,6 @@ public final class HashCrackDialog {
         return sb.toString();
 }
 package com.allrecon.app;
-import com.allrecon.utils.AllReconLog;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -11769,7 +11712,6 @@ public class MainActivity extends AppCompatActivity {
         return m;
 }
 package com.allrecon.app;
-import com.allrecon.utils.AllReconLog;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -11784,7 +11726,6 @@ public class Initializing extends Fragment {
     }
 }
 package com.allrecon.app.vnc.install;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 public enum VncInstallStage {
@@ -11799,7 +11740,6 @@ public enum VncInstallStage {
     }
 }
 package com.allrecon.app.vnc;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -11946,7 +11886,6 @@ public class VNCService extends Service {
             mNotificationManager.notify(33, notification.build());
 }
 package com.allrecon.app.vnc;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.BroadcastReceiver;
@@ -12557,7 +12496,6 @@ public class VNCFragment extends Fragment {
                 vncNotStarted();
 }
 package com.allrecon.app;
-import com.allrecon.utils.AllReconLog;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -12572,7 +12510,6 @@ public class Error extends Fragment {
     }
 }
 package com.allrecon.app.localnetwork;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -12989,7 +12926,6 @@ public class LocalMain extends Fragment {
                 titleloader.destroy();
 }
 package com.allrecon.app.localnetwork;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -13729,7 +13665,6 @@ public class LocalAdapter extends RecyclerView.Adapter<LocalAdapter.ViewHolder> 
         return bytes;
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.logger.Logger;
 import java.util.Collections;
@@ -13772,7 +13707,6 @@ public abstract class DiscoveryResolver {
             thread.join(ms);
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.logger.Logger;
 import java.net.DatagramPacket;
@@ -13971,7 +13905,6 @@ public final class NetbiosResolver extends DiscoveryResolver {
         return req;
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.net.ConnectivityManager;
@@ -14148,7 +14081,6 @@ public final class NetworkContext {
             return -1;
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.engine.RootlessEngine;
 import com.allrecon.app.logger.Logger;
@@ -14303,7 +14235,6 @@ public final class GuestAssist {
         } catch (Throwable ignored) {
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -14386,7 +14317,6 @@ public final class IpRange {
         return Long.compare(toLong(a), toLong(b));
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -14438,7 +14368,6 @@ public final class Neighbours {
         return out;
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.logger.Logger;
 import java.net.DatagramPacket;
@@ -14774,7 +14703,6 @@ public final class MdnsResolver extends DiscoveryResolver {
         return value.substring(dot + 1);
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.logger.Logger;
 import java.net.InetAddress;
@@ -14889,7 +14817,6 @@ public final class IcmpFinder extends DiscoveryResolver {
         } catch (Throwable ignored) {
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.net.wifi.WifiManager;
@@ -14929,7 +14856,6 @@ public final class ScanLocks {
         wakeLock = null;
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 public final class ScanConfig {
     private ScanConfig() {
@@ -15025,7 +14951,6 @@ public final class ScanConfig {
             58080, 60020, 60443, 61532, 61900, 62078, 63331, 64623, 64680, 65000, 65129, 65389
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.BufferedReader;
 import java.io.Closeable;
@@ -15235,7 +15160,6 @@ public final class HostProbes {
             process.destroy();
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 import com.allrecon.app.utils.Core;
@@ -15626,7 +15550,6 @@ public final class DeviceClassifier {
                 rankModel = rank;
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.custom.Device;
@@ -16225,7 +16148,6 @@ public final class NonRootScanner {
             thread.join(ms);
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16382,7 +16304,6 @@ public final class Node {
         public String ssid = "";
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -16518,7 +16439,6 @@ public final class CastProbe {
         return "";
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.ByteArrayOutputStream;
 import java.net.InetAddress;
@@ -16719,7 +16639,6 @@ public final class DnsCodec {
             return name == null ? "" : name.toLowerCase(Locale.ROOT);
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.logger.Logger;
 import java.net.DatagramPacket;
@@ -16897,7 +16816,6 @@ public final class RdnsResolver extends DiscoveryResolver {
         return DnsCodec.stripTrailingDot(name).toLowerCase(Locale.ROOT);
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.Closeable;
 import java.io.InputStream;
@@ -17137,7 +17055,6 @@ public final class TcpConnectScanner {
             target.close();
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import android.os.Build;
 import android.util.Xml;
@@ -17514,7 +17431,6 @@ public final class SsdpResolver extends DiscoveryResolver {
         return message.getBytes(StandardCharsets.UTF_8);
 }
 package com.allrecon.app.localnetwork.nonroot;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.logger.Logger;
 import java.io.ByteArrayOutputStream;
@@ -17905,7 +17821,6 @@ public final class SnmpResolver extends DiscoveryResolver {
         int next;
 }
 package com.allrecon.app.localnetwork;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -17994,7 +17909,6 @@ public class PortAdapter extends RecyclerView.Adapter<PortAdapter.ViewHolder> {
             Toast.makeText(context, R.string.open_link_error, Toast.LENGTH_SHORT).show();
 }
 package com.allrecon.app.localnetwork.exploits;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.os.AsyncTask;
@@ -18066,7 +17980,6 @@ public class CheckBlueKeep extends AsyncTask<Void, String, Boolean> {
         super.onProgressUpdate(values);
 }
 package com.allrecon.app.localnetwork.exploits;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.os.AsyncTask;
@@ -18139,7 +18052,6 @@ public class CheckSmbGhost extends AsyncTask<Void, String, Boolean> {
         super.onProgressUpdate(values);
 }
 package com.allrecon.app.localnetwork.exploits;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.os.AsyncTask;
@@ -18207,7 +18119,6 @@ public class CheckEternalBlue extends AsyncTask<Void, String, Boolean> {
         super.onProgressUpdate(values);
 }
 package com.allrecon.app.localnetwork.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -18292,7 +18203,6 @@ public class GetNetworkMask extends AsyncTask<Void, String, String> {
         super.onProgressUpdate(values);
 }
 package com.allrecon.app.localnetwork.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -18424,7 +18334,6 @@ public class ScanLocalDevice extends AsyncTask<Void, String, Device> {
         return device;
 }
 package com.allrecon.app.localnetwork.utils;
-import com.allrecon.utils.AllReconLog;
 
 import static com.allrecon.app.utils.Core.EXECUTE;
 import android.app.IntentService;
@@ -18568,7 +18477,6 @@ public class NmapReportGenerator extends IntentService {
         notificationManager.notify(200, builder.build());
 }
 package com.allrecon.app.localnetwork.utils;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.Locale;
 import java.util.regex.Matcher;
@@ -18596,7 +18504,6 @@ public final class MacLine {
         return out.replaceAll("\\s+", " ").trim();
 }
 package com.allrecon.app.localnetwork.utils;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.localnetwork.nonroot.IpRange;
 import java.util.ArrayList;
@@ -18730,7 +18637,6 @@ public final class HostSweep {
         return IpRange.isIpv4(ip) && !range.contains(ip);
 }
 package com.allrecon.app.localnetwork.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -19059,7 +18965,6 @@ public abstract class AdvancedLocalScanner {
             logger.writeLine("Rescan", 3);
 }
 package com.allrecon.app.localnetwork.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.os.AsyncTask;
@@ -19137,7 +19042,6 @@ public class CutNetwork extends AsyncTask<Void, Void, Void> {
         super.onProgressUpdate(values);
 }
 package com.allrecon.app.localnetwork.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -19242,7 +19146,6 @@ public class ScanLocalNetwork extends AsyncTask<Void, String, ArrayList<Device>>
                 progressIndicator.setProgress(prog, true);
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.File;
 import java.util.regex.Pattern;
@@ -19293,7 +19196,6 @@ public final class NetClassifier {
             this.sysPath = sysPath;
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import org.json.JSONArray;
@@ -19363,7 +19265,6 @@ public final class LegacyDeviceDb {
         return out;
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 public enum DriverState {
     BOUND_WITH_NETDEV,
@@ -19372,7 +19273,6 @@ public enum DriverState {
     UNKNOWN
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19422,7 +19322,6 @@ public final class DetectedInterface {
         }
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 public final class ChipsetInfo {
     public enum Capability {
@@ -19468,7 +19367,6 @@ public final class ChipsetInfo {
         }
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -19632,7 +19530,6 @@ public final class ChipsetDb {
         return Collections.unmodifiableMap(m);
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 public enum BusKind {
     EXTERNAL_USB,
@@ -19644,7 +19541,6 @@ public enum BusKind {
     UNKNOWN
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
@@ -19694,7 +19590,6 @@ public final class AndroidUsbSource {
             return new Entry(vidPid, d.getDeviceName(), mfr, prod, serial, d.getInterfaceCount());
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.File;
 import java.io.FilenameFilter;
@@ -19762,7 +19657,6 @@ public final class UsbProbe {
         public DriverState state = DriverState.UNKNOWN;
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
@@ -19967,7 +19861,6 @@ public final class UsbFlow {
             Thread.currentThread().interrupt();
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -20149,7 +20042,6 @@ public final class UsbDialogRenderer {
                 context.getResources().getDisplayMetrics()));
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 import java.util.ArrayList;
@@ -20233,7 +20125,6 @@ public final class UsbChain {
     static int wlanIcon()    { return R.drawable.wifi; }
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20283,7 +20174,6 @@ public final class UsbDeviceReport {
         return sb.toString();
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -20314,7 +20204,6 @@ final class SysfsReader {
         return slash < 0 ? resolved : resolved.substring(slash + 1);
 }
 package com.allrecon.app.netdetect;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import java.io.File;
@@ -20486,7 +20375,6 @@ public final class NetDetector {
             if (!e.getValue().isEmpty()) out.put(e.getKey(), Collections.unmodifiableList(e.getValue()));
 }
 package com.allrecon.app.nmap.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -20601,7 +20489,6 @@ public class ScanTarget extends AsyncTask<Void, String, Boolean> {
         if (callback != null) callback.onFinished(false);
 }
 package com.allrecon.app.nmap;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -21054,7 +20941,6 @@ public class NmapScanner extends Fragment {
         activity.runOnUiThread(() -> Toast.makeText(context, msg, Toast.LENGTH_SHORT).show());
 }
 package com.allrecon.app.cameradar.install;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 public enum CameradarInstallStage {
@@ -21068,7 +20954,6 @@ public enum CameradarInstallStage {
     }
 }
 package com.allrecon.app.cameradar;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -21340,7 +21225,6 @@ public class CameradarInstall extends Fragment {
             this.indicator = indicator;
 }
 package com.allrecon.app.hydra;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -21522,7 +21406,6 @@ public final class HydraEngine {
         return "'" + value.replace("'", "'\\''") + "'";
 }
 package com.allrecon.app.hydra;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -21807,7 +21690,6 @@ public final class HydraDialog {
         return cs == null ? "" : cs.toString().trim();
 }
 package com.allrecon.app.hydra;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -22071,7 +21953,6 @@ public class HydraInstall extends Fragment {
             this.indicator = indicator;
 }
 package com.allrecon.app.hydra.install;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 public enum HydraInstallStage {
@@ -22084,7 +21965,6 @@ public enum HydraInstallStage {
     }
 }
 package com.allrecon.app.license;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -22168,14 +22048,12 @@ public class LicenseAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             link = v.findViewById(R.id.license_link);
 }
 package com.allrecon.app.metasploit.utils;
-import com.allrecon.utils.AllReconLog;
 
 public interface MsfUtilsHelper {
     void onNewLineConsole(String line);
     void onNewLineShell(String line);
 }
 package com.allrecon.app.metasploit.utils;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.engine.GuestExec;
 import com.allrecon.app.engine.GuestSsh;
@@ -22397,7 +22275,6 @@ public class MsfRpcConsole {
                 .trim();
 }
 package com.allrecon.app.metasploit.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.NotificationChannel;
@@ -22591,7 +22468,6 @@ public class MetasploitUtils {
         this.msfUtilsHelper = msfUtilsHelper;
 }
 package com.allrecon.app.metasploit.install;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 public enum MsfInstallStage {
@@ -22610,7 +22486,6 @@ public enum MsfInstallStage {
     }
 }
 package com.allrecon.app.metasploit.adapters;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -22726,7 +22601,6 @@ public class ValueAdapter extends RecyclerView.Adapter<ValueAdapter.ViewHolder> 
         return out;
 }
 package com.allrecon.app.metasploit.adapters;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -22887,7 +22761,6 @@ public class ExploitAdapter extends RecyclerView.Adapter<ExploitAdapter.ViewHold
         return t.contains(query) || d.contains(query) || u.contains(query);
 }
 package com.allrecon.app.metasploit;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -23013,7 +22886,6 @@ public class SetValues extends Fragment {
         super.onDestroy();
 }
 package com.allrecon.app.metasploit;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -23145,7 +23017,6 @@ public final class PayloadGenerator {
     }
 }
 package com.allrecon.app.metasploit;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -23414,7 +23285,6 @@ public class Metasploit extends Fragment {
             metasploitUtils.removeStateListener(stateListener);
 }
 package com.allrecon.app.metasploit;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -23699,7 +23569,6 @@ public class InstallMetasploit extends Fragment {
             this.indicator = indicator;
 }
 package com.allrecon.app.metasploit;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -23960,7 +23829,6 @@ public class ExploitLaucnher extends Fragment {
         super.onDestroy();
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24079,7 +23947,6 @@ final class BuiltinLists {
         );
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 import java.util.Locale;
@@ -24135,7 +24002,6 @@ public enum WordlistCategory {
         return PASSWORD;
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -24318,7 +24184,6 @@ public final class WordlistDownloadSheet {
     }
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24410,7 +24275,6 @@ public final class WordlistCatalog {
         return null;
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -24643,7 +24507,6 @@ public class WordlistNormalizer {
         return new BufferedWriter(new OutputStreamWriter(new FileOutputStream(f), "UTF-8"), 1 << 16);
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -24802,7 +24665,6 @@ public final class WordlistNormalizeSheet {
             return fallback;
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -25066,7 +24928,6 @@ public class WordlistGenerator {
         if (p != null && (written & 0x3FF) == 0) p.onProgress(written, estimated);
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -25137,7 +24998,6 @@ public class WordlistAdapter extends RecyclerView.Adapter<WordlistAdapter.Holder
             note = v.findViewById(R.id.wl_item_note);
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.File;
 import java.util.Locale;
@@ -25191,7 +25051,6 @@ public class Wordlist {
         return String.format(Locale.US, "%.2f GB", bytes / (1024.0 * 1024 * 1024));
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -25526,7 +25385,6 @@ public final class WordlistGenerateSheet {
             return Long.parseLong(text(field));
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.ota.Net;
 import java.io.BufferedOutputStream;
@@ -25609,7 +25467,6 @@ public class WordlistDownloader {
         return s;
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.net.Uri;
@@ -25857,7 +25714,6 @@ public class WordlistStore {
         return String.format(Locale.US, "%d lists · %s", all.size(), Wordlist.humanBytes(totalBytes()));
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -26061,7 +25917,6 @@ public final class WordlistPickerDialog {
                 category = v.findViewById(R.id.wlpick_item_category);
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -26343,7 +26198,6 @@ public class WordlistsFragment extends Fragment implements WordlistAdapter.Liste
         if (context != null) Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
 }
 package com.allrecon.app.wordlists;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -26422,7 +26276,6 @@ public final class WordlistPreviewDialog {
     }
 }
 package com.allrecon.app.appintro.slides;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -26471,7 +26324,6 @@ public class Slide6Final extends Fragment implements IntroPage {
         activity.finish();
 }
 package com.allrecon.app.appintro.slides;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -26575,7 +26427,6 @@ public class SlideCapabilities extends Fragment implements IntroPage {
         super.onDestroyView();
 }
 package com.allrecon.app.appintro.slides;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -26966,7 +26817,6 @@ public class Slide3 extends Fragment implements IntroPage {
         startInstall();
 }
 package com.allrecon.app.appintro.slides;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -27026,7 +26876,6 @@ public class Slide1 extends Fragment implements IntroPage {
         core.moveNext(mPager);
 }
 package com.allrecon.app.appintro.slides;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -27263,7 +27112,6 @@ public class Slide2 extends Fragment implements IntroPage {
         });
 }
 package com.allrecon.app.appintro.slides;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -27666,7 +27514,6 @@ public class SlideQemuInstall extends Fragment implements IntroPage {
         core.moveNext(mPager);
 }
 package com.allrecon.app.appintro.slides;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -27716,7 +27563,6 @@ public class SlideWelcome extends Fragment implements IntroPage {
                 .start();
 }
 package com.allrecon.app.appintro.slides;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -27926,7 +27772,6 @@ public class SlidePCheck extends Fragment implements IntroPage {
         runCheck();
 }
 package com.allrecon.app.appintro.slides;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -28022,7 +27867,6 @@ public class SlideEngineSelect extends Fragment implements IntroPage {
         ((AppIntroActivity) activity).applyEngineFlow(selected);
 }
 package com.allrecon.app.appintro.install;
-import com.allrecon.utils.AllReconLog;
 
 public final class LogLine {
     public final LogLevel level;
@@ -28033,7 +27877,6 @@ public final class LogLine {
     }
 }
 package com.allrecon.app.appintro.install;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.Locale;
 import java.util.regex.Pattern;
@@ -28118,7 +27961,6 @@ public final class LogClassifier {
                 || lower.startsWith("downloading");
 }
 package com.allrecon.app.appintro.install;
-import com.allrecon.utils.AllReconLog;
 
 public enum LogLevel {
     INFO,
@@ -28129,7 +27971,6 @@ public enum LogLevel {
     CMD
 }
 package com.allrecon.app.appintro.install;
-import com.allrecon.utils.AllReconLog;
 
 public enum InstallStage {
     PREPARING("Preparing storage layout"),
@@ -28146,7 +27987,6 @@ public enum InstallStage {
     }
 }
 package com.allrecon.app.appintro.install;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
@@ -28264,7 +28104,6 @@ public final class LogAdapter extends RecyclerView.Adapter<LogAdapter.VH> {
             text = itemView.findViewById(R.id.log_text);
 }
 package com.allrecon.app.appintro.install;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Dialog;
 import android.content.ClipData;
@@ -28330,7 +28169,6 @@ public final class InstallLogDialog {
         if (dialog.isShowing()) dialog.dismiss();
 }
 package com.allrecon.app.appintro;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 public interface IntroPage {
@@ -28342,7 +28180,6 @@ public interface IntroPage {
     default boolean primaryVisible() {
 }
 package com.allrecon.app.appintro;
-import com.allrecon.utils.AllReconLog;
 
 import android.view.View;
 public final class IntroLayout {
@@ -28362,7 +28199,6 @@ public final class IntroLayout {
         if (target.getTranslationX() != shift) target.setTranslationX(shift);
 }
 package com.allrecon.app.appintro;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.Intent;
@@ -28658,7 +28494,6 @@ public class AppIntroActivity extends FragmentActivity {
             page.setTranslationX(-position * page.getWidth() * 0.12f);
 }
 package com.allrecon.app.appintro;
-import com.allrecon.utils.AllReconLog;
 
 import android.animation.ValueAnimator;
 import android.annotation.TargetApi;
@@ -28892,7 +28727,6 @@ public class IntroBackgroundView extends View {
         return v < lo ? lo : (v > hi ? hi : v);
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -28932,7 +28766,6 @@ public final class NotificationPoller {
                 prefs.edit().putInt(KEY_OTA_NOTIFIED, manifest.app.versionCode).apply();
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.engine.EngineType;
@@ -28969,7 +28802,6 @@ public final class QemuDownloader {
                 new RemoteManifest.Asset(AllReconEndpoints.FALLBACK_ROOTLESS_ROOTFS, "", 0));
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.NotificationManager;
@@ -29076,7 +28908,6 @@ public final class UpdateManager {
                 Toast.makeText(appContext, resId, Toast.LENGTH_LONG).show());
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.custom.News;
 import org.json.JSONArray;
@@ -29231,7 +29062,6 @@ public final class RemoteManifest {
         return new Asset(o.optString("url", ""), o.optString("sha256", ""), o.optLong("size", 0));
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -29295,7 +29125,6 @@ public final class NotificationCenter {
         } catch (SecurityException ignored) {
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.os.Handler;
@@ -29347,7 +29176,6 @@ public final class NewsRepository {
         }).start();
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -29417,7 +29245,6 @@ public final class Net {
             return out.toByteArray();
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -29448,7 +29275,6 @@ public final class ManifestService {
                 .getSharedPreferences(AllReconEndpoints.PREFS, Context.MODE_PRIVATE);
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 public final class CoreDownloader {
@@ -29462,7 +29288,6 @@ public final class CoreDownloader {
         return new RemoteManifest.Asset(AllReconEndpoints.FALLBACK_CHROOT_64, "", 0);
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
@@ -29483,7 +29308,6 @@ public final class UpdateWorker extends Worker {
         }
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import androidx.work.Constraints;
@@ -29510,7 +29334,6 @@ public final class UpdateScheduler {
         }
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.File;
 import java.io.IOException;
@@ -29697,7 +29520,6 @@ public final class VerifiedDownloader {
                 file.deleteOnExit();
 }
 package com.allrecon.app.ota;
-import com.allrecon.utils.AllReconLog;
 
 public final class AllReconEndpoints {
     public static final String GITHUB_REPO = "https://github.com/zalexdev/strykerapp";
@@ -29717,7 +29539,6 @@ public final class AllReconEndpoints {
     }
 }
 package com.allrecon.app.handshakes;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -29947,7 +29768,6 @@ public class HandshakeStorage extends Fragment {
         return String.format(Locale.US, "%.1f MB", bytes / 1024.0 / 1024.0);
 }
 package com.allrecon.app.handshakes;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -30444,7 +30264,6 @@ public class HandshakesAdapter extends RecyclerView.Adapter<HandshakesAdapter.Vi
             icon = v.findViewById(R.id.hs_icon);
 }
 package com.allrecon.app.handshakes.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -30463,7 +30282,6 @@ public class BruteStopReceiver extends BroadcastReceiver {
     }
 }
 package com.allrecon.app.handshakes.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.Intent;
@@ -30532,7 +30350,6 @@ public final class BruteJobs {
         return intent;
 }
 package com.allrecon.app.handshakes.utils;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.Locale;
 public final class CrackOutcome {
@@ -30602,7 +30419,6 @@ public final class CrackOutcome {
                 : line;
 }
 package com.allrecon.app.handshakes.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -30895,7 +30711,6 @@ public class BruteHandshake {
             nm.cancel(id);
 }
 package com.allrecon.app.handshakes;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
@@ -31066,7 +30881,6 @@ public final class CaptureInfo {
             left -= got;
 }
 package com.allrecon.app.dashboard;
-import com.allrecon.utils.AllReconLog;
 
 import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
 import android.annotation.SuppressLint;
@@ -31947,7 +31761,6 @@ public class Dashboard extends Fragment {
             );
 }
 package com.allrecon.app.dashboard;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -32091,7 +31904,6 @@ public class WiFiHistoryFragment extends Fragment {
         valuedialog.show();
 }
 package com.allrecon.app.dashboard;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -32230,7 +32042,6 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.ViewHolder> {
             cardView = view.findViewById(R.id.news_card);
 }
 package com.allrecon.app.dashboard;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -32330,7 +32141,6 @@ public class StoredAdapter extends RecyclerView.Adapter<StoredAdapter.ViewHolder
             cardView = v.findViewById(R.id.item);
 }
 package com.allrecon.app.dashboard;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -32373,7 +32183,6 @@ public class NewsFragment extends Fragment {
         super.onDestroy();
 }
 package com.allrecon.app.macchanger;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.Intent;
@@ -32507,7 +32316,6 @@ public class MACChangerInline extends AppCompatActivity {
                 && (actNw.hasTransport(NetworkCapabilities.TRANSPORT_WIFI));
 }
 package com.allrecon.app.macchanger;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -32861,7 +32669,6 @@ public class MACChangerFragment extends Fragment {
         @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
 }
 package com.allrecon.app.install;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.ActivityManager;
@@ -33351,7 +33158,6 @@ public class InstallService extends Service {
         return null;
 }
 package com.allrecon.app.arsenal;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -33493,7 +33299,6 @@ public class SploitDetailSheet extends BottomSheetDialogFragment {
         return trimmed.isEmpty() ? "—" : trimmed;
 }
 package com.allrecon.app.arsenal;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Dialog;
 import android.content.ClipData;
@@ -33667,7 +33472,6 @@ public class RunExploitSheet extends BottomSheetDialogFragment {
         @Override public void afterTextChanged(android.text.Editable s) {}
 }
 package com.allrecon.app.arsenal;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -33789,7 +33593,6 @@ public class SploitAdapter extends RecyclerView.Adapter<SploitAdapter.VH> {
             save = v.findViewById(R.id.sploit_item_save);
 }
 package com.allrecon.app.arsenal;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -33872,7 +33675,6 @@ public class HubAdapter extends RecyclerView.Adapter<HubAdapter.VH> {
             action = v.findViewById(R.id.hub_item_action);
 }
 package com.allrecon.app.arsenal;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -34065,7 +33867,6 @@ public final class ExploitDbInstaller {
         ui.post(() -> { if (listener != null) listener.onFinished(ok); });
 }
 package com.allrecon.app.arsenal;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -34159,7 +33960,6 @@ public class ArsenalHubTab extends Fragment {
         sheet.show(getChildFragmentManager(), "arsenal_run_sheet");
 }
 package com.allrecon.app.arsenal;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -34286,7 +34086,6 @@ public class ArsenalFragment extends Fragment {
         showTab(tab);
 }
 package com.allrecon.app.arsenal;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -34426,7 +34225,6 @@ public class AddExploitSheet extends BottomSheetDialogFragment {
         super.onDismiss(dialog);
 }
 package com.allrecon.app.arsenal;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -34883,7 +34681,6 @@ public class ArsenalDatabaseTab extends Fragment {
             r.run();
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.webkit.ConsoleMessage;
 import android.webkit.WebView;
@@ -34897,7 +34694,6 @@ public abstract class WebViewController extends WebViewClient {
     public abstract boolean onConsoleMessage(ConsoleMessage consoleMessage);
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -35168,7 +34964,6 @@ public final class VmRingView extends View {
         return value * getResources().getDisplayMetrics().density;
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import static android.app.PendingIntent.FLAG_IMMUTABLE;
 import static android.app.PendingIntent.FLAG_UPDATE_CURRENT;
@@ -35260,7 +35055,6 @@ public class Utils {
         public void drawLeadingMargin(Canvas c, Paint p, int x, int dir, int top, int baseline, int bottom, CharSequence text, int start, int end, boolean first, Layout layout) {
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -35393,7 +35187,6 @@ public final class SparklineView extends View {
         return value * getResources().getDisplayMetrics().density;
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -35494,7 +35287,6 @@ public abstract class SimpleProcess {
         this.noLog = noLog;
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -35563,7 +35355,6 @@ public final class PromoDialogs {
         } catch (Exception ignored) {
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -35608,7 +35399,6 @@ public class OnSwipeListener implements View.OnTouchListener {
     public void onSwipeBottom() {
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.util.AttributeSet;
@@ -35632,7 +35422,6 @@ public class NoNestedScrollView extends ScrollView {
         return super.onTouchEvent(ev);
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
@@ -35866,7 +35655,6 @@ public class MonitorManager {
         return "airmon-ng stop "+ifc;
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 public final class Links {
     public static final String SITE = "https://stryker.zalexdev.com";
@@ -35878,7 +35666,6 @@ public final class Links {
     }
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -36593,7 +36380,6 @@ public class LightfallView extends TextureView
         return clamp(value, 0f, 1f);
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -36737,7 +36523,6 @@ public class LicenseActivity extends AppCompatActivity {
         finish();
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -36945,7 +36730,6 @@ public final class GuestFiles {
             return new ArrayList<>();
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -37593,7 +37377,6 @@ public class FloatingLinesView extends TextureView
         return clamp(value, 0f, 1f);
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -37627,7 +37410,6 @@ public final class Exports {
             old[i].delete();
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.custom.AdvancedExploit;
 import com.allrecon.app.custom.Argument;
@@ -37718,7 +37500,6 @@ public class ExploitCore {
         return AdvancedExploit.unparsejson(jsonExploits.get(position));
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 public interface EffectBackdrop {
     void setEffectOpacity(float opacity);
@@ -37726,7 +37507,6 @@ public interface EffectBackdrop {
     void setPaused(boolean paused);
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
 import static android.content.Context.VIBRATOR_SERVICE;
@@ -38790,7 +38570,6 @@ public class Core {
         credsList.remove(position);
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -38993,7 +38772,6 @@ public abstract class AdvancedProcess {
         return running;
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -39129,7 +38907,6 @@ public abstract class AdvancedProcessList {
         return running;
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -39377,7 +39154,6 @@ public final class AuroraView extends View {
             canvas.drawRect(0f, 0f, w, h, paint);
 }
 package com.allrecon.app.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -39414,7 +39190,6 @@ public  abstract class AdvancedThread {
         this.success = success;
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 import java.util.ArrayList;
 import java.util.Comparator;
 
@@ -39535,7 +39310,6 @@ public class WiFINetwork {
         return info;
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 public class Port {
     private String portNumber = "0";
@@ -39558,7 +39332,6 @@ public class Port {
     public void setBanner(String banner) {
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import org.json.JSONArray;
@@ -39658,7 +39431,6 @@ public class Site {
                 '}';
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 public class Sploit {
     public String title;
@@ -39700,7 +39472,6 @@ public class Sploit {
         return id;
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 public class UsbDev {
     public String ifc = "";
@@ -39723,7 +39494,6 @@ public class UsbDev {
         return commandMon.replace("$ifc"," "+ ifc +" ");
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import android.graphics.Bitmap;
 public class News {
@@ -39748,7 +39518,6 @@ public class News {
         return newsUrl != null && !newsUrl.isEmpty();
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import org.json.JSONArray;
@@ -39918,7 +39687,6 @@ public class NucleiItem {
         return nucleiItem;
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 public class Package {
     public String name;
@@ -39944,7 +39712,6 @@ public class Package {
         return isPythonPackage;
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import java.util.ArrayList;
@@ -39988,7 +39755,6 @@ public class Argument {
         this.auto.add(auto);
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 import org.json.JSONObject;
@@ -40128,7 +39894,6 @@ public class Device {
             Collections.addAll(portsFromString, jsonObject.getString("ports").split(","));
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -40158,7 +39923,6 @@ public class Credentials {
         }
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.utils.Core;
@@ -40191,7 +39955,6 @@ public class Cabinet {
         this.ok = ok;
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 public class MsfExploit {
@@ -40254,7 +40017,6 @@ public class MsfExploit {
         return reference;
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 public class License {
     public String name;
@@ -40276,7 +40038,6 @@ public class License {
         l.header = true;
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 public class Module {
     public String name;
@@ -40327,7 +40088,6 @@ public class Module {
         this.installed = installed;
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.ArrayList;
 import java.util.regex.Matcher;
@@ -40418,7 +40178,6 @@ public class Exploit {
         this.issystem = issystem;
 }
 package com.allrecon.app.custom;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import org.json.JSONException;
@@ -40517,7 +40276,6 @@ public class AdvancedExploit {
         return exploit;
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.BroadcastReceiver;
 import android.content.ClipData;
@@ -40800,7 +40558,6 @@ public class WpairTerminal extends Fragment {
                 body = itemView.findViewById(R.id.term_body);
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothAdapter;
@@ -40931,7 +40688,6 @@ public class WpairScanner {
         return scanning;
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothAdapter;
@@ -41077,7 +40833,6 @@ public class VulnerabilityTester {
         currentGatt = null;
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.os.Handler;
@@ -41299,7 +41054,6 @@ public class WpairDeviceAdapter extends RecyclerView.Adapter<WpairDeviceAdapter.
             more = v.findViewById(R.id.wpair_btn_more);
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothAdapter;
@@ -42096,7 +41850,6 @@ public class FastPairExploit {
             currentGatt = null;
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -42210,7 +41963,6 @@ public class FastPairDevice {
             return i != null && i.knownVulnerable;
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothA2dp;
@@ -42646,7 +42398,6 @@ public class BluetoothAudioManager {
             AllReconLog.e(TAG, "release", e);
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.Intent;
@@ -42818,7 +42569,6 @@ public class WpairRecordingsFragment extends Fragment {
                 delete = v.findViewById(R.id.wpair_rec_delete);
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.Manifest;
 import android.app.Activity;
@@ -43214,7 +42964,6 @@ public class WpairFragment extends Fragment implements WpairDeviceAdapter.Listen
                         startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)))
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.Intent;
@@ -43287,7 +43036,6 @@ public final class WpairLog {
         } catch (Throwable ignored) {}
 }
 package com.allrecon.app.wpair;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -43430,7 +43178,6 @@ public class WpairDeviceDialog extends BottomSheetDialogFragment {
         progressView.setText(sb.toString());
 }
 package com.allrecon.app.logger;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.util.Log;
@@ -43520,7 +43267,6 @@ public class Logger {
         } catch (IOException | InterruptedException e) {
 }
 package com.allrecon.app.logger;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -43684,7 +43430,6 @@ public final class LogTool {
         return base;
 }
 package com.allrecon.app.logger;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.util.Log;
@@ -43969,7 +43714,6 @@ public final class LogStore {
         public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
 }
 package com.allrecon.app.logger;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import java.util.ArrayList;
@@ -44029,7 +43773,6 @@ public final class LogFilter {
         return levels.isEmpty() ? Collections.emptyList() : new ArrayList<>(levels);
 }
 package com.allrecon.app.logger;
-import com.allrecon.utils.AllReconLog;
 
 public final class LogEntry {
     public static final int INFO = 0;
@@ -44052,7 +43795,6 @@ public final class LogEntry {
     }
 }
 package com.allrecon.app.logger;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -44401,7 +44143,6 @@ public class LoggerFragment extends Fragment {
         } catch (RejectedExecutionException ignored) {
 }
 package com.allrecon.app.logger;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -44528,7 +44269,6 @@ public class LoggerAdapter extends RecyclerView.Adapter<LoggerAdapter.ViewHolder
             msg = v.findViewById(R.id.input_text);
 }
 package com.allrecon.app.searchsploit;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
@@ -44617,7 +44357,6 @@ public class ExploitWebview extends AppCompatActivity {
                 .replace(">", "&gt;");
 }
 package com.allrecon.app.settings.commands;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -44732,7 +44471,6 @@ public class CustomCommandsWifi extends Fragment {
         commands.add("airmon-ng stop $ifc");
 }
 package com.allrecon.app.settings.commands;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -44847,7 +44585,6 @@ public class CommandsAdapter extends RecyclerView.Adapter<CommandsAdapter.ViewHo
         dialog.show();
 }
 package com.allrecon.app.settings;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -45218,7 +44955,6 @@ public class VmSettingsFragment extends Fragment {
             if (next.getId() == View.NO_ID) next.setVisibility(visible ? View.VISIBLE : View.GONE);
 }
 package com.allrecon.app.settings;
-import com.allrecon.utils.AllReconLog;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -45254,7 +44990,6 @@ public class SettingsNew extends Fragment {
         return false;
 }
 package com.allrecon.app.settings;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -45360,7 +45095,6 @@ public class SettingsChangeInterfaces extends Fragment {
         valueDialog.show();
 }
 package com.allrecon.app.settings;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -45609,7 +45343,6 @@ public class SettingsHomeFragment extends Fragment {
         if (activity != null && isAdded()) activity.runOnUiThread(r);
 }
 package com.allrecon.app.hid.backchannel;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
@@ -45760,7 +45493,6 @@ public class ScreenViewerActivity extends AppCompatActivity {
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
 }
 package com.allrecon.app.hid.backchannel;
-import com.allrecon.utils.AllReconLog;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -45922,7 +45654,6 @@ public final class MouseGestureController {
         } catch (IOException ignored) {
 }
 package com.allrecon.app.hid.backchannel;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
@@ -45963,7 +45694,6 @@ public final class AcmCapability {
         return false;
 }
 package com.allrecon.app.hid.backchannel;
-import com.allrecon.utils.AllReconLog;
 
 import android.view.View;
 import android.view.ViewGroup;
@@ -46037,7 +45767,6 @@ public final class HidKeyboardController {
         catch (NumberFormatException e) { return 0; }
 }
 package com.allrecon.app.hid.backchannel;
-import com.allrecon.utils.AllReconLog;
 
 public final class BackChannelMarker {
     private BackChannelMarker() {}
@@ -46058,7 +45787,6 @@ public final class BackChannelMarker {
     public static final String HIDTOGO_SERIAL = "STRYKERHTG1";
 }
 package com.allrecon.app.hid.backchannel;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -46173,7 +45901,6 @@ public final class AcmChannel implements Closeable {
         return "'" + s.replace("'", "'\\''") + "'";
 }
 package com.allrecon.app.hid.backchannel;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -46292,7 +46019,6 @@ public final class AcmFrameStream implements Closeable {
         return "'" + s.replace("'", "'\\''") + "'";
 }
 package com.allrecon.app.hid.report;
-import com.allrecon.utils.AllReconLog;
 
 public final class UsbHid {
     private UsbHid() {}
@@ -46342,7 +46068,6 @@ public final class UsbHid {
     public static final int KEY_MENU       = 0x76;
 }
 package com.allrecon.app.hid.report;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import java.util.Arrays;
@@ -46366,7 +46091,6 @@ public final class KeyReport {
         return Arrays.copyOf(bytes, LENGTH);
 }
 package com.allrecon.app.hid.report;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import java.io.Closeable;
@@ -46433,7 +46157,6 @@ public final class HidReportStream implements Closeable {
         try { process.destroy(); } catch (Exception ignored) {}
 }
 package com.allrecon.app.hid.report;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 public final class MouseReport {
@@ -46459,7 +46182,6 @@ public final class MouseReport {
         return v;
 }
 package com.allrecon.app.hid.ui.editor;
-import com.allrecon.utils.AllReconLog;
 
 import android.graphics.Typeface;
 import android.text.Editable;
@@ -46592,7 +46314,6 @@ public final class DuckySyntaxHighlighter implements TextWatcher {
         s.setSpan(span, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 }
 package com.allrecon.app.hid.ui.editor;
-import com.allrecon.utils.AllReconLog;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -46637,7 +46358,6 @@ public final class LiveSyntaxValidator implements TextWatcher {
     public void dispose() {
 }
 package com.allrecon.app.hid.ui.editor;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -46791,7 +46511,6 @@ public class LinedEditText extends AppCompatEditText {
         return super.onKeyDown(keyCode, event);
 }
 package com.allrecon.app.hid.ui.editor;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.net.Uri;
@@ -46828,7 +46547,6 @@ public final class PayloadFileIo {
             return false;
 }
 package com.allrecon.app.hid.ui;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -47054,7 +46772,6 @@ public class HidFragment extends Fragment implements PayloadCardAdapter.OnPayloa
         arsenalBtn.setVisibility(showArsenalCta ? View.VISIBLE : View.GONE);
 }
 package com.allrecon.app.hid.ui;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -47620,7 +47337,6 @@ public class HidIdeActivity extends AppCompatActivity implements LiveSyntaxValid
         if (executor != null && executor.isRunning()) executor.cancel();
 }
 package com.allrecon.app.hid.ui;
-import com.allrecon.utils.AllReconLog;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -47694,7 +47410,6 @@ public final class PayloadCardAdapter extends RecyclerView.Adapter<PayloadCardAd
             more       = v.findViewById(R.id.payload_more_btn);
 }
 package com.allrecon.app.hid.payload;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 public final class Payload {
@@ -47714,7 +47429,6 @@ public final class Payload {
     }
 }
 package com.allrecon.app.hid.payload;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.res.AssetManager;
@@ -47912,7 +47626,6 @@ public final class PayloadLibrary {
             sb.append(x);
 }
 package com.allrecon.app.hid.keymap;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.content.res.AssetManager;
@@ -48030,7 +47743,6 @@ public final class KeymapRegistry {
         return sb.toString();
 }
 package com.allrecon.app.hid.keymap;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -48055,7 +47767,6 @@ public final class Keymap {
         return codepointToEntry.size();
 }
 package com.allrecon.app.hid.keymap;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.hid.report.KeyReport;
 public final class KeyEntry {
@@ -48069,7 +47780,6 @@ public final class KeyEntry {
         return KeyReport.singleKey(modifier, keycode);
 }
 package com.allrecon.app.hid.configfs;
-import com.allrecon.utils.AllReconLog;
 
 public enum GadgetFunction {
     HID_KEYBOARD("hid_keyboard", "hid.keyboard"),
@@ -48087,7 +47797,6 @@ public enum GadgetFunction {
     }
 }
 package com.allrecon.app.hid.configfs;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -48140,7 +47849,6 @@ public final class GadgetProfile {
     }
 }
 package com.allrecon.app.hid.configfs;
-import com.allrecon.utils.AllReconLog;
 
 import java.util.Collections;
 import java.util.EnumSet;
@@ -48166,7 +47874,6 @@ public final class GadgetState {
     }
 }
 package com.allrecon.app.hid.configfs;
-import com.allrecon.utils.AllReconLog;
 
 public enum TargetOs {
     WINDOWS,
@@ -48175,7 +47882,6 @@ public enum TargetOs {
     GENERIC
 }
 package com.allrecon.app.hid.configfs;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
@@ -48372,7 +48078,6 @@ public final class UsbGadgetController {
             sb.append("\\x").append(hex, i, i + 2);
 }
 package com.allrecon.app.hid.exec;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import androidx.annotation.MainThread;
@@ -48487,7 +48192,6 @@ public final class HidExecutor {
         new android.os.Handler(android.os.Looper.getMainLooper()).post(r);
 }
 package com.allrecon.app.hid.exec;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import com.allrecon.app.hid.capability.HidCapabilities;
@@ -48518,7 +48222,6 @@ public final class ExecutionResult {
         return kind == Kind.OK;
 }
 package com.allrecon.app.hid.capability;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 public final class HidCapabilities {
@@ -48581,7 +48284,6 @@ public final class HidCapabilities {
                 + '}';
 }
 package com.allrecon.app.hid.capability;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.utils.Core;
@@ -48679,7 +48381,6 @@ public final class HidCapabilityProbe {
             return false;
 }
 package com.allrecon.app.hid.ducky;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 public abstract class Step {
@@ -48734,7 +48435,6 @@ public abstract class Step {
         public OpenViewer(int line) { super(line); }
 }
 package com.allrecon.app.hid.ducky;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import java.util.Collections;
@@ -48750,7 +48450,6 @@ public final class Program {
     }
 }
 package com.allrecon.app.hid.ducky;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.hid.report.UsbHid;
 import java.util.Collections;
@@ -48829,7 +48528,6 @@ public final class NamedKeys {
         return MODIFIERS.containsKey(token.toUpperCase(Locale.ROOT));
 }
 package com.allrecon.app.hid.ducky;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -48966,7 +48664,6 @@ public final class Interpreter {
         } else {
 }
 package com.allrecon.app.hid.ducky;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import java.util.ArrayList;
@@ -49253,7 +48950,6 @@ public final class DuckyParser {
         return new ArrayList<>(p.steps);
 }
 package com.allrecon.app.hid.ducky;
-import com.allrecon.utils.AllReconLog;
 
 public final class DuckyParseException extends Exception {
     public final int line;
@@ -49263,7 +48959,6 @@ public final class DuckyParseException extends Exception {
     }
 }
 package com.allrecon.app.usbarsenal.ui;
-import com.allrecon.utils.AllReconLog;
 
 import android.net.Uri;
 import android.os.Bundle;
@@ -49422,7 +49117,6 @@ public class UsbArsenalFragment extends Fragment implements GadgetProfileAdapter
         return sb.toString();
 }
 package com.allrecon.app.usbarsenal.ui;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.ContentResolver;
 import android.content.Context;
@@ -49483,7 +49177,6 @@ public final class MassStorageImageStore {
         return s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9._-]", "_");
 }
 package com.allrecon.app.usbarsenal.ui;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.Context;
@@ -49651,7 +49344,6 @@ public final class GadgetProfileEditorSheet {
         return et.getText() == null ? "" : et.getText().toString().trim();
 }
 package com.allrecon.app.usbarsenal.ui;
-import com.allrecon.utils.AllReconLog;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -49725,7 +49417,6 @@ public final class GadgetProfileAdapter extends RecyclerView.Adapter<GadgetProfi
             delete = v.findViewById(R.id.gp_delete_btn);
 }
 package com.allrecon.app.usbarsenal;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -49876,7 +49567,6 @@ public final class GadgetProfileDb {
         return sb.append(']').toString().toLowerCase(Locale.ROOT);
 }
 package com.allrecon.app.usbarsenal;
-import com.allrecon.utils.AllReconLog;
 
 import androidx.annotation.NonNull;
 import com.allrecon.app.hid.backchannel.BackChannelMarker;
@@ -49943,7 +49633,6 @@ public final class DefaultProfiles {
     }
 }
 package com.allrecon.app.geomac.model;
-import com.allrecon.utils.AllReconLog;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -50012,7 +49701,6 @@ public final class GeoPin {
             return null;
 }
 package com.allrecon.app.geomac;
-import com.allrecon.utils.AllReconLog;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -50186,7 +49874,6 @@ public final class AppleWloc {
                 return;
 }
 package com.allrecon.app.geomac;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -50552,7 +50239,6 @@ public class GeoMac extends Fragment {
         return (delta / 86400) + "d";
 }
 package com.allrecon.app.geomac;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.content.ClipData;
@@ -50668,7 +50354,6 @@ public class GeoMacInline extends AppCompatActivity {
         core.toaster("Copied " + text);
 }
 package com.allrecon.app.geomac.io;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.geomac.model.GeoPin;
 import com.allrecon.app.utils.Core;
@@ -50749,7 +50434,6 @@ public final class GeoExporter {
                 .replace(">", "&gt;");
 }
 package com.allrecon.app.geomac.store;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.geomac.model.GeoPin;
@@ -50859,7 +50543,6 @@ public final class GeoStore {
             default: return 0;
 }
 package com.allrecon.app.geomac;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.geomac.model.GeoPin;
@@ -50907,7 +50590,6 @@ public final class GeoLookup {
         return true;
 }
 package com.allrecon.app.geomac.ui;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -51003,7 +50685,6 @@ public final class GeoMarkers {
         c.drawCircle(originX, originY, discR * 0.14f, paint);
 }
 package com.allrecon.app.geomac;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import com.allrecon.app.geomac.model.GeoPin;
@@ -51040,7 +50721,6 @@ public final class GeoHooks {
         });
 }
 package com.allrecon.app.exploithub.utils;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.os.AsyncTask;
@@ -51133,7 +50813,6 @@ public class BasicExploitLaunch extends AsyncTask<Void, String, Boolean> {
         super.onPostExecute(result);
 }
 package com.allrecon.app.nuclei;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.BroadcastReceiver;
 import android.content.ClipData;
@@ -51394,7 +51073,6 @@ public class NucleiTerminal extends Fragment {
                 body = itemView.findViewById(R.id.term_body);
 }
 package com.allrecon.app.nuclei;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Notification;
@@ -51787,7 +51465,6 @@ public class NucleiScanService extends Service {
         return null;
 }
 package com.allrecon.app.nuclei;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -52078,7 +51755,6 @@ public class NucleiReport extends Fragment {
         startActivity(Intent.createChooser(share, "Share report"));
 }
 package com.allrecon.app.nuclei;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Dialog;
 import android.content.BroadcastReceiver;
@@ -52345,7 +52021,6 @@ public class NucleiMain extends Fragment implements TargetsAdapter.Listener {
     enum Filter { ALL, RUNNING, DONE, FAILED }
 }
 package com.allrecon.app.nuclei;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -52628,7 +52303,6 @@ public class InstallNuclei extends Fragment {
             this.indicator = indicator;
 }
 package com.allrecon.app.nuclei.install;
-import com.allrecon.utils.AllReconLog;
 
 import com.allrecon.app.R;
 public enum NucleiInstallStage {
@@ -52645,7 +52319,6 @@ public enum NucleiInstallStage {
     }
 }
 package com.allrecon.app.nuclei;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
@@ -52778,7 +52451,6 @@ public class FindingsAdapter extends RecyclerView.Adapter<FindingsAdapter.VH> {
             cveChip = itemView.findViewById(R.id.finding_cve);
 }
 package com.allrecon.app.nuclei;
-import com.allrecon.utils.AllReconLog;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
@@ -52939,7 +52611,6 @@ public class TargetsAdapter extends RecyclerView.Adapter<TargetsAdapter.VH> {
                         root.findViewById(R.id.sev_label));
 }
 package com.allrecon.app.coremanger;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.content.BroadcastReceiver;
@@ -53277,7 +52948,6 @@ public class CoreManager extends Fragment {
             temp.setIsPythonPackage(true);
 }
 package com.allrecon.app.coremanger;
-import com.allrecon.utils.AllReconLog;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -53399,7 +53069,6 @@ public class CoreAdapter extends RecyclerView.Adapter<CoreAdapter.ViewHolder> {
             progress = v.findViewById(R.id.pkg_progress);
 }
 package com.allrecon.app;
-import com.allrecon.utils.AllReconLog;
 
 import android.app.Activity;
 import android.app.Application;
