@@ -302,7 +302,6 @@ public class WaveDrawable extends Drawable implements Animatable, ValueAnimator.
 
     private void updateMask(int width, int length, int height) {
         if (width <= 0 || length <= 0 || height <= 0) {
-            StrykerLog.w(TAG, "updateMask: size must > 0");
             mMask = null;
             return;
         }

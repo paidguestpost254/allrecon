@@ -1137,9 +1137,7 @@ public class Dashboard extends Fragment {
     }
 
     private void launchTerminal() {
-        Intent terminal = new Intent(context, com.stryker.terminal.ui.term.NeoTermActivity.class);
         terminal.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        terminal.putExtra(com.stryker.terminal.ui.term.NeoTermActivity.EXTRA_NEW_SESSION, true);
         context.startActivity(terminal);
     }
 

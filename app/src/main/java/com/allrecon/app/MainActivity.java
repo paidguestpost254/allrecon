@@ -824,9 +824,7 @@ public class MainActivity extends AppCompatActivity {
             changeFragmentQuiet(itemId);
             if (itemId == R.id.terminal_item) {
                 Intent terminal = new Intent(settings.getContext(),
-                        com.stryker.terminal.ui.term.NeoTermActivity.class);
                 terminal.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                terminal.putExtra(com.stryker.terminal.ui.term.NeoTermActivity.EXTRA_NEW_SESSION, true);
                 settings.getContext().startActivity(terminal);
                 return;
             }
