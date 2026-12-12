@@ -94,6 +94,8 @@ android {
 }
 
 dependencies {
+    implementation project(':terminal')
+    implementation project(':NeoTermBridge')
     implementation 'androidx.appcompat:appcompat:1.8.0'
     implementation 'androidx.activity:activity:1.13.0'
     implementation 'com.google.android.material:material:1.14.0'

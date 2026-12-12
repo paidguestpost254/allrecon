@@ -19,3 +19,5 @@ dependencyResolutionManagement {
 rootProject.name = "AllRecon"
 include ':app'
 
+include ':terminal'
+include ':NeoTermBridge'
