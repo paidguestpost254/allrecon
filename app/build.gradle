@@ -15,6 +15,12 @@ android {
 
         ndk {
             abiFilters 'arm64-v8a'
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/versions/9/OSGI-INF/MANIFEST.MF']
+        }
+    }
         }
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
