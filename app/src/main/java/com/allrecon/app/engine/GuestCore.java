@@ -5,7 +5,6 @@ import android.content.Context;
 import com.allrecon.app.utils.Core;
 
 import java.io.File;
-import com.stryker.terminal.bridge.AllReconLog;
 
 public final class GuestCore {
 

@@ -35,7 +35,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import com.stryker.terminal.bridge.AllReconLog;
 
 public class HandshakeStorage extends Fragment {
 

@@ -13,7 +13,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
-import com.stryker.terminal.bridge.AllReconLog;
 
 public class ScanTarget extends AsyncTask<Void, String, Boolean> {
 

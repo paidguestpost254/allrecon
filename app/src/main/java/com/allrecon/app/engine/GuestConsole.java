@@ -7,7 +7,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import com.stryker.terminal.bridge.AllReconLog;
 
 final class GuestConsole {
 

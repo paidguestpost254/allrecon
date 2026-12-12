@@ -9,7 +9,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import com.stryker.terminal.bridge.AllReconLog;
 
 public final class GuestExec {
 

@@ -9,7 +9,6 @@ import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 
-import com.stryker.terminal.bridge.AllReconLog;
 
 public final class GuestPort {
 

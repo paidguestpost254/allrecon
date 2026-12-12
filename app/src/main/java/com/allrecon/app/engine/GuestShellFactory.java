@@ -1,7 +1,6 @@
 package com.allrecon.app.engine;
 
 import com.jcraft.jsch.ChannelShell;
-import com.stryker.terminal.backend.TerminalSession;
 
 import java.io.InputStream;
 import java.io.OutputStream;

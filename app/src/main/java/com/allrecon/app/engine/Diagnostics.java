@@ -12,7 +12,6 @@ import androidx.core.content.FileProvider;
 import com.allrecon.app.BuildConfig;
 import com.allrecon.app.logger.LogFilter;
 import com.allrecon.app.logger.LogStore;
-import com.stryker.terminal.bridge.AllReconLog;
 
 import java.io.File;
 import java.io.FileInputStream;

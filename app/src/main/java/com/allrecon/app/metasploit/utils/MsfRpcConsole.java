@@ -15,7 +15,6 @@ import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
-import com.stryker.terminal.bridge.AllReconLog;
 
 public class MsfRpcConsole {
 

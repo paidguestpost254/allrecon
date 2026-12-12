@@ -24,7 +24,6 @@ import com.allrecon.app.R;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
-import com.stryker.terminal.bridge.AllReconLog;
 
 public class LightfallView extends TextureView
         implements TextureView.SurfaceTextureListener, EffectBackdrop {

@@ -1,6 +1,5 @@
 package com.allrecon.app.engine;
 
-import com.stryker.terminal.bridge.AllReconLog;
 
 final class SshBootWatch {
 

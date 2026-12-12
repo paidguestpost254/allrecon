@@ -25,7 +25,6 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
 import java.util.Locale;
-import com.stryker.terminal.bridge.AllReconLog;
 
 public class FloatingLinesView extends TextureView
         implements TextureView.SurfaceTextureListener, EffectBackdrop {

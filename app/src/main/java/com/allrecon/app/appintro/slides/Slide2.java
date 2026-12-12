@@ -29,7 +29,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
-import com.stryker.terminal.bridge.AllReconLog;
 
 public class Slide2 extends Fragment implements IntroPage {
 

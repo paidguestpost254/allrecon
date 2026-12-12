@@ -3,7 +3,6 @@ package com.allrecon.app.engine;
 import android.content.Context;
 
 import com.allrecon.app.utils.Core;
-import com.stryker.terminal.bridge.AllReconLog;
 
 import java.io.File;
 

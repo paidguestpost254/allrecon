@@ -14,7 +14,6 @@ import com.allrecon.app.utils.Core;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
-import com.stryker.terminal.bridge.AllReconLog;
 
 public final class UsbFlow {
 

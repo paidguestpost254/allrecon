@@ -11,7 +11,6 @@ import android.content.Context;
 import android.os.ParcelUuid;
 
 import java.util.Collections;
-import com.stryker.terminal.bridge.AllReconLog;
 
 public class WpairScanner {
 
