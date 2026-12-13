@@ -823,7 +823,8 @@ public class MainActivity extends AppCompatActivity {
             }
             changeFragmentQuiet(itemId);
             if (itemId == R.id.terminal_item) {
-                Intent terminal = new Intent(settings.getContext(), AllReconApp.class);
+                Intent terminal = new Intent(settings.getContext(), MainActivity.class);
+                terminal.setClassName(settings.getContext(), "com.allrecon.app.MainActivity");
                 terminal.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 settings.getContext().startActivity(terminal);
                 return;
