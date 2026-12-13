@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace 'com.allrecon.app'
-    compileSdk 36
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.allrecon.app"
         minSdk 24
-        targetSdk 34
+        targetSdk 33
         versionCode 651
         versionName "6.5.1"
 
