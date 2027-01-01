@@ -60,6 +60,7 @@ android {
 
     packagingOptions {
         resources.excludes.add("META-INF/*")
+        resources.excludes.add("META-INF/versions/9/OSGI-INF/MANIFEST.MF")
         jniLibs.useLegacyPackaging = true
         jniLibs.keepDebugSymbols += [
                 "**/libqemu.so",
